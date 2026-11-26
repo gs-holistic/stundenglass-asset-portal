@@ -687,6 +687,90 @@ window.PORTAL_SYNCED = {
           "file": null
         }
       ],
+      "Khalifa V3 / Product Photos": [
+        {
+          "name": "KK thumb_01",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/d76gonhmxutngrcgxufhr/KK-thumb_01.png?rlkey=5u20z59s7fi7zldg69wdxyrpn&dl=0",
+          "thumb": "assets/synced/gravity-infusers/ca0f838ab5a9f3044075ea7f485865a3f3abc7c09116527cba69c3e47a9e1c5e.jpg",
+          "file": null
+        },
+        {
+          "name": "KK thumb_02",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/iy1zpfvqds2icpgqdxi0e/KK-thumb_02.png?rlkey=kkjfa2m74cdermcuho32j91h1&dl=0",
+          "thumb": "assets/synced/gravity-infusers/4440eec561719d9015d4c81995d57a2d640c8b02bf2c1a572510efb0c8c56b92.jpg",
+          "file": null
+        },
+        {
+          "name": "KK_thumb_03",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/2bjld1lsjhinav14hqzxm/KK_thumb_03.png?rlkey=ka5cugocqhnhsbo9d3uravjjj&dl=0",
+          "thumb": "assets/synced/gravity-infusers/cf762f74e4819a7b2c3f6c6f4125792dff48778ee453255284db0121f8cbe363.jpg",
+          "file": null
+        },
+        {
+          "name": "KK_thumb_04",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/6wjjlapywxj97dqonzew7/KK_thumb_04.png?rlkey=7czjl5cnuv6u7jfxjac0id8y9&dl=0",
+          "thumb": "assets/synced/gravity-infusers/0e1f64cf1ee310ee7ab950f7ffc93fd917c915b6f5fc2c211992984603eedd44.jpg",
+          "file": null
+        },
+        {
+          "name": "KK_thumb_05",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/0xnij9jog70mnl4fzf1pw/KK_thumb_05.png?rlkey=5r21gsvg4i7gnn6ag8b6cu3s5&dl=0",
+          "thumb": "assets/synced/gravity-infusers/77c70297fea8eed903c6ee4afda8b6373efb0deb791b281e9edf0244da79e49d.jpg",
+          "file": null
+        },
+        {
+          "name": "KK_thumb_06",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/wv8x9exm9knevut50kn8i/KK_thumb_06.png?rlkey=6vrx3a21j3d0ptf1fzslh2qc0&dl=0",
+          "thumb": "assets/synced/gravity-infusers/a0f21ab6511a8487f2a4548f809e34698daa34679e48660000b1ffecf7fa9440.jpg",
+          "file": null
+        },
+        {
+          "name": "KK_thumb_07",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/zugh7o1pctjnhvyzd2fs5/KK_thumb_07.png?rlkey=8nqzzs3tuwpcav41e7ljgh24x&dl=0",
+          "thumb": "assets/synced/gravity-infusers/a956050cc885986e39640bb374e4cac452f5eea92411bf055ac7d05623c5a892.jpg",
+          "file": null
+        },
+        {
+          "name": "KK_thumb_08",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/tc4hh0rrejda83l3kdm1t/KK_thumb_08.png?rlkey=dj8yznty3nh7nxoow1sypwu5o&dl=0",
+          "thumb": "assets/synced/gravity-infusers/d8fbe9a7d7793deefeacca5e5d3171552271c9917dd1a166bc13e4ec4ad1decc.jpg",
+          "file": null
+        },
+        {
+          "name": "KK_thumb_09",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/bi559yz91xz0gixt13j7g/KK_thumb_09.png?rlkey=x8iwfsdlh6g83xsk4lcgf42pg&dl=0",
+          "thumb": "assets/synced/gravity-infusers/7d71bd4be3303cd9d1e31bd4846b603491c54227b3943b8ab68924ed8fbf8969.jpg",
+          "file": null
+        }
+      ],
+      "Khalifa V3 / Social Videos": [
+        {
+          "name": "KK SG Malibu Flip",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/m5ioqrv76jnozo8ucsrp2/KK-SG-Malibu-Flip.mp4?rlkey=nfsd4j73tsgkeehky5n5lzqxc&dl=0",
+          "thumb": "assets/synced/gravity-infusers/49166ab0aa121415cb2cf622c544a26d763b6a35c2710d833b464077745be63f.jpg",
+          "file": null
+        }
+      ],
       "Olive Green / Product Photos": [
         {
           "name": "Green_thumb_01",
@@ -1567,6 +1651,14 @@ window.PORTAL_SYNCED = {
       "Desert Rose / In-Store Marketing": "https://www.dropbox.com/scl/fo/k0n1pmhoapghio63q0v4j/AH9t2Hu7oqypcQjY6vyLJ4M?rlkey=o5b6wob062h1j36iesu2fzbil&dl=1",
       "Desert Rose / Documents": "https://www.dropbox.com/scl/fo/631s6iie5guqjjioy8xiv/AIapSEBpbEdMvwNAI-WmhyU?rlkey=zqk03jvbl2jl7xbjkgscpvou3&dl=1",
       "Group Photos": "https://www.dropbox.com/scl/fo/tlzz2rzjjwrpxnylo0obv/AEZl4s0mnb74ObNQiO3-UfM?rlkey=s4b9t8ksz5qo725kt8jb0vjd7&dl=1",
+      "Khalifa V3": "https://www.dropbox.com/scl/fo/bsr0wh4x64sviar4zwtun/ANrIGkcyyJSi28JVjFVsORo?rlkey=luf0lbyp7q6ego5d8yi9snvkv&dl=1",
+      "Khalifa V3 / Product Photos": "https://www.dropbox.com/scl/fo/wfpyimf5ztgpaytxchwjj/AFGA96Kfi3mjXak4YyTdbVY?rlkey=hr8nxpo12gp7wusle1p4vybuy&dl=1",
+      "Khalifa V3 / Lifestyle Photos": "https://www.dropbox.com/scl/fo/6d8p8lack4kc38rwd55wq/ANbIGH60ZKi1FFcbfQQkbk8?rlkey=dceqm6lve093lh4i1jo1sgaaw&dl=1",
+      "Khalifa V3 / Social Videos": "https://www.dropbox.com/scl/fo/v6olggknu9kwad9fxat07/AEMGgXiCCRV0EZ78CSwIGtQ?rlkey=uoy1hdk4kscuxf6qvo70feslc&dl=1",
+      "Khalifa V3 / TV Screen Videos": "https://www.dropbox.com/scl/fo/klwklfn5twvkt5e0cn9v7/ABtlMmyHBCFu8DGj1NN5AUM?rlkey=45ouuc0bew8maqot3syoahkre&dl=1",
+      "Khalifa V3 / Packaging": "https://www.dropbox.com/scl/fo/he546iaiofgqm463esk52/AN0SyPTNPY55FMqdBlZiYY4?rlkey=qnflhpg556v5li4hplxpipx30&dl=1",
+      "Khalifa V3 / In-Store Marketing": "https://www.dropbox.com/scl/fo/07dqp1yyeg1n23qt643vt/AEIQ2xEt9qTu_IX5QpqBHNE?rlkey=seirnyy1wt27naiaziuw7toqg&dl=1",
+      "Khalifa V3 / Documents": "https://www.dropbox.com/scl/fo/p00dqq2xzsrcpj9qu4q1i/AFw9baPG8GPK2JxZ06uY7jM?rlkey=4ms9w9xwtn44wy5lya68amlrw&dl=1",
       "Olive Green": "https://www.dropbox.com/scl/fo/vfjq3cj8pcofxq9u092x9/AE1nz4yT58AnbYtCkUfWhqc?rlkey=hyc0flpnzbgy80vlndrm05dxq&dl=1",
       "Olive Green / Product Photos": "https://www.dropbox.com/scl/fo/xpp69klp03maijsu29qwm/AHrGaL94karknFZOXUzSaAk?rlkey=fpje8g7n2jvt7sq1nt3azpmdc&dl=1",
       "Olive Green / Lifestyle Photos": "https://www.dropbox.com/scl/fo/cnl7yzj15ecwg73j6cnmy/AIzdzyGiCHgTOCDcKbMH5NM?rlkey=ibld8qtxufc1c2byii3c9rxcd&dl=1",
@@ -1594,7 +1686,7 @@ window.PORTAL_SYNCED = {
       "Violet Purple / In-Store Marketing": "https://www.dropbox.com/scl/fo/xxoxrw9cfturi9igz8srw/AG9qbPcbU9TCYAr1HOHu6eg?rlkey=8pjpw3xhqc7yyb7o9yijtdxmw&dl=1",
       "Violet Purple / Documents": "https://www.dropbox.com/scl/fo/ae8fj5g9sjn0qizvlatqm/AEOxtEc0hql0oHOSyuuYq_Q?rlkey=4xm183gtwqdmb8evkpg3dm60j&dl=1"
     },
-    "updated": "2026-11-03"
+    "updated": "2026-11-25"
   },
   "Kompact Gravity Infusers": {
     "folders": {
