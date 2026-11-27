@@ -761,6 +761,80 @@ window.PORTAL_SYNCED = {
           "file": null
         }
       ],
+      "Khalifa V3 / Lifestyle Photos": [
+        {
+          "name": "STDN_Khalifa_V3_1",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/pv4zvhi7jz6iqqz5py4q6/STDN_Khalifa_V3_1.png?rlkey=00e8r8nbh59vjbzst9k4nj63u&dl=0",
+          "thumb": "assets/synced/gravity-infusers/fc6a1984b4639a4400dde7299bec8562b802a49e7974aaea727c0606843d764b.jpg",
+          "file": null
+        },
+        {
+          "name": "STDN_Khalifa_V3_1b",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/aohy92cguap53a3d33nr2/STDN_Khalifa_V3_1b.png?rlkey=t283jagxchxioc7yap4mt6e2r&dl=0",
+          "thumb": "assets/synced/gravity-infusers/689d0586c8bc8a3562a2b37bebfa9f14c851cd15191cfb1b36e842a81edca294.jpg",
+          "file": null
+        },
+        {
+          "name": "STDN_Khalifa_V3_2",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/9p1h22in5v7vzvea95ojq/STDN_Khalifa_V3_2.png?rlkey=r809oskssv1u2iz49ytabmhkm&dl=0",
+          "thumb": "assets/synced/gravity-infusers/214b83cb8fba0cc47aaf93d817cc30815e3cf50b9d2ef0614fcb0dfa473d4a7a.jpg",
+          "file": null
+        },
+        {
+          "name": "STDN_Khalifa_V3_3",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/7q4w149v1uuved4v9gfr6/STDN_Khalifa_V3_3.png?rlkey=t9yyg6mg8feja12fbasld3731&dl=0",
+          "thumb": "assets/synced/gravity-infusers/6cdeeb2d8b1d04c03e6041cdc506a8e1e07d7aa679070697bd1e8ebeaf284f98.jpg",
+          "file": null
+        },
+        {
+          "name": "STDN_Khalifa_V3_4",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/m6kei2lx3o3mqwxgy68lw/STDN_Khalifa_V3_4.png?rlkey=xuzgenayhbc64zo7unttpto9g&dl=0",
+          "thumb": "assets/synced/gravity-infusers/67f9880343d4e7a0aadd5d0c9c18cf63281eb0501798286f7241dbfb93e599c6.jpg",
+          "file": null
+        },
+        {
+          "name": "STDN_Khalifa_V3_5b",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/liezmhh9qwigbgnwtgc3l/STDN_Khalifa_V3_5b.png?rlkey=mlr0fjb5jxjfczjz6ks3hstc1&dl=0",
+          "thumb": "assets/synced/gravity-infusers/4b1fb4cf66b765d499e7cdb178cd3a44cc5c6b6c02b805ece291f72d5eab18d1.jpg",
+          "file": null
+        },
+        {
+          "name": "STDN_Khalifa_V3_6",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/qy8ytuol4dnk9hmxizoab/STDN_Khalifa_V3_6.png?rlkey=1h2j0rob6obilwn05zmn6whoe&dl=0",
+          "thumb": "assets/synced/gravity-infusers/7fc8319333b672a825118774320613eb06778fb14464adce092fc3a2cfded85d.jpg",
+          "file": null
+        },
+        {
+          "name": "STDN_Khalifa_V3_7",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/cuo87ax93qemlpyuxx3hk/STDN_Khalifa_V3_7.png?rlkey=vyjida55us75jpa0xtet01wnh&dl=0",
+          "thumb": "assets/synced/gravity-infusers/9d96fddf375bcfd14589e895c978722a77771aa780c822932c3928872c4a31fa.jpg",
+          "file": null
+        },
+        {
+          "name": "STDN_Khalifa_V3_8",
+          "type": "image",
+          "format": "PNG",
+          "url": "https://www.dropbox.com/scl/fi/5jr7u3civ6ryyyrg4j5zq/STDN_Khalifa_V3_8.png?rlkey=tjp29nw2ztyx680nz52ynhfx6&dl=0",
+          "thumb": "assets/synced/gravity-infusers/2c98c874edf11f880d2685e39b1ec3840405aa512fac52f4312face0006a58fa.jpg",
+          "file": null
+        }
+      ],
       "Khalifa V3 / Social Videos": [
         {
           "name": "KK SG Malibu Flip",
@@ -1686,7 +1760,7 @@ window.PORTAL_SYNCED = {
       "Violet Purple / In-Store Marketing": "https://www.dropbox.com/scl/fo/xxoxrw9cfturi9igz8srw/AG9qbPcbU9TCYAr1HOHu6eg?rlkey=8pjpw3xhqc7yyb7o9yijtdxmw&dl=1",
       "Violet Purple / Documents": "https://www.dropbox.com/scl/fo/ae8fj5g9sjn0qizvlatqm/AEOxtEc0hql0oHOSyuuYq_Q?rlkey=4xm183gtwqdmb8evkpg3dm60j&dl=1"
     },
-    "updated": "2026-11-25"
+    "updated": "2026-11-27"
   },
   "Kompact Gravity Infusers": {
     "folders": {
