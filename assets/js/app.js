@@ -7,7 +7,12 @@
 
   var CFG = window.PORTAL_CONFIG;
   var BRANDS = window.PORTAL_BRANDS;
-  var PRODUCTS = window.PORTAL_PRODUCTS;
+  // `unlisted: true` products (pre-launch pages sent to accounts ahead of a
+  // launch) open from a direct link only: they're left out of PRODUCTS, which
+  // feeds the home grid, search, counts and order lists, and are found through
+  // ALL_PRODUCTS by the router alone.
+  var ALL_PRODUCTS = window.PORTAL_PRODUCTS;
+  var PRODUCTS = ALL_PRODUCTS.filter(function (p) { return !p.unlisted; });
 
   /* ---- i18n: portal-wide language selector ----------------------------------
      English is the source and needs no pack. Every other language lives in its
@@ -27,7 +32,7 @@
      translated. To revise a language, edit only its pack — no code change. */
   var LANGS = { en: "English", es: "Español", de: "Deutsch", it: "Italiano", fr: "Français", pt: "Português", sv: "Svenska", pl: "Polski", da: "Dansk" };
   function isLang(l) { return Object.prototype.hasOwnProperty.call(LANGS, l); }
-  var LANG_VER = "20261116";   // bump with the other asset tokens
+  var LANG_VER = "20261204";   // bump with the other asset tokens
   // Load a language pack once. English is a no-op (it IS the source).
   var _langLoading = {};
   function loadLangPack(l, cb) {
@@ -553,7 +558,7 @@
     });
     return n + Object.keys(docs).length;
   }
-  PRODUCTS.forEach(function (p) {
+  ALL_PRODUCTS.forEach(function (p) {
     var fmts = {};
     Object.keys(p.folders).forEach(function (f) {
       p.folders[f].forEach(function (file) { if (file.format) fmts[file.format] = 1; });
@@ -643,7 +648,7 @@
     var h = location.hash.replace(/^#/, "").split("?")[0];
     if (!h) return null;
     var parts = h.split("/"), brand = parts[0], slug = parts.slice(1).join("/");
-    return PRODUCTS.filter(function (p) { return p.brand === brand && slugify(p.name) === slug; })[0] || null;
+    return ALL_PRODUCTS.filter(function (p) { return p.brand === brand && slugify(p.name) === slug; })[0] || null;
   }
   // When we change the hash ourselves we set this so the hashchange handler
   // (which exists for browser back/forward + external deep links) skips a
@@ -679,7 +684,7 @@
     if (parts[0] === "catalog" && parts[1]) { renderHome(); openCatalog(parts.slice(1).join("/")); return; }
     if (parts[0] === "locator") { openLocator(); return; }
     if (parts[0] === "train") {
-      var tp = PRODUCTS.filter(function (x) { return x.brand === parts[1] && slugify(x.name) === parts.slice(2).join("/"); })[0];
+      var tp = ALL_PRODUCTS.filter(function (x) { return x.brand === parts[1] && slugify(x.name) === parts.slice(2).join("/"); })[0];
       if (tp && window.PORTAL_TRAINING && window.PORTAL_TRAINING[tp.name]) { openTraining(tp); return; }
       renderHome(); return;
     }
@@ -2160,7 +2165,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var h = trainingHash(p);
     if (location.hash !== h) { ignoreHash = true; location.hash = h; }
   }
-  function fullProductName(p) { var n = tr(p.name); return n.indexOf(BRANDS[p.brand].name) === 0 ? n : BRANDS[p.brand].name + " " + n; }
+  // `title` overrides the "<Brand> <name>" heading (collabs lead with the partner).
+  function fullProductName(p) { if (p.title) return tr(p.title); var n = tr(p.name); return n.indexOf(BRANDS[p.brand].name) === 0 ? n : BRANDS[p.brand].name + " " + n; }
 
   function openTraining(p) {
     $("#home").style.display = "none";
@@ -3338,7 +3344,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           encodeURIComponent("In-store material request — " + p.name) + '">' + icon("mail") + " " + tr("Request materials") + "</a>" +
       "</div>";
     }
-    var prodName = p.name.indexOf(BRANDS[p.brand].name) === 0 ? p.name : BRANDS[p.brand].name + " " + p.name;
+    var prodName = p.title || (p.name.indexOf(BRANDS[p.brand].name) === 0 ? p.name : BRANDS[p.brand].name + " " + p.name);
     var note = '<p class="pkg-note">' + tr("{name} specific in-store materials.").replace("{name}", prodName) + "</p>";
     var tiles = items.map(function (x) {
       var media = x.thumb ? '<img src="' + x.thumb + '" alt="' + fileLabel(x).replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
@@ -3543,7 +3549,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       ((info.msrp || info.msrpRegion) ? (function () {
         var R = REGIONS[state.region], price = msrpFor(info);
         return '<div class="ov-fact ov-msrp">' + icon("tag") + '<div class="ov-fact-t"><div class="ov-fact-l">' + tr("MSRP (" + R.cur + ")") + '</div>' +
-          '<div class="ov-fact-v">' + (price || '<span class="ov-na">' + tr("Not on the {region} price list").replace("{region}", tr(R.name)) + "</span>") + "</div>" +
+          '<div class="ov-fact-v">' + (price || '<span class="ov-na">' + (info.msrpPending ? tr("Pricing announced at launch") : tr("Not on the {region} price list").replace("{region}", tr(R.name))) + "</span>") + "</div>" +
           '<div class="ov-region">' + regionSwitchHTML() +
             (state.regionAuto ? '<span class="ov-region-note">' + tr("Set by your location") + "</span>" : "") +
           "</div></div></div>";

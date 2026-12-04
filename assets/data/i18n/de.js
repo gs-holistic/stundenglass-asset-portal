@@ -271,6 +271,7 @@ window.PORTAL_I18N.de = {
   "MSRP (CAD)": "UVP (CAD)",
   "MSRP (EUR)": "UVP (EUR)",
   "Not on the {region} price list": "Nicht auf der Preisliste für {region}",
+  "Pricing announced at launch": "Preis folgt zum Launch",
   "Set by your location": "Anhand Ihres Standorts festgelegt",
   "Pricing region": "Preisregion",
   "United States": "USA",

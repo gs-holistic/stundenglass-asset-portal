@@ -271,6 +271,7 @@ window.PORTAL_I18N.es = {
   "MSRP (CAD)": "PVPR (CAD)",
   "MSRP (EUR)": "PVPR (EUR)",
   "Not on the {region} price list": "No figura en la lista de precios de {region}",
+  "Pricing announced at launch": "Precio disponible en el lanzamiento",
   "Set by your location": "Según tu ubicación",
   "Pricing region": "Región de precios",
   "United States": "Estados Unidos",

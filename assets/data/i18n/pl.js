@@ -285,6 +285,7 @@ window.PORTAL_I18N.pl = {
   "MSRP (CAD)": "Sugerowana cena (CAD)",
   "MSRP (EUR)": "Sugerowana cena (EUR)",
   "Not on the {region} price list": "Brak w cenniku: {region}",
+  "Pricing announced at launch": "Cena zostanie podana w dniu premiery",
   "Set by your location": "Ustawione na podstawie Twojej lokalizacji",
   "Pricing region": "Region cenowy",
   "United States": "Stany Zjednoczone",

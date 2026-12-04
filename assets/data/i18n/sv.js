@@ -283,6 +283,7 @@ window.PORTAL_I18N.sv = {
   "MSRP (CAD)": "Rek. pris (CAD)",
   "MSRP (EUR)": "Rek. pris (EUR)",
   "Not on the {region} price list": "Finns inte i prislistan för {region}",
+  "Pricing announced at launch": "Pris meddelas vid lansering",
   "Set by your location": "Baserat på din plats",
   "Pricing region": "Prisregion",
   "United States": "USA",

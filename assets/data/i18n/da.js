@@ -283,6 +283,7 @@ window.PORTAL_I18N.da = {
   "MSRP (CAD)": "Vejl. pris (CAD)",
   "MSRP (EUR)": "Vejl. pris (EUR)",
   "Not on the {region} price list": "Ikke på prislisten for {region}",
+  "Pricing announced at launch": "Pris oplyses ved lancering",
   "Set by your location": "Angivet ud fra din placering",
   "Pricing region": "Prisregion",
   "United States": "USA",

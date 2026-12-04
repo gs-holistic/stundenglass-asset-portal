@@ -271,6 +271,7 @@ window.PORTAL_I18N.fr = {
   "MSRP (CAD)": "Prix conseillé (CAD)",
   "MSRP (EUR)": "Prix conseillé (EUR)",
   "Not on the {region} price list": "Absent de la liste de prix {region}",
+  "Pricing announced at launch": "Prix communiqué au lancement",
   "Set by your location": "Selon votre emplacement",
   "Pricing region": "Région tarifaire",
   "United States": "États-Unis",

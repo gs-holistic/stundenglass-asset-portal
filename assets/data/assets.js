@@ -152,6 +152,18 @@ window.PORTAL_PRODUCTS = [
     folders: {},
   },
   {
+    /* PRE-LAUNCH: unlisted — no home card, nav, search or counts; the page opens
+       only from its direct link (#stundenglass/khalifa-gravity-infuser), for
+       sending to accounts ahead of launch. At launch: delete `unlisted` and add
+       the name to PORTAL_CURRENT above. */
+    name: "Khalifa Gravity Infuser", brand: "stundenglass", category: "Gravity", type: "Gravity Infuser",
+    title: "Khalifa x Stündenglass Gravity Infuser",
+    unlisted: true,
+    added: "2026-12-04",
+    oneSheet: "",
+    folders: {},
+  },
+  {
     /* A pure brand-asset folder (no product) — set isLogo:true. Powers the
        homepage "Logos and Brand Assets" section. */
     name: "Stündenglass Logos", brand: "stundenglass", category: "Brand", isLogo: true,
@@ -227,6 +239,9 @@ var PRODUCT_VIDEOS = {
     },
   ],
 };
+
+// Same unit as the Gravity Infuser, so the same how-to videos.
+PRODUCT_VIDEOS["Khalifa Gravity Infuser"] = PRODUCT_VIDEOS["Gravity Infusers"];
 
 // Inject videos into a product-level `videos` array (the educational video hub).
 window.PORTAL_PRODUCTS.forEach(function (p) {
@@ -333,12 +348,29 @@ var PRODUCT_INFO = {
   },
 };
 
+PRODUCT_INFO["Khalifa Gravity Infuser"] = {
+  description: "The new Stündenglass Gravity Infuser, finished in Wiz Khalifa’s iconic black and yellow. The latest-generation 360° gravity system is lighter and more streamlined, using water displacement with built-in percolation for consistently smooth, cooled draws — completely contactless and effortless with every rotation.",
+  highlights: [
+    "Khalifa x Stündenglass collaboration in Wiz’s iconic black and yellow",
+    "Latest-generation Gravity Infuser — lighter, more streamlined design",
+    "360° gravity system — smooth, consistent draws",
+    "Percolated filtration — water-cooled, clean hits",
+    "Contactless use — effortless, no direct draw",
+    "14mm universal adapter — for dry material & concentrates",
+    "Built-in NFC — authentication & registration",
+    "Works with most existing Stündenglass accessories",
+  ],
+  warranty: "1-year limited warranty (2 years with registration); 10-year warranty on precision-machined hardware",
+  msrpPending: true,
+};
+
 /* MSRP per product (shown in the product hub). Placeholder — add as confirmed. */
 var PRODUCT_MSRP = {
   "Gravity Infusers": "$499.95",
   "Classic Gravity Infusers": "$599.95",
   "Kompact Gravity Infusers": "$599.95",
   "Modül": "$499.95",
+  "Khalifa Gravity Infuser": "$499.95",
 };
 
 /* MSRP by pricing region (US $, CA $, EU €) — the region on each product page is
@@ -350,6 +382,9 @@ var REGION_MSRP = {
   "Kompact Gravity Infusers": { US: 599.95, CA: 701.95, EU: 599.95 },
   "Classic Gravity Infusers": { US: 599.95, CA: 701.95, EU: 599.95 },
   "Modül":                    { US: 449.95, CA: 599.95, EU: 449.95 },
+  // Pre-launch: US MSRP from the master SKU list; CA/EU show "Pricing announced
+  // at launch" (msrpPending) until they're on those price lists.
+  "Khalifa Gravity Infuser":  { US: 499.95 },
 };
 /* Accessories & replacement parts per product, MSRP by region (same Hub lists). */
 var PRODUCT_PARTS = {
@@ -433,6 +468,8 @@ var PRODUCT_PARTS = {
   ],
 };
 
+PRODUCT_PARTS["Khalifa Gravity Infuser"] = PRODUCT_PARTS["Gravity Infusers"].filter(function (x) { return !/Hose Assembly/.test(x.name); });
+
 /* Full official product descriptions (shown under "Official product
    description" with a copy button). Placeholder — add as confirmed. */
 var PRODUCT_DESCRIPTION = {
@@ -455,6 +492,12 @@ var PRODUCT_DESCRIPTION = {
     "A complete set that includes an aluminum bowl kit and a glass liner, it can also connect to any smoking or vaporization device with a 14mm male joint. Also included is a 3-foot silicone hose that connects to the 45° adjustable mouthpiece for direct draws or a steady stream of smoke for contactless consumption.",
     "The device operates through kinetic motion activation via cascading water displacement, opposing airflow technology, and the natural force of gravity, using borosilicate glass globes and aircraft-grade anodized aluminum.",
   ],
+  "Khalifa Gravity Infuser": [
+    "Stündenglass and Wiz Khalifa reunite on the new Stündenglass Gravity Infuser, finished in the iconic black and yellow that Wiz has made his own.",
+    "The latest-generation 360° gravity hookah & infusion system is lighter and more streamlined than ever. Its gravity system uses water displacement with built-in percolation to provide consistently smooth, cooled draws — completely contactless and effortless with every rotation.",
+    "What’s new: a lighter, more streamlined design; easier cleaning than previous generations; a universal 14mm adapter compatible with dry materials and concentrates; built-in NFC for authentication and product registration; and compatibility with most existing Stündenglass accessories.",
+    "Multi-purpose by design: use it as a hookah, pair it with dry-material bowls, run concentrate tanks, or explore culinary applications for smoke-infused cocktails and dishes.",
+  ],
   "Modül": [
     "This all-in-one, portable kit provides everything you need to start using Stündenglass technology. The set pairs the Modül base unit with a Dok attachment made from crystal-clear borosilicate glass for an unobstructed view of percolation.",
     "Two interchangeable tanks let you switch between dry material and concentrate sessions in seconds, and a premium drop-resistant fabric travel case carries every component together.",
@@ -473,6 +516,14 @@ var PRODUCT_SKU = {
   // in cases (Units/Case + Case Weight/Dimensions).
   "Gravity Infusers": {
     fullName: "Stündenglass Gravity Infuser",
+    dimensions: "210 × 175 × 390 mm", unitWeight: "2.52 kg",
+    caseUnits: "N/A", caseWeight: "N/A", caseDimensions: "N/A",
+    palletUnits: "98", palletWeight: "446.2 kg",
+    htsCode: "9614.00.00",
+  },
+  "Khalifa Gravity Infuser": {
+    sku: "SG4-KIT-KKBY-02", upc: "811736020404",
+    fullName: "Khalifa x Stündenglass Gravity Infuser — Black & Yellow",
     dimensions: "210 × 175 × 390 mm", unitWeight: "2.52 kg",
     caseUnits: "N/A", caseWeight: "N/A", caseDimensions: "N/A",
     palletUnits: "98", palletWeight: "446.2 kg",
@@ -551,6 +602,8 @@ var PRODUCT_BOX = {
     ],
   },
 };
+
+PRODUCT_BOX["Khalifa Gravity Infuser"] = PRODUCT_BOX["Gravity Infusers"];
 
 // Attach info (+ MSRP + SKU/packaging + box) to each product; empty object if none.
 window.PORTAL_PRODUCTS.forEach(function (p) {
