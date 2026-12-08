@@ -843,6 +843,14 @@ window.PORTAL_SYNCED = {
           "url": "https://www.dropbox.com/scl/fi/m5ioqrv76jnozo8ucsrp2/KK-SG-Malibu-Flip.mp4?rlkey=nfsd4j73tsgkeehky5n5lzqxc&dl=0",
           "thumb": "assets/synced/gravity-infusers/49166ab0aa121415cb2cf622c544a26d763b6a35c2710d833b464077745be63f.jpg",
           "file": null
+        },
+        {
+          "name": "SG to KK Flip Stop Motion A",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/igy88vcfubbwv9cjcijtu/SG-to-KK-Flip-Stop-Motion-A.mp4?rlkey=4agvk46k7czrzy1jf4phge1gt&dl=0",
+          "thumb": "assets/synced/gravity-infusers/1c93dd6d1a79bda802207a002f4f71da6aa59d9d889e380f04c02d78466f9735.jpg",
+          "file": null
         }
       ],
       "Olive Green / Product Photos": [
@@ -1760,7 +1768,7 @@ window.PORTAL_SYNCED = {
       "Violet Purple / In-Store Marketing": "https://www.dropbox.com/scl/fo/xxoxrw9cfturi9igz8srw/AG9qbPcbU9TCYAr1HOHu6eg?rlkey=8pjpw3xhqc7yyb7o9yijtdxmw&dl=1",
       "Violet Purple / Documents": "https://www.dropbox.com/scl/fo/ae8fj5g9sjn0qizvlatqm/AEOxtEc0hql0oHOSyuuYq_Q?rlkey=4xm183gtwqdmb8evkpg3dm60j&dl=1"
     },
-    "updated": "2026-11-27"
+    "updated": "2026-12-07"
   },
   "Kompact Gravity Infusers": {
     "folders": {
