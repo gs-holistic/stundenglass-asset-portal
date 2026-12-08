@@ -19688,6 +19688,14 @@ window.PORTAL_SYNCED = {
           "url": "https://www.dropbox.com/scl/fi/m5ioqrv76jnozo8ucsrp2/KK-SG-Malibu-Flip.mp4?rlkey=nfsd4j73tsgkeehky5n5lzqxc&dl=0",
           "thumb": "assets/synced/khalifa-gravity-infuser/49166ab0aa121415cb2cf622c544a26d763b6a35c2710d833b464077745be63f.jpg",
           "file": null
+        },
+        {
+          "name": "SG to KK Flip Stop Motion A",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/igy88vcfubbwv9cjcijtu/SG-to-KK-Flip-Stop-Motion-A.mp4?rlkey=4agvk46k7czrzy1jf4phge1gt&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/1c93dd6d1a79bda802207a002f4f71da6aa59d9d889e380f04c02d78466f9735.jpg",
+          "file": null
         }
       ]
     },
@@ -19701,6 +19709,6 @@ window.PORTAL_SYNCED = {
       "In-Store Marketing": "https://www.dropbox.com/scl/fo/07dqp1yyeg1n23qt643vt/AEIQ2xEt9qTu_IX5QpqBHNE?rlkey=seirnyy1wt27naiaziuw7toqg&dl=1",
       "Documents": "https://www.dropbox.com/scl/fo/p00dqq2xzsrcpj9qu4q1i/AFw9baPG8GPK2JxZ06uY7jM?rlkey=4ms9w9xwtn44wy5lya68amlrw&dl=1"
     },
-    "updated": "2026-11-27"
+    "updated": "2026-12-07"
   }
 };
