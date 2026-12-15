@@ -19690,11 +19690,19 @@ window.PORTAL_SYNCED = {
       ],
       "Social Videos": [
         {
-          "name": "KK SG Malibu Flip",
+          "name": "KK SG V3 Flip",
           "type": "video",
           "format": "MP4",
-          "url": "https://www.dropbox.com/scl/fi/m5ioqrv76jnozo8ucsrp2/KK-SG-Malibu-Flip.mp4?rlkey=nfsd4j73tsgkeehky5n5lzqxc&dl=0",
-          "thumb": "assets/synced/khalifa-gravity-infuser/49166ab0aa121415cb2cf622c544a26d763b6a35c2710d833b464077745be63f.jpg",
+          "url": "https://www.dropbox.com/scl/fi/ek9jatwt8zzixk06oteoa/KK-SG-V3-Flip.mp4?rlkey=nlni7nt0bkrae3nvw89ah6f2d&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/b35d8ac567caf04bcb95129cc5aef78b23e00f5e203f01274582e1615458c912.jpg",
+          "file": null
+        },
+        {
+          "name": "Ladies KK SG Malibu",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/68bss9cgmpd8lg84t2ttt/Ladies-KK-SG-Malibu.mp4?rlkey=lna70ipwmq5bzw1rzmwba4d76&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/9c1a49f63fa575b51758c69b398bc88e984a91cb07561de813ee530f2f4a9905.jpg",
           "file": null
         },
         {
@@ -19717,6 +19725,6 @@ window.PORTAL_SYNCED = {
       "In-Store Marketing": "https://www.dropbox.com/scl/fo/07dqp1yyeg1n23qt643vt/AEIQ2xEt9qTu_IX5QpqBHNE?rlkey=seirnyy1wt27naiaziuw7toqg&dl=1",
       "Documents": "https://www.dropbox.com/scl/fo/p00dqq2xzsrcpj9qu4q1i/AFw9baPG8GPK2JxZ06uY7jM?rlkey=4ms9w9xwtn44wy5lya68amlrw&dl=1"
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-15"
   }
 };
