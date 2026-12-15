@@ -837,11 +837,19 @@ window.PORTAL_SYNCED = {
       ],
       "Khalifa V3 / Social Videos": [
         {
-          "name": "KK SG Malibu Flip",
+          "name": "KK SG V3 Flip",
           "type": "video",
           "format": "MP4",
-          "url": "https://www.dropbox.com/scl/fi/m5ioqrv76jnozo8ucsrp2/KK-SG-Malibu-Flip.mp4?rlkey=nfsd4j73tsgkeehky5n5lzqxc&dl=0",
-          "thumb": "assets/synced/gravity-infusers/49166ab0aa121415cb2cf622c544a26d763b6a35c2710d833b464077745be63f.jpg",
+          "url": "https://www.dropbox.com/scl/fi/ek9jatwt8zzixk06oteoa/KK-SG-V3-Flip.mp4?rlkey=nlni7nt0bkrae3nvw89ah6f2d&dl=0",
+          "thumb": "assets/synced/gravity-infusers/b35d8ac567caf04bcb95129cc5aef78b23e00f5e203f01274582e1615458c912.jpg",
+          "file": null
+        },
+        {
+          "name": "Ladies KK SG Malibu",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/68bss9cgmpd8lg84t2ttt/Ladies-KK-SG-Malibu.mp4?rlkey=lna70ipwmq5bzw1rzmwba4d76&dl=0",
+          "thumb": "assets/synced/gravity-infusers/9c1a49f63fa575b51758c69b398bc88e984a91cb07561de813ee530f2f4a9905.jpg",
           "file": null
         },
         {
@@ -1768,7 +1776,7 @@ window.PORTAL_SYNCED = {
       "Violet Purple / In-Store Marketing": "https://www.dropbox.com/scl/fo/xxoxrw9cfturi9igz8srw/AG9qbPcbU9TCYAr1HOHu6eg?rlkey=8pjpw3xhqc7yyb7o9yijtdxmw&dl=1",
       "Violet Purple / Documents": "https://www.dropbox.com/scl/fo/ae8fj5g9sjn0qizvlatqm/AEOxtEc0hql0oHOSyuuYq_Q?rlkey=4xm183gtwqdmb8evkpg3dm60j&dl=1"
     },
-    "updated": "2026-12-07"
+    "updated": "2026-12-15"
   },
   "Kompact Gravity Infusers": {
     "folders": {
