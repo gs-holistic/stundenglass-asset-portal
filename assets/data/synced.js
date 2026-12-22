@@ -845,6 +845,14 @@ window.PORTAL_SYNCED = {
           "file": null
         },
         {
+          "name": "KK V3 Smoke on white",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/ne8o8s1oc7iihgn4rxz6w/KK-V3-Smoke-on-white.mp4?rlkey=ge5xoycqhz8bn6kpaltq473bx&dl=0",
+          "thumb": "assets/synced/gravity-infusers/4e18c91f826d993bc81b6a828667744ba69a443b37effd6acf1b2b6c10650a78.jpg",
+          "file": null
+        },
+        {
           "name": "Ladies KK SG Malibu",
           "type": "video",
           "format": "MP4",
@@ -1776,7 +1784,7 @@ window.PORTAL_SYNCED = {
       "Violet Purple / In-Store Marketing": "https://www.dropbox.com/scl/fo/xxoxrw9cfturi9igz8srw/AG9qbPcbU9TCYAr1HOHu6eg?rlkey=8pjpw3xhqc7yyb7o9yijtdxmw&dl=1",
       "Violet Purple / Documents": "https://www.dropbox.com/scl/fo/ae8fj5g9sjn0qizvlatqm/AEOxtEc0hql0oHOSyuuYq_Q?rlkey=4xm183gtwqdmb8evkpg3dm60j&dl=1"
     },
-    "updated": "2026-12-15"
+    "updated": "2026-12-22"
   },
   "Kompact Gravity Infusers": {
     "folders": {
