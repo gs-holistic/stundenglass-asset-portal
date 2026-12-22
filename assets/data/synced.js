@@ -19706,6 +19706,14 @@ window.PORTAL_SYNCED = {
           "file": null
         },
         {
+          "name": "KK V3 Smoke on white",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/ne8o8s1oc7iihgn4rxz6w/KK-V3-Smoke-on-white.mp4?rlkey=ge5xoycqhz8bn6kpaltq473bx&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/4e18c91f826d993bc81b6a828667744ba69a443b37effd6acf1b2b6c10650a78.jpg",
+          "file": null
+        },
+        {
           "name": "Ladies KK SG Malibu",
           "type": "video",
           "format": "MP4",
@@ -19733,6 +19741,6 @@ window.PORTAL_SYNCED = {
       "In-Store Marketing": "https://www.dropbox.com/scl/fo/07dqp1yyeg1n23qt643vt/AEIQ2xEt9qTu_IX5QpqBHNE?rlkey=seirnyy1wt27naiaziuw7toqg&dl=1",
       "Documents": "https://www.dropbox.com/scl/fo/p00dqq2xzsrcpj9qu4q1i/AFw9baPG8GPK2JxZ06uY7jM?rlkey=4ms9w9xwtn44wy5lya68amlrw&dl=1"
     },
-    "updated": "2026-12-15"
+    "updated": "2026-12-22"
   }
 };
