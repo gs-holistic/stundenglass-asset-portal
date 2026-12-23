@@ -9751,6 +9751,14 @@ window.PORTAL_SYNCED = {
           "file": null
         },
         {
+          "name": "Green SG Modül Living Room",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/85mekjx7nrhhhjq98k6um/Green-SG-Mod-l-Living-Room.mp4?rlkey=lkyfk6uylpwtxvme2gka67u7w&dl=0",
+          "thumb": "assets/synced/modul/8f8a765b2c435d8e3f2d8e9c8b380c5f0557f11d48eef3f3a76dab477682d033.jpg",
+          "file": null
+        },
+        {
           "name": "Introducing Modül Dok Colored Glass",
           "type": "video",
           "format": "MP4",
@@ -11487,7 +11495,7 @@ window.PORTAL_SYNCED = {
       "Tyson 2.0 / TV Screen Videos": "https://www.dropbox.com/scl/fo/l113hsy2t7jg7isc5j644/AEJoSyRJYOYCw6cBXUD3bvg?rlkey=kh2d6y1irvmz1z23920gjlop4&dl=1",
       "UGC Videos": "https://www.dropbox.com/scl/fo/16eixxdyso12vmwvqo5f2/ADCWxAnn39JbGMhhBp_9m5M?rlkey=47xhl5jp0c96iwuzrjpogf6my&dl=1"
     },
-    "updated": "2026-10-01"
+    "updated": "2026-12-23"
   },
   "Accessories": {
     "folders": {
