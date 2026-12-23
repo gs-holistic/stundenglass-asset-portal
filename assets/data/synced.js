@@ -1043,6 +1043,14 @@ window.PORTAL_SYNCED = {
           "file": null
         },
         {
+          "name": "Green SG Modül Living Room",
+          "type": "video",
+          "format": "MP4",
+          "url": "https://www.dropbox.com/scl/fi/hsgjybpy8b2jecsv4bzev/Green-SG-Mod-l-Living-Room.mp4?rlkey=bz0994quymloxodcxs2u22zl1&dl=0",
+          "thumb": "assets/synced/gravity-infusers/8f8a765b2c435d8e3f2d8e9c8b380c5f0557f11d48eef3f3a76dab477682d033.jpg",
+          "file": null
+        },
+        {
           "name": "Olive Green Pasadena Flip B",
           "type": "video",
           "format": "MP4",
@@ -1784,7 +1792,7 @@ window.PORTAL_SYNCED = {
       "Violet Purple / In-Store Marketing": "https://www.dropbox.com/scl/fo/xxoxrw9cfturi9igz8srw/AG9qbPcbU9TCYAr1HOHu6eg?rlkey=8pjpw3xhqc7yyb7o9yijtdxmw&dl=1",
       "Violet Purple / Documents": "https://www.dropbox.com/scl/fo/ae8fj5g9sjn0qizvlatqm/AEOxtEc0hql0oHOSyuuYq_Q?rlkey=4xm183gtwqdmb8evkpg3dm60j&dl=1"
     },
-    "updated": "2026-12-22"
+    "updated": "2026-12-23"
   },
   "Kompact Gravity Infusers": {
     "folders": {
