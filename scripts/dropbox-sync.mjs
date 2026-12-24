@@ -1,6 +1,6 @@
 /* =============================================================================
    DROPBOX SYNC — regenerates assets/data/synced.js from real Dropbox folders.
-   Runs in GitHub Actions (see .github/workflows/dropbox-sync.yml). Node 18+.
+   Runs in GitHub Actions (see .github/workflows/dropbox-sync.yml). Node 24.
 
    Env (GitHub Secrets): DROPBOX_APP_KEY, DROPBOX_APP_SECRET, DROPBOX_REFRESH_TOKEN
 
@@ -14,7 +14,7 @@
    under assets/synced/<slug>/, so unchanged files are never re-downloaded.
    Writes window.PORTAL_SYNCED into assets/data/synced.js.
    ========================================================================== */
-import { writeFileSync, readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync, rmSync, createWriteStream } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync, existsSync, readdirSync, unlinkSync, rmSync, renameSync, statSync, createWriteStream } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { Readable } from "node:stream";
@@ -46,7 +46,11 @@ if (!APP_KEY || !APP_SECRET || !REFRESH) {
 //   deep: true      → recurse nested shoot folders (colorway → type → shoot)
 //   flat: "Logos"   → bucket a flat (subfolder-less) folder under this name
 //   pngThumbs: true → keep transparent PNG logo thumbnails (don't flatten to white)
+//   hiddenFolders: ["X"] → never publish these top-level Dropbox folders (exact
+//                     folder name, ignoring case). "Download all" still zips them,
+//                     because that link is the whole Dropbox folder.
 const truncated = [];   // products whose walk came back implausibly short
+const skipped = [];     // products, folders and catalogs that could not be read
 const PRODUCTS = [
   // Catalogs go FIRST: they're a handful of direct file links and finish in
   // seconds, so they publish immediately instead of queueing behind the
@@ -77,7 +81,11 @@ const PRODUCTS = [
   // folders (e.g. "Black / Product Photos"), which powers the portal drill-down:
   // color/edition → category → files. Full recursive `deep` mode is avoided here
   // because its extra list calls got throttled by Dropbox on big first passes.
-  { name: "Gravity Infusers",         slug: "gravity-infusers",         link: "https://www.dropbox.com/scl/fo/3j4un063pxgcbtl7yqq5z/ACmVjEjB25HyZTAucWfMCLk?rlkey=b620zqgmr0hxb5lbtazvd4qfk&dl=0" },
+  //
+  // PRE-LAUNCH: "Khalifa V3" also has its own unlisted product below, so keep it
+  // off this listed page. At launch, delete `hiddenFolders` from this line; the
+  // next sync publishes the folder with the same share links as before.
+  { name: "Gravity Infusers",         slug: "gravity-infusers",         hiddenFolders: ["Khalifa V3"], link: "https://www.dropbox.com/scl/fo/3j4un063pxgcbtl7yqq5z/ACmVjEjB25HyZTAucWfMCLk?rlkey=b620zqgmr0hxb5lbtazvd4qfk&dl=0" },
   { name: "Kompact Gravity Infusers", slug: "kompact-gravity-infusers", link: "https://www.dropbox.com/scl/fo/ao5gxkfe1rsfeupwxuosk/h?rlkey=ji0x0ttk1kth2s9yqyatd16sv&dl=0" },
   { name: "Classic Gravity Infusers", slug: "classic-gravity-infusers", link: "https://www.dropbox.com/scl/fo/zg2lt1b24hyg51akxtqyr/h?rlkey=umf2vggz3vro82dduczc419q1&dl=0" },
   { name: "Modül",                    slug: "modul",                    link: "https://www.dropbox.com/scl/fo/so2i8hzeo5p3ikqx1e1ej/h?rlkey=rb1vhopjo5qyoft8eqr7bgz0v&dl=0" },
@@ -167,26 +175,37 @@ async function getToken() {
   throw new Error(lastErr);
 }
 
+const sleep = (ms) => new Promise((s) => setTimeout(s, ms));
+
+// Unreadable folders are skipped, not fatal, so a real Dropbox outage would retry
+// every remaining folder for ~30s each. After 3 calls in a row run out of retries,
+// stop asking: everything left is skipped and keeps its previous files.
+let outages = 0;
+
 async function rpc(tok, endpoint, body) {
+  if (outages >= 3) throw new Error(endpoint + " not tried: Dropbox is unavailable");
   // Retry transient Dropbox failures — 5xx server errors and 429 rate limits —
   // with exponential backoff, so a momentary hiccup (e.g. "list_folder 500
   // unexpected error") doesn't abort the whole sync.
   let lastErr = "";
   for (let attempt = 0; attempt < 6; attempt++) {
-    const r = await fetch("https://api.dropboxapi.com/2/" + endpoint, {
-      method: "POST",
-      headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    if (r.ok) return r.json();
-    lastErr = endpoint + " " + r.status + " " + (await r.text());
-    if ((r.status >= 500 || r.status === 429) && attempt < 5) {
-      const wait = r.status === 429 ? 2000 * (attempt + 1) : Math.min(1000 * 2 ** attempt, 15000);
-      console.error("retrying " + endpoint + " after " + r.status + " (attempt " + (attempt + 1) + ")");
-      await new Promise((s) => setTimeout(s, wait));
-      continue;
-    }
-    break;
+    let status;
+    try {
+      const r = await fetch("https://api.dropboxapi.com/2/" + endpoint, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (r.ok) { const j = await r.json(); outages = 0; return j; }
+      status = r.status;
+      lastErr = endpoint + " " + status + " " + (await r.text());
+    } catch (e) { status = "network error"; lastErr = endpoint + " " + status + ": " + e.message; }
+    const transient = status === "network error" || status >= 500 || status === 429;
+    if (!transient) { outages = 0; break; }
+    if (attempt === 5) { outages++; break; }
+    const wait = status === 429 ? 2000 * (attempt + 1) : Math.min(1000 * 2 ** attempt, 15000);
+    console.error("retrying " + endpoint + " after " + status + " (attempt " + (attempt + 1) + ")");
+    await sleep(wait);
   }
   throw new Error(lastErr);
 }
@@ -233,12 +252,17 @@ async function listFolder(tok, link, path, recursive) {
   return entries;
 }
 
-// Terminal, per-path Dropbox errors: one folder being content-restricted (DMCA),
-// deleted mid-sync, or permission-locked shouldn't abort the entire run. These are
-// 409s that retrying can't fix, so we skip that folder/subtree and keep going.
-const SKIPPABLE_PATH_ERRORS = /restricted_content|not_found|not_folder|no_permission|malformed_path/;
-function isSkippablePathError(msg) { return SKIPPABLE_PATH_ERRORS.test(msg || ""); }
-function pathErrorTag(msg) { return (SKIPPABLE_PATH_ERRORS.exec(msg || "") || [, "error"])[0] || "error"; }
+// One unreadable folder (content-restricted, permission-locked, or a Dropbox
+// error that outlived rpc()'s retries) shouldn't abort the entire run. Skip it,
+// keep what was published for it, finish the rest, then fail the run at the end.
+// A folder that was really deleted or renamed never gets here: it is simply
+// missing from its parent's listing, so its files drop off as they should.
+const PATH_ERRORS = /restricted_content|not_found|not_folder|no_permission|malformed_path/;
+function errorTag(msg) { return (PATH_ERRORS.exec(msg || "") || [String(msg).slice(0, 80)])[0]; }
+function skip(what, msg) {
+  skipped.push(`${what} [${errorTag(msg)}]`);
+  console.error(`  ! skipped ${what} [${errorTag(msg)}], keeping its previous files`);
+}
 
 // Recursively collect every file under `base`, labelling each with its path
 // relative to `base` (e.g. "Renders / MJ Arsenal · 10mm_Female"). Used for `deep`
@@ -288,14 +312,22 @@ async function thumbV2(tok, link, path, outFile) {
 // Download a file from the shared link to disk (streamed — safe for big videos).
 // `path` locates a file *inside* a shared folder; for a shared link that already
 // points at a single file (/scl/fi/…) it must be omitted, or Dropbox 400s.
-async function downloadFile(tok, link, path, outFile) {
+// Lands in a .part file and is renamed only once complete (`size` = expected
+// bytes), so a dropped connection never leaves a broken file under the real name.
+async function downloadFile(tok, link, path, outFile, size) {
   const arg = path ? { url: link, path } : { url: link };
   const r = await fetch("https://content.dropboxapi.com/2/sharing/get_shared_link_file", {
     method: "POST",
     headers: { Authorization: "Bearer " + tok, "Dropbox-API-Arg": apiArg(arg) },
   });
   if (!r.ok) { warnOnce("dl", "download failed " + r.status + ": " + (await r.text()).slice(0, 200)); return false; }
-  await pipeline(Readable.fromWeb(r.body), createWriteStream(outFile));
+  const part = outFile + ".part";
+  try {
+    await pipeline(Readable.fromWeb(r.body), createWriteStream(part));
+    const got = statSync(part).size;
+    if (size != null && got !== size) throw new Error(`incomplete download: ${got} of ${size} bytes`);
+    renameSync(part, outFile);
+  } finally { rmSync(part, { force: true }); }
   return true;
 }
 
@@ -359,18 +391,48 @@ function git(...args) {
 git("config", "user.name", "dropbox-sync[bot]");
 git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com");
 
-// Commit + push whatever the sync has produced so far (its own files only).
-function saveProgress(note) {
-  writeFileSync(SYNCED_FILE, "window.PORTAL_SYNCED = " + JSON.stringify(synced, null, 2) + ";\n");
-  git("add", "assets/data/synced.js", "assets/synced");
-  try { execFileSync("git", ["diff", "--cached", "--quiet"], { stdio: "pipe" }); return; } catch { /* has changes */ }
-  if (!git("commit", "-m", `Dropbox sync: ${note} [skip ci]`)) return;
-  for (let i = 0; i < 5; i++) {
-    if (git("push")) { console.log(`  ↳ committed progress: ${note}`); return; }
-    git("rebase", "--abort");
-    git("pull", "--rebase", "--autostash", "origin", "main");
+// The files this sync owns. It never commits anything else.
+const OWNED = [SYNCED_FILE, "assets/synced"];
+const gitOut = (...args) => execFileSync("git", args, { stdio: "pipe" }).toString().trim();
+const BRANCH = gitOut("rev-parse", "--abbrev-ref", "HEAD");
+let unpushed = false;   // a commit exists that GitHub doesn't have yet
+
+function commitOwned(note) {
+  git("add", ...OWNED);
+  if (git("diff", "--cached", "--quiet")) return;   // nothing changed
+  if (!git("commit", "-m", `Dropbox sync: ${note} [skip ci]`)) throw new Error("git commit failed: " + note);
+  unpushed = true;
+}
+
+// Someone pushed while we were syncing: put our files on top of the new tip as one
+// fresh commit. Unlike a rebase this can't conflict, and it can't touch their work
+// because only OWNED paths are carried over.
+function moveOntoRemote(note) {
+  const ours = gitOut("rev-parse", "HEAD");
+  if (!git("fetch", "origin", BRANCH) || !git("reset", "--keep", "FETCH_HEAD")) return;
+  if (!git("restore", `--source=${ours}`, "--staged", "--worktree", "--", ...OWNED)) throw new Error("could not carry the sync's files onto " + BRANCH);
+  unpushed = false;
+  commitOwned(note);
+}
+
+// Returns false if every push was rejected. The commit stays in place, so the next
+// save carries it too; only the last save of the run has to succeed.
+async function push(note, tries) {
+  for (let i = 1; unpushed; i++) {
+    if (git("push", "origin", `HEAD:${BRANCH}`)) { unpushed = false; console.log(`  ↳ committed progress: ${note}`); break; }
+    if (i >= tries) { console.error(`  ↳ could not push progress for ${note}`); return false; }
+    console.error(`  ↳ push rejected (attempt ${i} of ${tries}), retrying on the latest ${BRANCH}`);
+    await sleep(2000 * i);
+    moveOntoRemote(note);
   }
-  console.error(`  ↳ could not push progress for ${note}`);
+  return true;
+}
+
+// Commit + push whatever the sync has produced so far (its own files only).
+async function saveProgress(note, tries = 3) {
+  writeFileSync(SYNCED_FILE, "window.PORTAL_SYNCED = " + JSON.stringify(synced, null, 2) + ";\n");
+  commitOwned(note);
+  return push(note, tries);
 }
 
 // Products defined as a list of DIRECT file links (currently just Catalogs) skip
@@ -390,6 +452,7 @@ async function syncDirectFiles(p) {
   function keepPrevious(spec, why) {
     const prev = prevOut.find((x) => x.url === dlLink(spec.link));
     console.error(`  ! ${why}: ${spec.link.slice(0, 60)}…` + (prev ? ` — keeping previous "${prev.name}"` : ""));
+    skipped.push(`${p.name} / ${prev ? prev.name : spec.link.split("?")[0].split("/").pop()} [${why}]`);
     if (!prev) return;
     out.push(prev);
     if (prev.file) keepFiles.add(prev.file.split("/").pop());
@@ -408,11 +471,13 @@ async function syncDirectFiles(p) {
 
     const cf = `${rev}.${e}`;
     const localPath = join(filesDir, cf);
-    if (!existsSync(localPath)) {
+    // The size check also repairs a partial file committed by an older sync.
+    const complete = () => existsSync(localPath) && (meta.size == null || statSync(localPath).size === meta.size);
+    if (!complete()) {
       console.error(`  ↓ ${name}`);
-      try { await downloadFile(tok, spec.link, "", localPath); } catch (e) { console.error(`  ! ${e.message}`); }
+      try { await downloadFile(tok, spec.link, "", localPath, meta.size); } catch (e) { console.error(`  ! ${e.message}`); }
     }
-    if (!existsSync(localPath)) { keepPrevious(spec, "download failed"); continue; }
+    if (!complete()) { keepPrevious(spec, "download failed"); continue; }
     keepFiles.add(cf);
 
     // First-page cover for the catalog card.
@@ -445,8 +510,10 @@ async function syncDirectFiles(p) {
     try { rmSync(join(filesDir, f), { force: true }); } catch {}
   }
   console.error(`${p.name}: ${out.length} file(s)`);
-  saveProgress(p.name);
+  await saveProgress(p.name);
 }
+
+const liveIds = {};   // link cache file -> every Dropbox id seen this run (for pruning)
 
 for (const p of PRODUCTS) {
   if (p.files) { await syncDirectFiles(p); continue; }
@@ -465,28 +532,50 @@ for (const p of PRODUCTS) {
   // per-folder share link below so "Download folder" zips EXACTLY that folder.
   // Without the id it silently fell back to the whole-product zip — so a 9-file
   // "Product Photos" handed you all 105 files.
+  // Hidden folders leave the previous data first, so they are never carried over
+  // and never count as "missing" in the shrink guard below.
+  const norm = (x) => x.trim().toLowerCase();
+  const hidden = new Set((p.hiddenFolders || []).map(norm));
+  const isHidden = (label) => hidden.has(norm(label.split(" / ")[0]));
+  const prev = synced[p.name] || {};
+  for (const map of [prev.folders, prev.folderLinks]) {
+    for (const k of Object.keys(map || {})) if (isHidden(k)) delete map[k];
+  }
+  const prevFolders = prev.folders || {}, prevLinks = prev.folderLinks || {};
+  const skippedBefore = skipped.length;
+
   let top;
   try { top = await listFolder(tok, p.link, ""); }
   catch (e) {
-    // If a whole product's root listing is restricted/gone, skip just this product
-    // and keep the rest of the run (its previously-synced data is preserved).
-    if (isSkippablePathError(e.message)) { console.error("! skipped product [" + pathErrorTag(e.message) + "]: " + p.name); continue; }
-    throw e;
+    // If a whole product's root listing fails, skip just this product and keep
+    // the rest of the run (its previously-synced data is preserved).
+    skip(p.name, e.message);
+    continue;
+  }
+  for (const h of hidden) {
+    if (!top.some((e) => e[".tag"] === "folder" && norm(e.name) === h)) {
+      console.log(`::warning::${p.name}: hidden folder "${h}" is not in Dropbox. If it was renamed, it is now public; update hiddenFolders.`);
+    }
   }
   const folderSpecs = [];
   const folderIds = {};   // "A / B" -> Dropbox folder id, for EVERY folder (leaf or not)
+  const carried = [];     // folders kept from the previous sync because a read failed
+  // Hold the skipped subtree's place in the folder order, so its data doesn't move.
+  function carryOver(label) {
+    const under = (k) => k === label || k.startsWith(label + " / ");
+    for (const k of Object.keys(prevFolders).filter(under)) { carried.push(k); folderSpecs.push({ name: k, files: [] }); }
+    for (const k of Object.keys(prevLinks).filter(under)) if (!(k in folderIds)) folderIds[k] = null;
+  }
   async function walkFolder(base, label, entries, id) {
     if (label && id) folderIds[label] = id;
     if (!entries) {
       try { entries = await listFolder(tok, p.link, base); }
       catch (e) {
-        // A restricted/deleted/locked folder: skip it and its subtree, keep walking
-        // the siblings, so one bad folder can't discard the whole product's sync.
-        if (isSkippablePathError(e.message)) {
-          warnOnce("skip:" + base, "  ! skipped folder [" + pathErrorTag(e.message) + "]: " + (label || "(root)"));
-          return;
-        }
-        throw e;
+        // Skip this folder and its subtree but keep walking the siblings, so one
+        // bad folder can't discard the whole product's sync.
+        skip(p.name + " / " + label, e.message);
+        carryOver(label);
+        return;
       }
     }
     const direct = entries.filter((e) => e[".tag"] === "file");
@@ -494,7 +583,7 @@ for (const p of PRODUCTS) {
       direct.forEach((f) => { f.relPath = base + "/" + f.name; f.displayName = f.name.replace(/\.[^.]+$/, ""); });
       folderSpecs.push({ name: label || p.flat || "Files", prefix: base, files: direct });
     }
-    const subFolders = entries.filter((e) => e[".tag"] === "folder");
+    const subFolders = entries.filter((e) => e[".tag"] === "folder" && !(base === "" && hidden.has(norm(e.name))));
     subFolders.sort((a, b) => {
       const da = FOLDER_ALIAS[a.name] || a.name, db = FOLDER_ALIAS[b.name] || b.name;
       const ia = FOLDER_ORDER.indexOf(da), ib = FOLDER_ORDER.indexOf(db);
@@ -537,7 +626,7 @@ for (const p of PRODUCTS) {
       try {
         if (p.commitFiles && size <= MAX_COMMIT && type !== "video") {
           const cf = `${hash}.${e}`;
-          if (!existsSync(join(filesDir, cf))) await downloadFile(tok, p.link, path, join(filesDir, cf));
+          if (!existsSync(join(filesDir, cf))) await downloadFile(tok, p.link, path, join(filesDir, cf), f.size);
           if (existsSync(join(filesDir, cf))) { fileRel = `assets/synced/${p.slug}/files/${cf}`; keepFiles.add(cf); }
         }
         const localOrig = fileRel ? join(filesDir, `${hash}.${e}`) : null;
@@ -547,7 +636,7 @@ for (const p of PRODUCTS) {
         if (LIGHT.test(f.name) && type !== "video") {
           const tn = hash + "-lt2.jpg";
           if (!existsSync(join(dir, tn))) {
-            const src = localOrig || (await downloadFile(tok, p.link, path, tmp + "." + e) ? tmp + "." + e : null);
+            const src = localOrig || (await downloadFile(tok, p.link, path, tmp + "." + e, f.size) ? tmp + "." + e : null);
             if (src) { grayThumb(src, join(dir, tn), e); if (src === tmp + "." + e) unlinkSync(src); }
           }
           if (existsSync(join(dir, tn))) { thumb = `assets/synced/${p.slug}/${tn}`; keep.add(tn); }
@@ -562,7 +651,7 @@ for (const p of PRODUCTS) {
           // NOT committed — it downloads from Dropbox like everything else.
           const tn = hash + "-svg.png";
           if (!existsSync(join(dir, tn))) {
-            const src = (await downloadFile(tok, p.link, path, tmp + ".svg")) ? tmp + ".svg" : null;
+            const src = (await downloadFile(tok, p.link, path, tmp + ".svg", f.size)) ? tmp + ".svg" : null;
             if (src) {
               try { execFileSync("convert", ["-background", "none", src, "-resize", "640x480>", join(dir, tn)], { stdio: "ignore" }); }
               catch (e2) { warnOnce("svgthumb", "svg thumb failed: " + e2.message); }
@@ -575,7 +664,7 @@ for (const p of PRODUCTS) {
           // alpha to white, so resize the original with ImageMagick to keep it.
           const tn = hash + "-tr.png";
           if (!existsSync(join(dir, tn))) {
-            const src = (await downloadFile(tok, p.link, path, tmp + "." + e)) ? tmp + "." + e : null;
+            const src = (await downloadFile(tok, p.link, path, tmp + "." + e, f.size)) ? tmp + "." + e : null;
             if (src) {
               try { execFileSync("convert", [src + "[0]", "-resize", "640x480>", join(dir, tn)], { stdio: "ignore" }); }
               catch (e2) { warnOnce("pngthumb", "png thumb failed: " + e2.message); }
@@ -590,14 +679,14 @@ for (const p of PRODUCTS) {
         } else if (type === "pdf" || e === "ai") {
           const tn = hash + ".jpg";
           if (!existsSync(join(dir, tn))) {
-            const src = localOrig || (await downloadFile(tok, p.link, path, tmp + ".pdf") ? tmp + ".pdf" : null);
+            const src = localOrig || (await downloadFile(tok, p.link, path, tmp + ".pdf", f.size) ? tmp + ".pdf" : null);
             if (src) { pdfFirstPage(src, join(dir, hash)); if (src === tmp + ".pdf") unlinkSync(src); }
           }
           if (existsSync(join(dir, tn))) { thumb = `assets/synced/${p.slug}/${tn}`; keep.add(tn); }
         } else if (type === "video") {
           const tn = hash + ".jpg";
           if (!existsSync(join(dir, tn))) {
-            const src = localOrig || (await downloadFile(tok, p.link, path, tmp + "." + e) ? tmp + "." + e : null);
+            const src = localOrig || (await downloadFile(tok, p.link, path, tmp + "." + e, f.size) ? tmp + "." + e : null);
             if (src) { videoFrame(src, join(dir, tn)); if (src === tmp + "." + e) unlinkSync(src); }
           }
           if (existsSync(join(dir, tn))) { thumb = `assets/synced/${p.slug}/${tn}`; keep.add(tn); }
@@ -616,23 +705,26 @@ for (const p of PRODUCTS) {
         // the work it already did and the next run resumes instead of restarting.
         if (minted % 250 === 0) {
           writeFileSync(linkCacheFile, JSON.stringify(linkCache));
-          git("add", "assets/synced");
-          let dirty = true;
-          try { execFileSync("git", ["diff", "--cached", "--quiet"], { stdio: "pipe" }); dirty = false; } catch {}
-          if (dirty && git("commit", "-m", `Dropbox sync: ${p.name} progress (${minted} links) [skip ci]`)) {
-            for (let i = 0; i < 5; i++) {
-              if (git("push")) break;
-              git("rebase", "--abort");
-              git("pull", "--rebase", "--autostash", "origin", "main");
-            }
-          }
+          const note = `${p.name} progress (${minted} links)`;
+          commitOwned(note);
+          await push(note, 3);
           console.log(`  ↳ ${p.name}: checkpointed ${minted} new links`);
         }
       }
 
       out.push({ name: f.displayName || f.name.replace(/\.[^.]+$/, ""), type, format: e.toUpperCase(), url: dlUrl || p.link, thumb, file: fileRel });
     }
-    if (out.length) folders[spec.name] = (folders[spec.name] || []).concat(out);  // concat so aliased names merge
+    folders[spec.name] = (folders[spec.name] || []).concat(out);  // concat so aliased names merge
+  }
+  // Fill in the folders that couldn't be read. Two Dropbox folders can share one
+  // aliased name ("Video" + "Social Videos"), so add only what isn't there already.
+  for (const k of carried) {
+    const have = new Set(folders[k].map((x) => x.url));
+    for (const x of prevFolders[k]) {
+      if (!have.has(x.url)) folders[k].push(x);
+      if (x.thumb) keep.add(x.thumb.split("/").pop());
+      if (x.file) keepFiles.add(x.file.split("/").pop());
+    }
   }
 
   // Per-folder Dropbox share link (cached by folder id) so "Download folder" zips
@@ -644,6 +736,7 @@ for (const p of PRODUCTS) {
   let folderLinksMinted = 0;
   for (const path of Object.keys(folderIds)) {
     const id = folderIds[path];
+    if (!id) { folderLinks[path] = prevLinks[path]; continue; }   // inside a skipped folder
     let fl = linkCache[id];
     if (!fl) {
       try { fl = await sharedFileLink(tok, id); } catch { fl = null; }
@@ -659,15 +752,15 @@ for (const p of PRODUCTS) {
   if (folders[rootBucket] && !folderLinks[rootBucket]) folderLinks[rootBucket] = dlLink(p.link);
 
   writeFileSync(linkCacheFile, JSON.stringify(linkCache));
+  liveIds[linkCacheFile] = new Set(folderSpecs.flatMap((s) => s.files.map((f) => f.id)).concat(Object.values(folderIds)));
 
-  // A walk can come back SHORT without failing: walkFolder() deliberately skips a
-  // restricted/locked folder and its whole subtree so one bad folder can't kill the
-  // run. But the write below REPLACES the product's folder map outright, and the
-  // result is committed and deployed with nothing having "failed" — a retailer just
-  // finds a product missing hundreds of files. Real deletions are gradual (the
-  // largest genuine drop observed here is ~3%); a >50% collapse is a truncated walk.
-  const prevFolders = (synced[p.name] || {}).folders;
-  const prevTotal = prevFolders ? Object.values(prevFolders).reduce((n, a) => n + a.length, 0) : 0;
+  // A walk can come back SHORT without any call failing (Dropbox returns an
+  // incomplete listing). The write below REPLACES the product's folder map outright,
+  // and the result is committed and deployed with nothing having "failed" — a
+  // retailer just finds a product missing hundreds of files. Real deletions are
+  // gradual (the largest genuine drop observed here is ~3%); a >50% collapse is a
+  // truncated walk.
+  const prevTotal = Object.values(prevFolders).reduce((n, a) => n + a.length, 0);
   const total = Object.values(folders).reduce((n, a) => n + a.length, 0);
   // A deliberate large deletion (a colorway retired) needs a way past the guard:
   // run the workflow by hand with "allow_shrink" set to the product name(s).
@@ -683,7 +776,9 @@ for (const p of PRODUCTS) {
   } else {
     // Newest file date in the product, so the portal's "updated …" line tracks
     // Dropbox instead of a hand-set date that never moves.
-    const newest = folderSpecs.flatMap((s) => s.files).map((f) => f.server_modified || "").sort().pop() || "";
+    const dates = folderSpecs.flatMap((s) => s.files).map((f) => f.server_modified || "");
+    if (skipped.length > skippedBefore) dates.push(prev.updated || "");   // a skipped folder may hold the newest file
+    const newest = dates.sort().pop() || "";
     synced[p.name] = { folders, dropbox: dlLink(p.link), folderLinks, ...(newest ? { updated: newest.slice(0, 10) } : {}) };
     // Prune thumbnails / originals for files that no longer exist.
     for (const fn of readdirSync(dir)) if (fn !== "files" && !keep.has(fn)) { try { unlinkSync(join(dir, fn)); } catch {} }
@@ -694,14 +789,32 @@ for (const p of PRODUCTS) {
   console.log(`${p.name}: ${folderSpecs.length} folders, ${total} files, ${withThumb} thumbnails, ${withLink} per-file links`);
   // Persist + publish this product immediately, so hours of rate-limited link
   // minting survive a cancelled/timed-out run and the next one resumes.
-  saveProgress(p.name);
+  await saveProgress(p.name);
 }
 
-saveProgress("all products");
+// Drop cached links for files and folders that have left Dropbox. Only after a run
+// that read everything: a skipped folder's ids look exactly like deleted ones.
+if (!skipped.length && !truncated.length) {
+  for (const [file, ids] of Object.entries(liveIds)) {
+    const cache = JSON.parse(readFileSync(file, "utf8"));
+    const live = Object.entries(cache).filter(([id]) => ids.has(id));
+    const gone = Object.keys(cache).length - live.length;
+    if (!gone) continue;
+    writeFileSync(file, JSON.stringify(Object.fromEntries(live)));
+    console.log(`  ↳ removed ${gone} stale link(s) from ${file}`);
+  }
+}
+
+const published = await saveProgress("all products", 6);
 console.log("Wrote assets/data/synced.js");
+if (skipped.length) {
+  console.log(`::error::Dropbox sync could not read ${skipped.length} item(s); their previous files are still live.`);
+  skipped.forEach((t) => console.error("    " + t));
+}
 if (truncated.length) {
   console.error("\n! Kept previous data for " + truncated.length + " product(s) whose walk came back short:");
   truncated.forEach((t) => console.error("    " + t));
   console.error("Failing the run so this surfaces instead of publishing a gutted product.");
-  process.exit(1);
 }
+if (!published) console.log(`::error::Every push to ${BRANCH} was rejected, so this run's changes are not published.`);
+if (skipped.length || truncated.length || !published) process.exit(1);
