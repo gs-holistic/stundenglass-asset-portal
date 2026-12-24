@@ -651,6 +651,23 @@
     return String(s).toLowerCase().replace(/ü/g, "u").replace(/\+/g, " plus ")
       .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   }
+  // The deploy makes a small WebP twin of each synced thumbnail (scripts/build-
+  // thumbs.mjs) and lists the covered folders in PORTAL_SMALL_THUMBS. Small tiles
+  // use the twin; the photo viewer keeps the full one. If a twin is missing, the
+  // listener below swaps in the original before the tile's own onerror runs.
+  function tileSrc(u) {
+    var m = /^assets\/synced\/([^\/]+)\/([^\/]+)\.(?:jpe?g|png)$/i.exec(u || "");
+    return m && (window.PORTAL_SMALL_THUMBS || []).indexOf(m[1]) >= 0
+      ? 'src="assets/synced-sm/' + m[1] + "/" + m[2] + '.webp" data-full="' + escapeHTML(u) + '"'
+      : 'src="' + escapeHTML(u) + '"';
+  }
+  document.addEventListener("error", function (e) {
+    var img = e.target, full = img && img.tagName === "IMG" && img.getAttribute("data-full");
+    if (!full) return;
+    e.stopImmediatePropagation();
+    img.removeAttribute("data-full");
+    img.src = full;
+  }, true);
   // A product link, optionally deep into one of its folders:
   //   #stundenglass/gravity-infusers?f=Black%20%2F%20Product%20Photos
   // The folder rides in a ?f= suffix rather than more path segments, because both
@@ -1263,7 +1280,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     if (!preview.length) preview = logos.filter(function (x) { return x.thumb; }).slice(0, 2);
     var tiles = preview.map(function (x) {
       var dark = /white|reverse/i.test(x.name);
-      var media = x.thumb ? '<img src="' + x.thumb + '" alt="' + x.name.replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
+      var media = x.thumb ? "<img " + tileSrc(x.thumb) + ' alt="' + x.name.replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
       return '<button class="logo-tile' + (dark ? " dark" : "") + '" data-logodl="' + escapeHTML(x.url || "#") + '" data-logoname="' + escapeHTML(fileLabel(x)) + '" title="' + escapeHTML(tr("Download") + " " + fileLabel(x)) + '">' +
         media + "</button>";
     }).join("");
@@ -1578,7 +1595,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var f = r.file, isVid = f.type === "video";
     var safe = r.label.replace(/"/g, "");
     var media = f.thumb
-      ? '<img src="' + f.thumb + '" alt="' + safe + '" loading="lazy"/>'
+      ? "<img " + tileSrc(f.thumb) + ' alt="' + safe + '" loading="lazy"/>'
       : icon(typeIcon[f.type] || "photo");
     // Everything downloads from Dropbox, except the catalogs, which are committed
     // same-origin (f.file) and so can be saved directly under a real filename.
@@ -1692,7 +1709,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var previewMats = featured ? [featured] : mats.slice(0, 2);
     var tiles = previewMats.map(function (x) {
       var lbl = instoreLabel(x), cap = fileLabel(x);
-      var media = x.thumb ? '<img src="' + x.thumb + '" alt="' + cap.replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
+      var media = x.thumb ? "<img " + tileSrc(x.thumb) + ' alt="' + cap.replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
       return '<a class="logo-tile" href="#materials" title="' + tr("Order marketing materials") + '">' + media + "</a>";
     }).join("");
 
@@ -2161,7 +2178,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         var li = lbItems.length;
         lbItems.push({ src: m.thumb, name: nm, url: m.url || m.thumb });
         thumb = '<button class="mat-thumb mat-thumb-zoom" data-lbi="' + li + '" title="' + tr("Click preview to enlarge") + '" aria-label="' + tr("Enlarge {name}").replace("{name}", nmAttr) + '">' +
-          '<img src="' + m.thumb + '" alt="' + nmAttr + '" loading="lazy"/>' +
+          "<img " + tileSrc(m.thumb) + ' alt="' + nmAttr + '" loading="lazy"/>' +
           '<span class="mat-zoom-badge">' + icon("search") + "</span></button>";
       } else {
         thumb = '<div class="mat-thumb">' + window.__icon("photo") + "</div>";
@@ -3014,7 +3031,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       // If the image 404s (pruned thumbnail), swap back to the icon rather than
       // leaving a broken-image box on the card.
       return cover
-        ? '<img src="' + escapeHTML(cover) + '" alt="" loading="lazy" decoding="async"' +
+        ? "<img " + tileSrc(cover) + ' alt="" loading="lazy" decoding="async"' +
             " onerror=\"var c=this.closest('.fcard');if(c)c.classList.add('no-img');this.parentNode.innerHTML=window.__icon('" + ic + "')\"/>"
         : window.__icon(ic);
     }
@@ -3491,7 +3508,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var prodName = p.title || (p.name.indexOf(BRANDS[p.brand].name) === 0 ? p.name : BRANDS[p.brand].name + " " + p.name);
     var note = '<p class="pkg-note">' + tr("{name} specific in-store materials.").replace("{name}", prodName) + "</p>";
     var tiles = items.map(function (x) {
-      var media = x.thumb ? '<img src="' + x.thumb + '" alt="' + fileLabel(x).replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
+      var media = x.thumb ? "<img " + tileSrc(x.thumb) + ' alt="' + fileLabel(x).replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
       var lbl = instoreLabel(x);
       var cap = lbl ? '<span class="instore-tile-cap"><span class="instore-tile-nm">' + escapeHTML(tr(lbl.name)) +
         "</span><span class=\"instore-tile-dim\">" + escapeHTML(lbl.dim) + "</span>" +
@@ -3883,7 +3900,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       // filename containing HTML or a quote can't break markup or inject.
       var nm = fileLabel(file), nmSafe = escapeHTML(nm), nmAttr = nm.replace(/"/g, "");
       var thumb = hasImg
-        ? '<img src="' + escapeHTML(file.thumb) + '" alt="' + nmAttr + '" loading="lazy" onerror="this.parentNode.innerHTML=window.__icon(\'' + (typeIcon[file.type] || "file") + '\')"/>' + badge
+        ? "<img " + tileSrc(file.thumb) + ' alt="' + nmAttr + '" loading="lazy" onerror="this.parentNode.innerHTML=window.__icon(\'' + (typeIcon[file.type] || "file") + '\')"/>' + badge
         : window.__icon(typeIcon[file.type] || "file");
       var dlUrl = file.file || file.url || "#", copyUrl = file.url || "#";
       return (
