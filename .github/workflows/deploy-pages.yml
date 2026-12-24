@@ -13,6 +13,10 @@ on:
       - "assets/**"
       - ".nojekyll"
       - "CNAME"
+      - "404.html"
+      - "robots.txt"
+      - "apple-touch-icon.png"
+      - "scripts/build-*.mjs"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
   # Publish after the Dropbox sync commits fresh assets (its commit carries
@@ -52,16 +56,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Publish only the static site — index.html + assets/** + .nojekyll + CNAME —
+      # Publish only the static site — the root files named here + assets/** —
       # not scripts/, .github/, or any local-only helpers. CNAME must be published
       # or GitHub Pages drops the custom domain (assets.stundenglass.com) on every deploy.
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html 404.html robots.txt apple-touch-icon.png _site/
           cp -R assets _site/assets
           [ -f .nojekyll ] && cp .nojekyll _site/.nojekyll || touch _site/.nojekyll
           [ -f CNAME ] && cp CNAME _site/CNAME || true
+
+      # sitemap.xml, llms.txt and llms-full.txt, written from the site's own data on
+      # every deploy so they stay current. Fails if a pre-launch (`unlisted`) product
+      # or the internal "V3" name would end up in one of them.
+      - name: Write sitemap and llms files
+        run: node scripts/build-seo.mjs _site
 
       # Stamp the cache-bust token. index.html ships "?v=dev"; the PUBLISHED copy
       # gets the commit SHA, so every deploy serves fresh CSS/JS on a normal reload
