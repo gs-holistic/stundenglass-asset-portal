@@ -56,7 +56,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Publish only the static site — the root files named here + assets/** —
       # not scripts/, .github/, or any local-only helpers. CNAME must be published
@@ -134,25 +134,26 @@ jobs:
       - name: Stamp asset versions
         run: node scripts/build-version.mjs _site html
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true   # .nojekyll; v4+ leaves dotfiles out by default
 
       # Deploy with up to 3 attempts. GitHub Pages occasionally returns a transient
       # "Deployment failed, try again later" — retrying almost always succeeds, so
       # the job only fails (and emails) if all three attempts hit it.
       - id: deploy1
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - if: steps.deploy1.outcome == 'failure'
         run: sleep 20
       - id: deploy2
         if: steps.deploy1.outcome == 'failure'
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         run: sleep 30
       - id: deployment
         if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
