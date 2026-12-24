@@ -26,11 +26,11 @@ jobs:
     # of restarting — and it can never block the queue for 6 hours.
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Install thumbnail tools (ffmpeg + poppler + ImageMagick)
         # A stalled Ubuntu mirror once hung this step for 20+ minutes (2026-10-01)
@@ -58,29 +58,14 @@ jobs:
           ALLOW_SHRINK: ${{ github.event.inputs.allow_shrink }}
         run: node scripts/dropbox-sync.mjs
 
-      - name: Commit & push if changed
+      # The sync commits and pushes its own files (assets/data/synced.js and
+      # assets/synced/**) as it goes, including when someone else pushes mid-run.
+      # This only proves that nothing was left behind, so a run can't end green
+      # with unpublished changes.
+      - name: Check that everything was published
         run: |
-          git config user.name "dropbox-sync[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # NOTE: the sync deliberately does NOT edit index.html. It only touches
-          # its own outputs (assets/data/synced.js + assets/synced/**), so a rebase
-          # can never conflict with hand edits to index.html. synced.js freshness
-          # is handled by GitHub Pages' cache TTL (~10 min) — plenty fast for an
-          # hourly asset sync — so no cache-bust token bump is needed here.
-          git add assets/data/synced.js assets/synced
-          if git diff --cached --quiet; then
-            echo "No changes from Dropbox."
-          else
-            git commit -m "Dropbox sync: refresh assets [skip ci]"
-            # Rebase onto any commits that landed while we were syncing (manual
-            # pushes or an overlapping run) and retry, so the push can't lose a
-            # race. Abort a failed rebase so we never spiral into a detached-HEAD
-            # unmerged state.
-            for i in 1 2 3 4 5; do
-              if git push; then echo "pushed"; break; fi
-              echo "push rejected (attempt $i) — rebasing and retrying"
-              git rebase --abort 2>/dev/null || true
-              git pull --rebase --autostash origin main || { git rebase --abort 2>/dev/null || true; git reset --hard HEAD; }
-              sleep 5
-            done
+          git fetch origin "$GITHUB_REF_NAME"
+          if ! git merge-base --is-ancestor HEAD FETCH_HEAD || [ -n "$(git status --porcelain -- assets/data/synced.js assets/synced)" ]; then
+            echo "::error::The sync left changes that were never pushed."
+            exit 1
           fi
