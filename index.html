@@ -90,6 +90,15 @@
       if (location.hash.length > 1 && !/^#catalog\//.test(location.hash)) c.add("deeplink");
       try {
         var q = /[?&]lang=([a-z]{2})/i.exec(location.search), l = q ? q[1].toLowerCase() : localStorage.getItem("portal_lang");
+        // The page waits for a translated visitor's language pack, so fetch it now
+        // rather than after app.js has run. The deploy fills in the version; it must
+        // match LANG_VER in app.js or the pack would load twice.
+        var packs = "dev";
+        if (packs !== "dev" && /^(es|de|it|fr|pt|sv|pl|da)$/.test(l)) {
+          var k = d.createElement("link");
+          k.rel = "preload"; k.as = "script"; k.href = "assets/data/i18n/" + l + ".js?v=" + packs;
+          d.head.appendChild(k);
+        }
         // Also when app.js is about to offer the visitor's own language: that bar
         // appears above the hero and would push a painted page down.
         if (!l && localStorage.getItem("portal_lang_asked") !== "1") {

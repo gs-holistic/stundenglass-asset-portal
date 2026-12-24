@@ -20,9 +20,13 @@ const hash = (files) => {
   return h.digest("hex").slice(0, 12);
 };
 
+const packsVersion = () => {
+  const dir = at("assets/data/i18n");
+  return hash(fs.readdirSync(dir).filter((f) => f.endsWith(".js")).sort().map((f) => path.join(dir, f)));
+};
+
 if (MODE === "packs") {
-  const dir = at("assets/data/i18n"), app = at("assets/js/app.js");
-  const v = hash(fs.readdirSync(dir).filter((f) => f.endsWith(".js")).sort().map((f) => path.join(dir, f)));
+  const app = at("assets/js/app.js"), v = packsVersion();
   const re = /\bLANG_VER\s*=\s*(["'])[^"']*\1/g, src = fs.readFileSync(app, "utf8");
   const n = (src.match(re) || []).length;
   if (n !== 1) fail(`Expected one LANG_VER = "..." in app.js, found ${n}: language pack cache-busting is broken.`);
@@ -31,13 +35,18 @@ if (MODE === "packs") {
 } else if (MODE === "html") {
   const page = at("index.html");
   let n = 0;
-  const html = fs.readFileSync(page, "utf8").replace(/((?:src|href)=")([^"?]+)\?v=dev(?=")/g, (_, attr, url) => {
+  let html = fs.readFileSync(page, "utf8").replace(/((?:src|href)=")([^"?]+)\?v=dev(?=")/g, (_, attr, url) => {
     if (!fs.existsSync(at(url))) fail(`index.html points at ${url}, which is not in the published copy.`);
     const v = hash([at(url)]);
     n++;
     console.log(`  ${url}?v=${v}`);
     return `${attr}${url}?v=${v}`;
   });
+  // The early language-pack preload uses the version app.js was stamped with.
+  const lang = packsVersion();
+  if (!fs.readFileSync(at("assets/js/app.js"), "utf8").includes(lang)) fail("app.js does not carry the current language pack version.");
+  if (!html.includes('packs = "dev"')) fail('No packs = "dev" in index.html: the language pack preload is broken.');
+  html = html.replace('packs = "dev"', `packs = "${lang}"`);
   if (!n) fail("No '?v=dev' tokens found in index.html: cache-bust stamping is broken.");
   if (html.includes("?v=dev")) fail("A '?v=dev' token in index.html was not stamped.");
   fs.writeFileSync(page, html);
