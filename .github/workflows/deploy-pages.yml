@@ -50,6 +50,8 @@ jobs:
     runs-on: ubuntu-latest
     # A normal deploy takes ~1 minute. This is a deadlock breaker, not a budget.
     timeout-minutes: 20
+    env:
+      BUILD_TOOLS: ${{ github.workspace }}/../build-tools
     environment:
       name: github-pages
       url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deployment.outputs.page_url }}
@@ -86,6 +88,19 @@ jobs:
       # that edits a published file has to happen before it is hashed.
       - name: Stamp language pack version
         run: node scripts/build-version.mjs _site packs
+
+      # Pinned tools, kept outside the repo and the site. If npm is down the steps
+      # that use them publish the untouched files instead, so a deploy never waits
+      # on the registry.
+      - name: Install build tools
+        timeout-minutes: 3
+        continue-on-error: true
+        run: >
+          npm install --prefix "$BUILD_TOOLS" --no-save --ignore-scripts --no-audit --no-fund
+          esbuild@0.28.2
+
+      - name: Minify the published CSS and JS
+        run: node scripts/build-minify.mjs _site
 
       - name: Stamp asset versions
         run: node scripts/build-version.mjs _site html
