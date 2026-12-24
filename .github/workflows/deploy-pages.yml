@@ -67,6 +67,11 @@ jobs:
           [ -f .nojekyll ] && cp .nojekyll _site/.nojekyll || touch _site/.nojekyll
           [ -f CNAME ] && cp CNAME _site/CNAME || true
 
+      # One small crawlable page per listed product at /assets-for/<slug>/. Must run
+      # before the sitemap step, which links to these pages. Same pre-launch checks.
+      - name: Write product asset pages
+        run: node scripts/build-pages.mjs _site
+
       # sitemap.xml, llms.txt and llms-full.txt, written from the site's own data on
       # every deploy so they stay current. Fails if a pre-launch (`unlisted`) product
       # or the internal "V3" name would end up in one of them.
