@@ -97,10 +97,39 @@ jobs:
         continue-on-error: true
         run: >
           npm install --prefix "$BUILD_TOOLS" --no-save --ignore-scripts --no-audit --no-fund
-          esbuild@0.28.2
+          esbuild@0.28.2 sharp@0.35.6
 
       - name: Minify the published CSS and JS
         run: node scripts/build-minify.mjs _site
+
+      # Small WebP copies of the synced thumbnails for the gallery grid, published at
+      # assets/synced-sm/. Finished ones are cached between deploys (the names are
+      # content hashes), so normally only new photos are processed; from scratch it
+      # is well under a minute. Optional by design: if anything here fails, the site
+      # uses the original thumbnails.
+      - name: List thumbnails
+        id: thumbs-key
+        run: echo "key=$(find assets/synced -type f \( -name '*.jpg' -o -name '*.png' \) | LC_ALL=C sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - id: thumbs-cache
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: .thumb-cache
+          key: thumbs-sm-v1-${{ steps.thumbs-key.outputs.key }}
+          restore-keys: thumbs-sm-v1-
+      - name: Make small thumbnails
+        id: thumbs
+        timeout-minutes: 4
+        continue-on-error: true
+        run: node scripts/build-thumbs.mjs _site .thumb-cache
+      - if: steps.thumbs.outputs.complete == 'true' && steps.thumbs-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 2
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .thumb-cache
+          key: thumbs-sm-v1-${{ steps.thumbs-key.outputs.key }}
 
       - name: Stamp asset versions
         run: node scripts/build-version.mjs _site html
