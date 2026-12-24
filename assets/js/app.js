@@ -32,7 +32,7 @@
      translated. To revise a language, edit only its pack — no code change. */
   var LANGS = { en: "English", es: "Español", de: "Deutsch", it: "Italiano", fr: "Français", pt: "Português", sv: "Svenska", pl: "Polski", da: "Dansk" };
   function isLang(l) { return Object.prototype.hasOwnProperty.call(LANGS, l); }
-  var LANG_VER = "20261204";   // bump with the other asset tokens
+  var LANG_VER = "20261224";   // bump with the other asset tokens
   // Load a language pack once. English is a no-op (it IS the source).
   var _langLoading = {};
   function loadLangPack(l, cb) {
@@ -55,7 +55,8 @@
     try {
       // A ?lang= link wins, and it STICKS: persist it, otherwise a recipient of a
       // translated link drops back to English the moment they refresh or navigate.
-      var q = (location.search.match(/[?&]lang=([a-z]{2})\b/) || [])[1];
+      var q = (location.search.match(/[?&]lang=([a-z]{2})\b/i) || [])[1];
+      q = q && q.toLowerCase();
       if (q && isLang(q)) { try { localStorage.setItem("portal_lang", q); } catch (e2) {} return q; }
       var s = localStorage.getItem("portal_lang");
       // hasOwnProperty, not LANGS[s] — a stored "constructor"/"toString" is truthy
@@ -95,7 +96,7 @@
   function bindLangBar() {
     var yes = $("#lang-bar-yes"), no = $("#lang-bar-no");
     if (yes) yes.addEventListener("click", function () { dismissLangBar(); setLang(_offerLang); });
-    if (no) no.addEventListener("click", dismissLangBar);
+    if (no) no.addEventListener("click", function () { dismissLangBar(); focusEl($("#lang-btn")); });
   }
   // Offer the visitor's own language once, and only to browsers that actually
   // prefer one we support. Deliberately does NOT auto-switch: flipping a
@@ -116,6 +117,7 @@
     var l = browserLang(); if (!l || !OFFER_COPY[l]) return;
     _offerLang = l;
     var c = OFFER_COPY[l];
+    bar.lang = l;   // the offer is written in their language, not the page's
     $("#lang-bar-txt").textContent = c.q;
     $("#lang-bar-yes").textContent = c.yes;
     $("#lang-bar-no").textContent = c.no;
@@ -232,8 +234,10 @@
     try { localStorage.setItem("portal_region", r); } catch (e) {}
     state.region = r; state.regionAuto = false;
     var y = window.pageYOffset;
-    route();
-    if (y) window.scrollTo(0, y);
+    _rerender = true;   // keep the open folder and ticked files, as a language switch does
+    try { route(); } finally { _rerender = false; }
+    syncURL();   // drops a ?region= the visitor just overrode, or a reload would undo the pick
+    jumpTo(y);
     var b = $('.regionseg-b[data-region="' + r + '"]'); if (b) b.focus({ preventScroll: true });
   }
   // Localized training course for a product (falls back to English).
@@ -280,11 +284,17 @@
     }
     return out;
   }
+  // The latest pick wins: on a slow line an earlier language's pack can arrive
+  // after a later one and flip the page back.
+  var _langWant = null;
   function setLang(l) {
-    if (!isLang(l) || l === state.lang) return;
+    if (!isLang(l)) return;
+    _langWant = l;
+    if (l === state.lang) return;
     // Fetch the pack BEFORE switching, so we never render a half-translated page.
     // If it fails to load we stay put rather than degrade.
     loadLangPack(l, function (ok) {
+      if (_langWant !== l) return;
       if (!ok && l !== "en") { toast(tr("Couldn’t load that language — staying in {lang}").replace("{lang}", LANGS[state.lang])); return; }
       applyLang(l);
     });
@@ -299,19 +309,20 @@
     state.lang = l;
     try { localStorage.setItem("portal_lang", l); } catch (e) {}
     document.documentElement.lang = l;
+    dismissLangBar();   // they've chosen; the offer is moot
     syncLangToggle();
     applyStaticI18n();
     applyJsChrome();
     resetSuggest();   // its chips are built once and cached — force a re-translate
     _fileIndex = null;   // its haystacks embed translated text — rebuild in the new language
     _trAlias = null;     // translated→English search aliases come from the pack
-    _langSwitch = true;
-    try { route(); } finally { _langSwitch = false; }   // re-render whatever view is open, in the new language
+    _rerender = true;
+    try { route(); } finally { _rerender = false; }   // re-render whatever view is open, in the new language
     syncURL();  // route() only rewrites the URL on the home view — without this a stale
                 // ?lang= survives and wins over localStorage on the next load
     restoreQuizState(quiz);
     restoreFormState(forms);
-    if (y) window.scrollTo(0, y);
+    jumpTo(y);
     // Focus was on the menu item we just destroyed; put it back on the trigger
     // so keyboard/screen-reader users aren't dropped to document.body.
     var lb = $("#lang-btn"); if (lb) lb.focus();
@@ -367,19 +378,22 @@
     var menu = $("#lang-menu"); if (!menu) return;
     menu.innerHTML = LANG_ORDER.map(function (l) {
       var on = l === state.lang;
-      return '<button type="button" role="menuitemradio" aria-checked="' + (on ? "true" : "false") +
+      return '<button type="button" role="menuitemradio" tabindex="-1" aria-checked="' + (on ? "true" : "false") +
         '" class="langmenu-item' + (on ? " on" : "") + '" data-lang="' + l + '">' +
         '<span class="langmenu-code">' + l.toUpperCase() + "</span>" +
-        '<span class="langmenu-name">' + LANGS[l] + "</span>" +
+        '<span class="langmenu-name" lang="' + l + '">' + LANGS[l] + "</span>" +
         (on ? '<span class="langmenu-tick">' + icon("check") + "</span>" : "") +
       "</button>";
     }).join("");
     var items = $$(".langmenu-item", menu);
     items.forEach(function (b, i) {
-      b.addEventListener("click", function () { closeLangMenu(); setLang(b.getAttribute("data-lang")); });
+      b.addEventListener("click", function () { closeLangMenu(); focusEl($("#lang-btn")); setLang(b.getAttribute("data-lang")); });
       // role="menu" promises roving focus — Tab alone doesn't satisfy that contract.
       b.addEventListener("keydown", function (e) {
         var to = null;
+        // Tab leaves the menu from its button. (Not focusout: Safari doesn't focus
+        // a clicked button, so closing on focusout would swallow the click.)
+        if (e.key === "Tab") { closeLangMenu(); focusEl($("#lang-btn")); return; }
         if (e.key === "ArrowDown") to = items[(i + 1) % items.length];
         else if (e.key === "ArrowUp") to = items[(i - 1 + items.length) % items.length];
         else if (e.key === "Home") to = items[0];
@@ -616,7 +630,7 @@
   function publicName(s) { return String(s == null ? "" : s).replace(/[\s_-]+v3(?=$|[\s_.-])/gi, ""); }
   function fileLabel(file) {
     var lbl = labelFor(file.name);
-    if (lbl) return lbl.name;   // curated in-store material name (no extension)
+    if (lbl) return tr(lbl.name);   // curated in-store material name (no extension)
     var f = file.format || "";
     // file.format is raw sync data and always ENGLISH — comparing it against tr()
     // would stop matching in any language whose pack renders the word differently.
@@ -658,16 +672,67 @@
   // (which exists for browser back/forward + external deep links) skips a
   // redundant re-render.
   var ignoreHash = false;
+  // The fragment the page currently shows. Back between two history entries whose
+  // query strings differ (one from before a language switch) fires popstate but no
+  // hashchange, so both events compare against this.
+  var _routed = null;
+  // Move the address FIRST: the browser stores the scroll position of the page
+  // being left at that moment, and every open*() starts by jumping to the top.
+  function setHash(h) { if (location.hash !== h) { ignoreHash = true; location.hash = h; } _routed = location.hash; }
+  function replaceURL(u) {
+    try { history.replaceState(null, "", u); } catch (e) {}
+    if (_routed !== null) _routed = location.hash;
+  }
+  function jumpTo(y) { window.scrollTo({ top: y, behavior: "instant" }); }
+  function smooth() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
+  function focusEl(el) {
+    if (!el) return;
+    if (!/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
+  // Swapping views hides whatever was focused, which drops keyboard and screen-
+  // reader users at the top of the document. Put them on the new view's heading,
+  // or back on the card they opened. Leaves a control that is still visible alone.
+  var _lastCard = "";
+  function focusView() {
+    var a = document.activeElement;
+    if (openModalEl() || (a && a !== document.body && a.offsetParent !== null)) return;
+    var view = $$("main > .detail").filter(function (v) { return v.style.display !== "none"; })[0];
+    if (view) { focusEl($("h2", view)); return; }
+    var card = _lastCard && $$(".card-open", $("#home")).filter(function (x) { return x.getAttribute("href") === _lastCard; })[0];
+    focusEl(card || (state.query ? $("#search-files h2") : null) || $("#all-title"));
+  }
   function navTo(p) {
+    _lastCard = productHash(p);
+    setHash(_lastCard);
     openDetail(p);
-    var h = productHash(p);
-    if (location.hash !== h) { ignoreHash = true; location.hash = h; }
+    focusView();
   }
   function navHome() {
+    setHash("");
     renderHome();
-    if (location.hash) { ignoreHash = true; location.hash = ""; }
+    focusView();
+  }
+  // The header's own links mean "take me to the library", so they leave a search.
+  // ("Back to library" on a product page still returns to the results.)
+  function navLibrary() {
+    state.query = ""; state.fileFacet = "";
+    syncControls();
+    navHome();
+  }
+  // Back / Forward, or a link that changes the fragment.
+  function onNavigate() {
+    if (location.hash === _routed) return;
+    var m = parseParams();
+    state.query = m.q || "";
+    state.fileFacet = m.q && FACET_ORDER.indexOf(m.ff) >= 0 ? m.ff : "";
+    syncControls();
+    route();
+    syncURL();   // an older entry can still carry the previous language
+    focusView();
   }
   function route() {
+    _routed = location.hash;
     var parts = location.hash.replace(/^#/, "").split("/");
     var mp = $("#materials-page"); if (mp && parts[0] !== "materials") mp.style.display = "none";
     var lp = $("#locator-page"); if (lp && parts[0] !== "locator") lp.style.display = "none";
@@ -719,7 +784,7 @@
   var TYPE_LABELS = {
     "E-Comm Render Photos": "Product photos", "Lifestyle Photos": "Lifestyle Photos",
     "Logos": "Logos", "Social Videos": "Social Videos", "TV Screen Videos": "TV Screen Videos",
-    "Misc": "Documents",
+    "Misc": "Documents", "Grey": "Gray",
     // Spelled out, per marketing: never "UGC" on the card.
     "UGC Videos": "User Generated Content", "UGC": "User Generated Content",
   };
@@ -762,13 +827,11 @@ var FOLDER_TAB_ORDER = ["Product Photos", "Lifestyle Photos", "Web Banners", "Lo
     // Preserve the fragment — otherwise a #catalog/<slug> deep link loses its hash
     // the moment renderHome() runs behind the viewer, which breaks refresh/bookmark
     // AND means a language switch re-renders home instead of the open catalog.
-    try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + (location.hash || "")); } catch (e) {}
+    replaceURL(location.pathname + (qs ? "?" + qs : "") + (location.hash || ""));
   }
-  function parseURL() {
-    var q = location.search.replace(/^\?/, "");
-    if (!q) return;
-    var params = {};
-    q.split("&").forEach(function (kv) {
+  function parseParams() {
+    var q = location.search.replace(/^\?/, ""), params = {};
+    if (q) q.split("&").forEach(function (kv) {
       var eq = kv.indexOf("=");                       // split on the FIRST "=" only —
       var key = eq < 0 ? kv : kv.slice(0, eq);        // a value may itself contain "="
       var val = eq < 0 ? "" : kv.slice(eq + 1);
@@ -776,6 +839,11 @@ var FOLDER_TAB_ORDER = ["Product Photos", "Lifestyle Photos", "Web Banners", "Lo
       // rather than let it abort init and leave a blank page.
       try { params[key] = decodeURIComponent(val); } catch (e) { params[key] = ""; }
     });
+    return params;
+  }
+  function parseURL() {
+    if (!location.search) return;
+    var params = parseParams();
     if (own(BRANDS, params.b)) state.view = params.b;
     if (own(TYPE_LABELS, params.t)) state.type = params.t;   // whitelist known types only
     if (params.q) state.query = params.q;
@@ -789,6 +857,7 @@ var FOLDER_TAB_ORDER = ["Product Photos", "Lifestyle Photos", "Web Banners", "Lo
     $$("#sort-toggle button").forEach(function (b) { setPressed(b, b.getAttribute("data-sort") === state.sort); });
     $$("#view-mode button").forEach(function (b) { setPressed(b, b.getAttribute("data-layout") === state.layout); });
     var s = $("#search"); if (s && s.value !== state.query) s.value = state.query;
+    var c = $("#search-clear"); if (c && s) c.classList.toggle("show", !!s.value);
   }
   function shareView() {
     var qs = buildQuery();
@@ -874,21 +943,29 @@ var FOLDER_TAB_ORDER = ["Product Photos", "Lifestyle Photos", "Web Banners", "Lo
         if (/[{<>]/.test(en) || en.indexOf(" ") !== -1) return;
         var v = en.toLowerCase().trim();
         if (k === v) return;
-        if (!m[k]) m[k] = [];
+        if (!own(m, k)) m[k] = [];
         if (m[k].indexOf(v) === -1) m[k].push(v);
       });
     }
+    // Words visitors type that the interface itself never uses (manuale → manual).
+    if (p && p.search) Object.keys(p.search).forEach(function (w) {
+      var k = fold(w), v = fold(p.search[w]);
+      if (!own(m, k)) m[k] = [];
+      if (m[k].indexOf(v) === -1) m[k].push(v);
+    });
     _trAlias = m;
     return m;
   }
   function termAliases(t) {
     var out = [t];
     function add(x) { if (out.indexOf(x) === -1) out.push(x); }
-    (trAliasMap()[t] || []).forEach(function (en) {
+    // own(): a search for "constructor" must not find Object.prototype's.
+    function lookup(o, k) { return own(o, k) ? o[k] : []; }
+    lookup(trAliasMap(), t).forEach(function (en) {
       add(en);
-      (SEARCH_SYNONYMS[en] || []).forEach(add);   // then the English term's own synonyms
+      lookup(SEARCH_SYNONYMS, en).forEach(add);   // then the English term's own synonyms
     });
-    (SEARCH_SYNONYMS[t] || []).forEach(add);
+    lookup(SEARCH_SYNONYMS, t).forEach(add);
     return out;
   }
   // A haystack matches when EVERY term (or one of its aliases) is present.
@@ -945,6 +1022,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
   // Flat, cached index of every downloadable thing: product files + how-to videos.
   var _fileIndex = null;
+  var HOWTO_FOLDER = "How-to Videos";   // not a synced folder: the page's own video section
   function fileIndex() {
     if (_fileIndex) return _fileIndex;
     var out = [];
@@ -971,7 +1049,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
             // portal shows them ("Fotos de produto"), while a shared ?q=<english>
             // link from a colleague must keep working in any language.
             hay: fold(fileLabel(file) + " " + folder + " " + trFolderPath(folder) +
-              " " + tr(facetOf(folder, file)) + " " + (lbl && lbl.sku ? lbl.sku : "") +
+              " " + tr(facetOf(folder, file)) + " " + (lbl ? lbl.name + " " + (lbl.sku || "") : "") +
               " " + (file.format || "") + " " + p.name + " " + tr(p.name) +
               " " + (p.category || "") + " " + tr(p.category || "") +
               " " + BRANDS[p.brand].name)
@@ -980,10 +1058,10 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       });
       (p.videos || []).forEach(function (v) {
         out.push({
-          product: p, brand: p.brand, folder: "How-to Videos", video: v,
-          file: { name: v.title, format: "Video", thumb: v.thumb, url: v.url, type: "video" },
-          label: v.title, kind: "Videos", subFn: function () { return p.name + " · " + tr("How-to Videos"); },
-          hay: fold(v.title + " video how to " + tr("How-to Videos") + " " + tr("How To Use Videos") + " " + tr("Videos") + " " + p.name + " " + BRANDS[p.brand].name)
+          product: p, brand: p.brand, folder: HOWTO_FOLDER, video: v,
+          file: { name: v.title, format: "Video", thumb: v.thumb, url: v.mp4 || v.url, type: "video" },
+          label: tr(v.title), kind: "Videos", subFn: function () { return p.name + " · " + tr("How-to Videos"); },
+          hay: fold(v.title + " " + tr(v.title) + " video how to " + tr("How-to Videos") + " " + tr("How To Use Videos") + " " + tr("Videos") + " " + p.name + " " + BRANDS[p.brand].name)
         });
       });
     });
@@ -1011,6 +1089,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function codes(p) {
     var info = p.info || {}, out = [info.sku, info.upc];
     ((window.PORTAL_COLORWAYS || {})[p.name] || []).forEach(function (w) { out.push(w.sku, w.upc, w.color, tr(w.color)); });
+    (info.parts || []).forEach(function (x) { out.push(x.sku); });
     return " " + out.filter(Boolean).join(" ");
   }
   function searchProducts(q) {
@@ -1067,13 +1146,26 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   // Escape a query for use inside a RegExp (highlighting).
   function reEscape(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   // Wrap query matches in <mark> so hits are obvious in the results.
+  // Matching ignores accents (see fold), so the marks have to as well: search the
+  // folded text and map each hit back onto the original characters.
   function highlight(text, q) {
-    var t = escapeHTML(String(text == null ? "" : text));
+    var raw = String(text == null ? "" : text);
     var terms = queryTerms(q).filter(function (x) { return x.length > 1; });
-    if (!terms.length) return t;
-    try {
-      return t.replace(new RegExp("(" + terms.map(reEscape).join("|") + ")", "ig"), "<mark>$1</mark>");
-    } catch (e) { return t; }
+    if (!terms.length) return escapeHTML(raw);
+    var f = "", at = [];
+    for (var i = 0; i < raw.length; i++) {
+      var c = fold(raw.charAt(i));
+      for (var j = 0; j < c.length; j++) { f += c.charAt(j); at.push(i); }
+    }
+    var out = "", pos = 0, m, re = new RegExp(terms.map(reEscape).join("|"), "g");
+    while ((m = re.exec(f))) {
+      var from = at[m.index], end = m.index + m[0].length, to = end < at.length ? at[end] : raw.length;
+      if (to <= from) to = from + 1;
+      if (from < pos) continue;
+      out += escapeHTML(raw.slice(pos, from)) + "<mark>" + escapeHTML(raw.slice(from, to)) + "</mark>";
+      pos = to;
+    }
+    return out + escapeHTML(raw.slice(pos));
   }
 
   // ---- rendering: cover ----------------------------------------------------
@@ -1227,6 +1319,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function openStyleGuide(bk) {
     var b = BRANDS[bk];
     if (!b) { renderHome(); return; }
+    setTitle(tr("Brand & Style Guide"));
     $("#home").style.display = "none";
     $("#detail").style.display = "none";
     var sgBrowse = $("#browse"); if (sgBrowse) sgBrowse.style.display = "none";
@@ -1235,7 +1328,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var sg = $("#styleguide");
     sg.style.display = "block";
     animateIn(sg);
-    window.scrollTo(0, 0);
+    jumpTo(0);
 
     sg.innerHTML =
       '<button class="back" id="sg-back">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
@@ -1323,7 +1416,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var items = _lastSearch.fileRes && _lastSearch.fileRes.items;
     if (!items || !items.length) return;
     var top = items[0];
-    if (top.openHash) { location.hash = top.openHash; return; }
+    if (top.openHash) { navCatalog(top.openHash.replace(/^catalog\//, "")); return; }
     navToFile(pid(top.product), top.folder);
   }
 
@@ -1509,14 +1602,14 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
               (f.format ? ' · <span class="sf-fmt">' + escapeHTML(f.format) + "</span>" : "") + "</span></span>" +
         "</button>" +
         (dl ? '<button class="sf-dl" data-sfdl="' + escapeHTML(dl) + '" data-sfname="' + escapeHTML(dlName) + '"' +
-          (direct ? ' data-direct="1"' : "") + ' title="' + tr("Download") + '">' + icon("download") + "</button>" : "") +
+          (direct ? ' data-direct="1"' : "") + ' title="' + tr("Download") + '" aria-label="' + escapeHTML(tr("Download {name}").replace("{name}", r.label)) + '">' + icon("download") + "</button>" : "") +
       "</div>";
   }
   function bindSearchFiles(ctx) {
     $$(".sf-open", ctx).forEach(function (b) {
       b.addEventListener("click", function () {
         var h = b.getAttribute("data-open");            // catalogs → #catalog/<slug>
-        if (h) { location.hash = h; return; }
+        if (h) { navCatalog(h.replace(/^catalog\//, "")); return; }
         navToFile(b.getAttribute("data-pid"), b.getAttribute("data-folder"));
       });
     });
@@ -1531,9 +1624,9 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function navToFile(pidStr, folder) {
     var p = PRODUCTS.filter(function (x) { return pid(x) === pidStr; })[0];
     if (!p) return;
+    setHash(productHash(p, folder));
     openDetail(p, folder);
-    var h = productHash(p, folder);
-    if (location.hash !== h) { ignoreHash = true; location.hash = h; }
+    focusView();
   }
 
   // In-store marketing materials for the current brand — aggregated from each
@@ -1588,7 +1681,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     if (!mats.length) {
       box.innerHTML =
         '<div class="instore-empty">' +
-          "<p>" + tr("Retail displays, posters, shelf talkers and other in-store materials for {brand} will show here as they’re added — order what you need for your shop.").replace("{brand}", bname) + "</p>" + orderCta +
+          "<p>" + tr("Posters, table tents, window clings, stickers and other in-store materials for {brand} will show here as they’re added — order what you need for your shop.").replace("{brand}", bname) + "</p>" + orderCta +
         "</div>";
       return;
     }
@@ -1598,7 +1691,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var featured = INSTORE_FEATURED && mats.filter(function (x) { return normName(x.name) === normName(INSTORE_FEATURED); })[0];
     var previewMats = featured ? [featured] : mats.slice(0, 2);
     var tiles = previewMats.map(function (x) {
-      var lbl = instoreLabel(x), cap = (lbl && lbl.name) || fileLabel(x);
+      var lbl = instoreLabel(x), cap = fileLabel(x);
       var media = x.thumb ? '<img src="' + x.thumb + '" alt="' + cap.replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
       return '<a class="logo-tile" href="#materials" title="' + tr("Order marketing materials") + '">' + media + "</a>";
     }).join("");
@@ -1607,7 +1700,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       '<div class="logo-card">' +
         '<div class="logo-card-info">' +
           '<div class="logo-card-name">' + tr("Retail Marketing Materials") + '</div>' +
-          '<p class="logo-card-note">' + tr("Retail displays, posters, shelf talkers and other in-store materials for {brand} — order what you need for your shop.").replace("{brand}", bname) + "</p>" +
+          '<p class="logo-card-note">' + tr("Posters, table tents, window clings, stickers and other in-store materials for {brand} — order what you need for your shop.").replace("{brand}", bname) + "</p>" +
           '<div class="logo-card-actions">' + orderCta +
             '<span class="instore-count">' + plural(mats.length, "{n} material available", "{n} materials available") + "</span>" +
           "</div>" +
@@ -1682,7 +1775,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var picked = f.variants.filter(function (v) { return v.slug === _catPick[f.title]; })[0];
     var c = picked || f.primary, alt = escapeHTML(f.title);
     var cover = c.thumb
-      ? '<img class="cat-img" src="' + c.thumb + '" alt="' + alt + ' cover" loading="lazy" decoding="async"/>'
+      ? '<img class="cat-img" src="' + c.thumb + '" alt="' + tr("{name} cover").replace("{name}", alt) + '" loading="lazy" decoding="async"/>'
       : window.__icon("file");
     var multi = f.variants.length > 1;
     var regions = multi
@@ -1781,7 +1874,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     // so the next Back isn't a dead press. Arrived on a shared link: just drop
     // the route from the address bar.
     if (_catPushed) { _catPushed = false; _catRefocus = _catOpened; history.back(); }
-    else history.replaceState(null, "", location.pathname + location.search);
+    else { replaceURL(location.pathname + location.search); setTitle(""); }
   }
   // Open a catalog by routing through the hash, so the URL is the source of truth.
   // Without this the viewer is pure DOM state: any re-render (e.g. switching
@@ -1795,6 +1888,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function openCatalog(slug) {
     var c = catalogBySlug(slug);
     if (!c) { toast(tr("Catalog not found")); return; }
+    setTitle(c.title + (c.region ? " (" + c.region + ")" : ""));
     if (!c.file) { catalogDownload(c); return; }   // not committed yet → Dropbox
     teardownCatalog();   // replace any open viewer, but keep the #catalog/ route
     var ov = document.createElement("div");
@@ -1809,7 +1903,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           '<button class="catlb-x" id="catlb-x" aria-label="' + tr("Close viewer") + '">' + icon("x") + "</button>" +
         "</div></div>" +
       '<div class="catlb-stage"><div class="catlb-load" id="catlb-load">' + tr("Loading catalog…") + "</div>" +
-        '<canvas id="catlb-canvas" role="img" aria-label="' + escapeHTML(tr("{name} — page preview").replace("{name}", c.title)) + '"></canvas></div>' +
+        '<canvas id="catlb-canvas" style="visibility:hidden" role="img" aria-label="' + escapeHTML(tr("{name} — page preview").replace("{name}", c.title)) + '"></canvas></div>' +
       '<div class="catlb-nav">' +
         '<button class="btn ghost sm" id="catlb-prev">' + icon("arrowLeft") + " " + tr("Prev") + "</button>" +
         '<span class="catlb-page" id="catlb-page" role="status" aria-live="polite">–</span>' +
@@ -1851,8 +1945,9 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     $("#catlb-next").addEventListener("click", function () { go(page + 1); });
     ov.__key = function (e) {
       if (e.key === "Escape") closeCatalog();
-      else if (e.key === "ArrowLeft") go(page - 1);
-      else if (e.key === "ArrowRight") go(page + 1);
+      // Zoomed in, the arrows pan the page instead.
+      else if (!zoomed && e.key === "ArrowLeft") go(page - 1);
+      else if (!zoomed && e.key === "ArrowRight") go(page + 1);
     };
     document.addEventListener("keydown", ov.__key);
     modalOpen(ov, c.title, $("#catlb-x"));
@@ -1864,14 +1959,16 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     function render() {
       if (!ov.isConnected) return;   // closed while a page was on its way
       busy = true;
+      var canvas = $("#catlb-canvas");
       doc.getPage(page).then(function (pg) {
-        var canvas = $("#catlb-canvas"), stage = canvas.parentNode;
+        var stage = canvas.parentNode;
         if (!ov.isConnected) return;
         var base = pg.getViewport({ scale: 1 });
         var fw = (stage.clientWidth - 24) / base.width, fh = (stage.clientHeight - 24) / base.height;
         var fit = Math.min(fw, fh);
         var scale = zoomed ? Math.max(fw, fh, fit * 2) : fit;
         stage.classList.toggle("zoomed", zoomed);
+        if (zoomed) stage.setAttribute("tabindex", "0"); else stage.removeAttribute("tabindex");
         stage.scrollTop = 0; stage.scrollLeft = 0;
         var dpr = Math.min(window.devicePixelRatio || 1, zoomed ? 3 : 2);
         // iOS Safari refuses canvases over 16,777,216 px (a zoomed spread on a
@@ -1889,18 +1986,29 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         if (!ov.isConnected) return;
         var l = $("#catlb-load"); if (l) l.style.display = "none";
         $("#catlb-page").textContent = page + " / " + doc.numPages;
-        $("#catlb-prev").disabled = page <= 1;
-        $("#catlb-next").disabled = page >= doc.numPages;
+        canvas.style.visibility = "";
+        // A button that disables itself loses keyboard focus; hand it to its twin.
+        var pv = $("#catlb-prev"), nx = $("#catlb-next"), was = document.activeElement;
+        pv.disabled = page <= 1;
+        nx.disabled = page >= doc.numPages;
+        if (was === pv && pv.disabled) nx.focus();
+        if (was === nx && nx.disabled) pv.focus();
       }).catch(function () { busy = false; if (ov.isConnected) toast(tr("Couldn’t render that page")); });
     }
     // Never sit on "Loading catalog…" forever — hand over the PDF instead.
-    var settled = false;
-    var giveUp = setTimeout(function () {
-      if (settled || doc) return;
-      settled = true;
-      toast(tr("Viewer is taking too long — downloading instead"));
-      catalogDownload(c); closeCatalog();
-    }, 20000);
+    // The clock restarts whenever data arrives, so it only fires on a real stall:
+    // a slow phone that is still loading is not stuck.
+    var settled = false, giveUp = null;
+    function armGiveUp() {
+      clearTimeout(giveUp);
+      giveUp = setTimeout(function () {
+        if (settled || doc) return;
+        settled = true;
+        toast(tr("Viewer is taking too long — downloading instead"));
+        catalogDownload(c); closeCatalog();
+      }, 20000);
+    }
+    armGiveUp();
     // Closing the viewer mid-load must stop BOTH the load and the 20s give-up
     // timer — otherwise a slow load later fires a surprise download, or closes
     // whatever catalog the user opened next.
@@ -1917,7 +2025,11 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     loadPdfJs(function (lib) {
       if (settled) return;
       if (!lib) return bail(tr("Viewer unavailable — downloading instead"));
-      task = lib.getDocument(c.file);
+      armGiveUp();
+      // Fetch only the pieces the open page needs (these PDFs run to 11 MB).
+      // isEvalSupported: false is pdf.js's own advice for CVE-2024-4367.
+      task = lib.getDocument({ url: c.file, disableStream: true, disableAutoFetch: true, isEvalSupported: false });
+      task.onProgress = function () { if (!settled) armGiveUp(); };
       task.promise.then(function (d) {
         if (settled) { try { d.destroy(); } catch (e) {} return; }
         settled = true; clearTimeout(giveUp);
@@ -1960,6 +2072,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   // Dedicated page listing a brand's legacy products.
   function openAdditional(bk) {
     if (!own(BRANDS, bk)) { renderHome(); return; }
+    setTitle(tr("Additional {brand} Products").replace("{brand}", BRANDS[bk].name));
     $("#home").style.display = "none";
     $("#detail").style.display = "none";
     $("#styleguide").style.display = "none";
@@ -1968,7 +2081,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var ad = $("#additional");
     ad.style.display = "block";
     animateIn(ad);
-    window.scrollTo(0, 0);
+    jumpTo(0);
     var legacy = legacyProducts(bk).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
     ad.innerHTML =
       '<button class="back" id="add-back">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
@@ -1980,9 +2093,9 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     bindCards(ad);
   }
   function navToAdditional(bk) {
+    setHash("#additional/" + bk);
     openAdditional(bk);
-    var h = "#additional/" + bk;
-    if (location.hash !== h) { ignoreHash = true; location.hash = h; }
+    focusView();
   }
 
   // ---- marketing materials order page --------------------------------------
@@ -2026,7 +2139,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     pg.style.display = "block";
     animateIn(pg);
     setTitle(tr("Order Marketing Materials"));
-    window.scrollTo(0, 0);
+    jumpTo(0);
 
     var mats = availableMaterials();
     var head = '<button class="back" id="mat-back">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
@@ -2043,23 +2156,23 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
     var lbItems = [];   // enlargeable previews (materials that have a real image)
     var rows = mats.map(function (m, i) {
-      var thumb;
+      var thumb, nm = tr(m.name), nmAttr = nm.replace(/"/g, "");   // the emailed order keeps the English m.name
       if (m.thumb) {
         var li = lbItems.length;
-        lbItems.push({ src: m.thumb, name: m.name, url: m.url || m.thumb });
-        thumb = '<button class="mat-thumb mat-thumb-zoom" data-lbi="' + li + '" title="' + tr("Click preview to enlarge") + '" aria-label="' + tr("Enlarge {name}").replace("{name}", m.name.replace(/"/g, "")) + '">' +
-          '<img src="' + m.thumb + '" alt="' + m.name.replace(/"/g, "") + '" loading="lazy"/>' +
+        lbItems.push({ src: m.thumb, name: nm, url: m.url || m.thumb });
+        thumb = '<button class="mat-thumb mat-thumb-zoom" data-lbi="' + li + '" title="' + tr("Click preview to enlarge") + '" aria-label="' + tr("Enlarge {name}").replace("{name}", nmAttr) + '">' +
+          '<img src="' + m.thumb + '" alt="' + nmAttr + '" loading="lazy"/>' +
           '<span class="mat-zoom-badge">' + icon("search") + "</span></button>";
       } else {
         thumb = '<div class="mat-thumb">' + window.__icon("photo") + "</div>";
       }
       return '<div class="mat-row">' + thumb +
-        '<div class="mat-info"><div class="mat-name">' + escapeHTML(m.name) + "</div>" +
+        '<div class="mat-info"><div class="mat-name">' + escapeHTML(nm) + "</div>" +
           (m.dim ? '<div class="mat-dim">' + escapeHTML(m.dim) + "</div>" : "") +
           (m.sku ? '<div class="mat-sku">' + tr("SKU") + " " + escapeHTML(m.sku) + "</div>" : "") + "</div>" +
-        '<div class="mat-qty"><button class="mat-step" data-step="-1" aria-label="' + tr("Decrease") + '">–</button>' +
-          '<input type="number" min="0" max="' + MAT_MAX + '" step="1" inputmode="numeric" value="0" data-mat="' + i + '" aria-label="' + tr("Quantity for {name}").replace("{name}", m.name.replace(/"/g, "")) + '"/>' +
-          '<button class="mat-step" data-step="1" aria-label="' + tr("Increase") + '">+</button></div>' +
+        '<div class="mat-qty"><button class="mat-step" data-step="-1" aria-label="' + tr("Decrease quantity of {name}").replace("{name}", nmAttr) + '">–</button>' +
+          '<input type="number" min="0" max="' + MAT_MAX + '" step="1" inputmode="numeric" value="0" data-mat="' + i + '" aria-label="' + tr("Quantity for {name}").replace("{name}", nmAttr) + '"/>' +
+          '<button class="mat-step" data-step="1" aria-label="' + tr("Increase quantity of {name}").replace("{name}", nmAttr) + '">+</button></div>' +
       "</div>";
     }).join("");
 
@@ -2073,7 +2186,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           '<div class="mat-fields">' +
             '<label class="mat-field"><span>' + tr("Store Name") + '</span><input type="text" id="mat-store-name" autocomplete="organization" required placeholder="' + tr("Store name") + '"/></label>' +
             '<label class="mat-field"><span>' + tr("Mailing Address") + '</span><input type="text" id="mat-store-address" autocomplete="street-address" required placeholder="' + tr("Street, City, State, ZIP") + '"/></label>' +
-            '<label class="mat-field"><span>' + tr("Email Address") + '</span><input type="email" id="mat-store-email" autocomplete="email" placeholder="you@store.com"/></label>' +
+            '<label class="mat-field"><span>' + tr("Email Address") + ' <em>' + tr("(optional)") + '</em></span><input type="email" id="mat-store-email" autocomplete="email" placeholder="you@store.com"/></label>' +
           "</div>" +
           '<button class="btn lg mat-order-btn" id="mat-order">' + icon("mail") + " " + tr("Order Materials") + '<span id="mat-count"></span></button>' +
           '<p class="mat-side-note">' + tr("You’ll confirm and send from your email app.") + '<br>' + escapeHTML(tr("Goes to {email}")).replace("{email}", "<strong>" + escapeHTML(CFG.orderEmail) + "</strong>") + "</p>" +
@@ -2089,7 +2202,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     $$(".mat-step", pg).forEach(function (b) {
       b.addEventListener("click", function () {
         var inp = b.parentNode.querySelector("input");
-        inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + parseInt(b.getAttribute("data-step"), 10));
+        inp.value = Math.max(0, Math.min(MAT_MAX, (parseInt(inp.value, 10) || 0) + parseInt(b.getAttribute("data-step"), 10)));
         updateMatCount();
       });
     });
@@ -2108,9 +2221,25 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function matQty(inp) { var n = Math.floor(Number(inp.value)); return isFinite(n) ? Math.max(0, Math.min(MAT_MAX, n)) : 0; }
   // Point at the first field that needs attention.
   function flagField(el, msg) {
-    if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); el.addEventListener("input", function () { el.removeAttribute("aria-invalid"); }, { once: true }); }
     toast(msg);
+    var wrap = el && el.closest(".mat-field");
+    if (!wrap) return;
+    // The toast is gone in two seconds; the reason stays under the field.
+    var note = $(".field-err", wrap);
+    if (!note) {
+      note = document.createElement("span");
+      note.className = "field-err";
+      note.id = "err-" + (++_errN);
+      note.setAttribute("aria-hidden", "true");   // read through aria-describedby, not as part of the label
+      wrap.appendChild(note);
+      el.addEventListener("input", function () { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); note.remove(); }, { once: true });
+    }
+    note.textContent = msg;
+    el.setAttribute("aria-describedby", note.id);
+    el.setAttribute("aria-invalid", "true");
+    el.focus();
   }
+  var _errN = 0;
   function emailOk(el) { return !el || !el.value.trim() || el.checkValidity(); }
   // Hand the request to the mail app — and, since nothing visible happens when
   // there isn't one (webmail users), offer the address and a copy of the text.
@@ -2165,9 +2294,9 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function getCert(p) { try { return JSON.parse(localStorage.getItem(certKey(p)) || "null"); } catch (e) { return null; } }
   function saveCert(p, data) { try { localStorage.setItem(certKey(p), JSON.stringify(data)); } catch (e) {} }
   function navTraining(p) {
+    setHash(trainingHash(p));
     openTraining(p);
-    var h = trainingHash(p);
-    if (location.hash !== h) { ignoreHash = true; location.hash = h; }
+    focusView();
   }
   // `title` overrides the "<Brand> <name>" heading (collabs lead with the partner).
   function fullProductName(p) { if (p.title) return tr(p.title); var n = tr(p.name); return n.indexOf(BRANDS[p.brand].name) === 0 ? n : BRANDS[p.brand].name + " " + n; }
@@ -2184,7 +2313,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var pg = $("#training-page");
     pg.style.display = "block";
     animateIn(pg);
-    window.scrollTo(0, 0);
+    jumpTo(0);
 
     var t = trainingOf(p);
     var name = fullProductName(p);
@@ -2445,17 +2574,17 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   // A retailer fills in one or more store locations and submits them all as a
   // single email to the marketing team (CFG.locatorEmail).
   function storeBlockHTML(n) {
-    return '<div class="loc-store" data-store>' +
+    return '<div class="loc-store" data-store role="group">' +
         '<div class="loc-store-h">' +
           '<span class="loc-store-n">' + tr("Store") + ' <span class="loc-store-i">' + n + "</span></span>" +
           '<button class="loc-remove" data-remove title="' + tr("Remove this store") + '">' + icon("trash") + " " + tr("Remove") + "</button>" +
         "</div>" +
         '<div class="loc-fields">' +
-          '<label class="mat-field loc-wide"><span>' + tr("Store Name") + '</span><input type="text" data-f="name" autocomplete="off" placeholder="' + tr("Store name") + '"/></label>' +
-          '<label class="mat-field loc-wide"><span>' + tr("Address") + '</span><input type="text" data-f="address" placeholder="' + tr("123 Main St, City, State ZIP") + '"/></label>' +
+          '<label class="mat-field loc-wide"><span>' + tr("Store Name") + '</span><input type="text" data-f="name" required autocomplete="off" placeholder="' + tr("Store name") + '"/></label>' +
+          '<label class="mat-field loc-wide"><span>' + tr("Address") + '</span><input type="text" data-f="address" required placeholder="' + tr("123 Main St, City, State ZIP") + '"/></label>' +
           '<div class="loc-row">' +
-            '<label class="mat-field"><span>' + tr("Phone") + '</span><input type="tel" data-f="phone" placeholder="(555) 555-5555"/></label>' +
-            '<label class="mat-field"><span>' + tr("Website") + '</span><input type="text" data-f="website" placeholder="yourstore.com"/></label>' +
+            '<label class="mat-field"><span>' + tr("Phone") + ' <em>' + tr("(optional)") + '</em></span><input type="tel" data-f="phone" placeholder="(555) 555-5555"/></label>' +
+            '<label class="mat-field"><span>' + tr("Website") + ' <em>' + tr("(optional)") + '</em></span><input type="text" data-f="website" placeholder="yourstore.com"/></label>' +
           "</div>" +
         "</div>" +
       "</div>";
@@ -2472,7 +2601,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     pg.style.display = "block";
     animateIn(pg);
     setTitle(tr("Store Locator Request"));
-    window.scrollTo(0, 0);
+    jumpTo(0);
 
     pg.innerHTML =
       '<button class="back" id="loc-back">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
@@ -2500,6 +2629,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     function renumber() {
       $$(".loc-store", stores).forEach(function (s, i) {
         var n = s.querySelector(".loc-store-i"); if (n) n.textContent = i + 1;
+        s.setAttribute("aria-label", tr("Store {n}").replace("{n}", i + 1));
+        s.querySelector("[data-remove]").setAttribute("aria-label", tr("Remove store {n}").replace("{n}", i + 1));
       });
       var multi = $$(".loc-store", stores).length > 1;
       stores.classList.toggle("has-multi", multi);
@@ -2594,11 +2725,11 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   // Which folder is open on the current product page — kept outside the page so
   // a language switch (which re-renders it) can reopen it. Never read on a
   // normal page load.
-  var _openMemo = null, _langSwitch = false;
+  var _openMemo = null, _selMemo = null, _rerender = false;
   function openDetail(p, initialFolder) {
     // The open-folder memo only bridges a language switch's re-render; a normal
     // visit always starts collapsed.
-    if (!_langSwitch) _openMemo = null;
+    if (!_rerender) _openMemo = _selMemo = null;
     $("#home").style.display = "none";
     $("#styleguide").style.display = "none";
     var dBrowse = $("#browse"); if (dBrowse) dBrowse.style.display = "none";
@@ -2607,7 +2738,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var d = $("#detail");
     d.style.display = "block";
     animateIn(d);
-    window.scrollTo(0, 0);
+    jumpTo(0);
 
     // The In-Store Marketing folder also has its own section below the gallery. In
     // the gallery it's PNG-de-duplicated (no white-bg doubles) and pinned as the
@@ -2693,16 +2824,18 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     // Re-rendering for a language switch: reopen what was open, without scrolling.
     var colorMode = !p.isCategory;   // colorways split across Photos / Videos / Other
     var openGroup = null;             // which slice of an open colorway is open
-    if (!initialFolder && _langSwitch && _openMemo && _openMemo.product === p.name && _openMemo.path) {
+    if (!initialFolder && _rerender && _openMemo && _openMemo.product === p.name && _openMemo.path) {
       openPath = isFolderBranch(_openMemo.path) || (p.folders[_openMemo.path] || []).length ? _openMemo.path : "";
       if (openPath) openGroup = _openMemo.group || null;
     }
-    if (initialFolder && own(p.folders, initialFolder) && isDoc(initialFolder)) { docTarget = initialFolder; arrivedViaLink = true; }
+    var howTo = initialFolder === HOWTO_FOLDER && !!(p.videos || []).length;
+    if (howTo) arrivedViaLink = true;
+    else if (initialFolder && own(p.folders, initialFolder) && isDoc(initialFolder)) { docTarget = initialFolder; arrivedViaLink = true; }
     else if (initialFolder && colorMode && own(p.folders, initialFolder) && isColorway(initialFolder.split(SEP)[0]) && initialFolder.indexOf(SEP) !== -1 && sliceOf(initialFolder) === "other") {
       // A colorway's own logos / in-store files aren't on the product page (by
       // spec, Other holds only the product's own) — say so instead of landing
       // on an unexplained grid.
-      setTimeout(function () { toast(tr("That file isn’t shown on this page — download it from the search results.")); }, 300);
+      if (!_rerender) setTimeout(function () { toast(tr("That file isn’t shown on this page — download it from the search results.")); }, 300);
     }
     else if (initialFolder && ((own(p.folders, initialFolder) && p.folders[initialFolder].length) || isFolderBranch(initialFolder))) {
       openPath = initialFolder; arrivedViaLink = true;
@@ -2714,7 +2847,10 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         openGroup = openPath.indexOf(SEP) === -1 ? ((p.folders[openPath] || []).length && rootSlice !== "other" ? rootSlice : "photos") : rootSlice;
       }
     }
-    var selected = {};   // fileKey -> file object; persists while opening/closing folders
+    // fileKey -> file object; persists while opening/closing folders, and across
+    // a language or price-region switch. Always emptied in place, never replaced.
+    var selected = (_selMemo && _selMemo.product === p.name) ? _selMemo.files : {};
+    _selMemo = { product: p.name, files: selected };
 
     function selectedList() { return Object.keys(selected).map(function (k) { return selected[k]; }); }
     function toggleIn(folder) {
@@ -3198,7 +3334,11 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       bindOneSheets(d);
       bindFolderActions($("#sales-head") ? $(".sales-groups", d) : null);
       var selClearBtn = $("#sel-clear");
-      if (selClearBtn) selClearBtn.addEventListener("click", function () { selected = {}; syncSelection(); });
+      if (selClearBtn) selClearBtn.addEventListener("click", function () {
+        Object.keys(selected).forEach(function (k) { delete selected[k]; });
+        syncSelection();
+        focusEl($(".fpanel .gcheck", d) || $(".fcard", d));   // the bar holding this button just closed
+      });
       var selDlBtn = $("#sel-dl");
       if (selDlBtn) selDlBtn.addEventListener("click", function () { downloadFiles(selectedList(), selectedList().length + " selected"); });
       renderAssets();
@@ -3288,7 +3428,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           }
           _openMemo = { product: p.name, path: openPath, group: openGroup };
           if (/\?f=/.test(location.hash)) {
-            try { history.replaceState(null, "", location.pathname + location.search + productHash(p)); } catch (e) {}
+            replaceURL(location.pathname + location.search + productHash(p));
           }
           renderAssets();
           // The cards were redrawn; keep keyboard focus on the one just used —
@@ -3312,8 +3452,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     // below the fold. Bring that folder (or its SALES ASSETS group) into view.
     // NOTE "instant", not "auto": the page sets `html { scroll-behavior: smooth }`,
     // and "auto" defers to that — a shared link should just *be* at the folder.
-    if (arrivedViaLink) {
-      var target = docTarget
+    if (arrivedViaLink && !_rerender) {
+      var target = howTo ? $(".vhub-note", d) : docTarget
         ? $("#sales-head", d)
         : $("#" + panelId(openGroup && openPath.indexOf(SEP) === -1 ? openPath + "|" + openGroup : openPath), d);
       if (target) {
@@ -3339,7 +3479,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function inStoreHTML(p) {
     if (p.isLogo) return "";
     var r = inStoreItems(p), items = r.items;
-    var head = '<div class="section-head"><h2>' + tr("In Store Marketing Materials") + '</h2>' +
+    var head = '<div class="section-head"><h2>' + tr("In-Store Marketing Materials") + '</h2>' +
       (items.length ? '<span class="badge">' + plural(items.length, "{n} item", "{n} items") + "</span>" : "") + "</div>";
     if (!items.length) {
       return head + '<div class="instore-empty">' +
@@ -3353,7 +3493,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var tiles = items.map(function (x) {
       var media = x.thumb ? '<img src="' + x.thumb + '" alt="' + fileLabel(x).replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
       var lbl = instoreLabel(x);
-      var cap = lbl ? '<span class="instore-tile-cap"><span class="instore-tile-nm">' + escapeHTML(lbl.name) +
+      var cap = lbl ? '<span class="instore-tile-cap"><span class="instore-tile-nm">' + escapeHTML(tr(lbl.name)) +
         "</span><span class=\"instore-tile-dim\">" + escapeHTML(lbl.dim) + "</span>" +
         (lbl.sku ? '<span class="instore-tile-sku">' + tr("SKU") + " " + escapeHTML(lbl.sku) + "</span>" : "") + "</span>" : "";
       return '<a class="instore-tile' + (lbl ? " has-cap" : "") + '" href="#materials" title="' + escapeHTML(tr("Order {name}").replace("{name}", fileLabel(x))) + '">' +
@@ -3506,7 +3646,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     // duplicating the POP-display codes.
     var multiColor = !!(window.PORTAL_COLORWAYS && window.PORTAL_COLORWAYS[p.name]);
     // "N/A" values are shown as-is (not counted as a to-be-confirmed blank).
-    function orNA(label, val) { return val ? '<div class="sku-row"><span class="sku-l">' + tr(label) + '</span><span class="sku-v">' + val + "</span></div>" : row(label, val); }
+    function orNA(label, val) { return val ? '<div class="sku-row"><span class="sku-l">' + tr(label) + '</span><span class="sku-v">' + (val === "N/A" ? tr(val) : val) + "</span></div>" : row(label, val); }
     var rows =
       row("Product Name", info.fullName) +
       // Multi-variant products list per-variant SKU/UPC in Collection Colorways.
@@ -3604,9 +3744,9 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function videoHubHTML(p) {
     if (!p.videos || !p.videos.length) return "";
     var cards = p.videos.map(function (v) {
-      var safe = v.title.replace(/"/g, "");
+      var title = tr(v.title), safe = title.replace(/"/g, "");
       var poster = v.thumb ? '<img src="' + v.thumb + '" alt="' + safe + '" loading="lazy"/>' : "";
-      var dlname = safeFileName(safe) + ".mp4";
+      var dlname = safeFileName(v.title) + ".mp4";
       // Play source: a real Dropbox MP4 takes priority; else the Vimeo/YouTube embed.
       var playSrc = v.mp4 ? dropboxRaw(v.mp4) : (v.embed || v.url || "");
       var dl = v.mp4 ? dropboxZipUrl(v.mp4) : "";
@@ -3626,7 +3766,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
       return '<div class="vcard">' + thumb +
         '<div class="vmeta">' +
-          '<div class="vtitle">' + v.title + "</div>" +
+          '<div class="vtitle">' + escapeHTML(title) + "</div>" +
           '<div class="vactions">' + dlBtn + ytBtn + "</div>" +
         "</div>" +
       "</div>";
@@ -3679,9 +3819,12 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     if (cpBtn) cpBtn.addEventListener("click", function () { copyText(viewLink(shareUrl), tr("Link copied")); });
     // Don't leave a silent black stage if the source won't load or decode.
     var vEl = $("video", ov);
-    if (vEl) vEl.addEventListener("error", function () {
-      toast(tr("Couldn’t play that video — try downloading it"));
-    });
+    function cantPlay() { toast(tr("Couldn’t play that video — try downloading it")); }
+    if (vEl) {
+      vEl.addEventListener("error", cantPlay);
+      // A codec the browser can't draw (ProRes) plays as sound over black, no error.
+      vEl.addEventListener("loadeddata", function () { if (!vEl.videoWidth) cantPlay(); });
+    }
     modalOpen(ov, title || tr("Video"), $(".vlb-close", ov));
     overlayPush();
   }
@@ -3748,7 +3891,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           '<label class="gselect"><input type="checkbox" class="gcheck"' + (on ? " checked" : "") + ' aria-label="' + tr("Select {name}").replace("{name}", nmAttr) + '"/></label>' +
           '<div class="gthumb' + (ext || isVid ? " is-video" : "") + '"' + lbAttr + ytAttr + playAttr + a11yAttr + ">" + thumb +
             (file.format ? '<span class="gfmt">' + escapeHTML(file.format) + "</span>" : "") + "</div>" +
-          '<div class="gbar"><span class="gn">' + nmSafe + '</span>' +
+          '<div class="gbar"><span class="gn" title="' + nmSafe + '">' + nmSafe + '</span>' +
           '<span class="ga">' +
             '<button type="button" class="ga-btn" data-copy="' + escapeHTML(copyUrl) + '" title="' + tr("Copy link") + '" aria-label="' + tr("Copy link to {name}").replace("{name}", nmAttr) + '">' + icon("link") + "</button>" +
             '<button type="button" class="ga-btn" data-dl="' + escapeHTML(dlUrl) + '" data-name="' + nmAttr + '"' + (file.file ? ' data-direct="1"' : "") +
@@ -4011,7 +4154,12 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   }
   function overlaySpend() { if (_ovPushed) { _ovPushed = false; try { history.back(); } catch (e) {} } }
   window.addEventListener("popstate", function () {
-    if (!_ovPushed) return;
+    if (!_ovPushed) {
+      // A tick later, so an ordinary hashchange (which also fires popstate) and
+      // our own setHash() have been handled first.
+      setTimeout(function () { if (_routed !== null) onNavigate(); }, 0);
+      return;
+    }
     _ovPushed = false;
     if (document.getElementById("vlb")) closeVideoModal();
     else if (lbOpen()) closeLightbox();
@@ -4059,7 +4207,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           (s.copy ? "<p>" + escapeHTML(tr(s.copy)) + "</p>" : "") +
         "</div>" +
         '<div class="support-actions">' + btns +
-          (s.hours ? '<div class="support-hours">' + escapeHTML(s.hours) + "</div>" : "") +
+          (s.hours ? '<div class="support-hours">' + escapeHTML(tr(s.hours)) + "</div>" : "") +
         "</div>" +
       "</div>";
   }
@@ -4101,21 +4249,21 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     if (navCat) {
       if (!(window.PORTAL_CATALOGS || []).length) navCat.style.display = "none";
       else navCat.addEventListener("click", function () {
-        navHome();
-        var c = $("#catalogs-section"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+        navLibrary();
+        var c = $("#catalogs-section"); if (c) { c.scrollIntoView({ behavior: smooth(), block: "start" }); focusEl($("h2", c)); }
       });
     }
 
     // nav "Logos & assets" link scrolls down to the de-emphasized resources strip.
     var navGuides = $("#nav-guides");
     if (navGuides) navGuides.addEventListener("click", function () {
-      navHome();
-      var r = $("#resources"); if (r) r.scrollIntoView({ behavior: "smooth", block: "start" });
+      navLibrary();
+      var r = $("#resources"); if (r) { r.scrollIntoView({ behavior: smooth(), block: "start" }); focusEl($("h2", r)); }
     });
     var homeLink = $("#home-link");
     if (homeLink) {
-      homeLink.addEventListener("click", navHome);
-      homeLink.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navHome(); } });
+      homeLink.addEventListener("click", navLibrary);
+      homeLink.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navLibrary(); } });
     }
 
     // NOTE: no brand toggle or type-filter chips — this is a single-brand portal
@@ -4196,7 +4344,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       syncClear();
       if (searchEl.value) hideSuggest(); else showSuggest();
       if (searchTimer) clearTimeout(searchTimer);
-      searchTimer = setTimeout(function () { searchTimer = null; renderHome(true); }, 140);
+      searchTimer = setTimeout(function () { searchTimer = null; if ($("#home").style.display !== "none") renderHome(true); }, 140);
     });
     searchEl.addEventListener("focus", function () { if (!searchEl.value) showSuggest(); });
     // Hide only when focus leaves the whole search box — Tab from the input onto
@@ -4290,7 +4438,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     if (toTop) {
       var onScroll = function () { toTop.classList.toggle("show", window.scrollY > 640); };
       window.addEventListener("scroll", onScroll, { passive: true });
-      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: smooth() }); });
       onScroll();
     }
 
@@ -4318,8 +4466,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     // restore filters from the URL (shareable views), then route to product/home
     parseURL();
     window.addEventListener("hashchange", function () {
-      if (ignoreHash) { ignoreHash = false; return; }
-      route();
+      if (ignoreHash) { ignoreHash = false; if (location.hash === _routed) return; }
+      onNavigate();
     });
 
     // A returning visitor's language must be ready BEFORE the first render —
@@ -4347,7 +4495,11 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     el.classList.add("page-anim");
   }
   var DEFAULT_TITLE = "Stündenglass Brand Assets Portal";
-  function setTitle(t) { document.title = t ? t + " — Stündenglass Brand Assets Portal" : DEFAULT_TITLE; }
+  // The tab title, and the page's one (visually hidden) h1.
+  function setTitle(t) {
+    document.title = t ? t + " — " + DEFAULT_TITLE : DEFAULT_TITLE;
+    var h = $("#page-h1"); if (h) h.textContent = t || DEFAULT_TITLE;
+  }
 
   document.addEventListener("DOMContentLoaded", init);
 })();

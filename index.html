@@ -23,12 +23,9 @@
   <meta name="twitter:description" content="Self-serve Stündenglass brand &amp; product assets, organized by product and ready to download." />
   <meta name="twitter:image" content="https://assets.stundenglass.com/assets/og-card.png?v=20260714a" />
 
-  <!-- Fonts: Montserrat (display) + Inter (body) — the two the stylesheet actually
-       uses. Archivo used to be requested here in six weights and matched nothing,
-       adding ~40% of a render-blocking stylesheet for no rendered glyph. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Fonts: Montserrat (display) + Inter (body), served from assets/fonts. -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Favicon: official Stündenglass S mark (adapts: black on light tabs, white on dark) -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
@@ -54,9 +51,16 @@
     (function (d) {
       var c = d.documentElement.classList;
       c.add("booting");
-      if (location.hash.length > 1) c.add("deeplink");
+      // A #catalog/ link opens over the home page, so home must hold its place.
+      if (location.hash.length > 1 && !/^#catalog\//.test(location.hash)) c.add("deeplink");
       try {
-        var q = /[?&]lang=([a-z]{2})/.exec(location.search), l = q ? q[1] : localStorage.getItem("portal_lang");
+        var q = /[?&]lang=([a-z]{2})/i.exec(location.search), l = q ? q[1].toLowerCase() : localStorage.getItem("portal_lang");
+        // Also when app.js is about to offer the visitor's own language: that bar
+        // appears above the hero and would push a painted page down.
+        if (!l && localStorage.getItem("portal_lang_asked") !== "1") {
+          var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+          for (var i = 0; i < ls.length && !l; i++) { var m = /^(en|es|de|it|fr|pt|sv|pl|da)/i.exec(ls[i]); if (m) l = m[1].toLowerCase(); }
+        }
         if (l && l !== "en") c.add("i18n-boot");
       } catch (e) {}
       setTimeout(function () { c.remove("booting", "deeplink", "i18n-boot"); }, 6000);
@@ -64,12 +68,12 @@
   </script>
 </head>
 <body>
-  <h1 class="sr-only">Stündenglass Brand Assets Portal</h1>
+  <h1 class="sr-only" id="page-h1">Stündenglass Brand Assets Portal</h1>
 
   <!-- NAV -->
   <header class="nav">
     <div class="wrap nav-inner">
-      <div class="brandmark" id="home-link" role="button" tabindex="0" aria-label="Back to home" data-i18n-aria>
+      <div class="brandmark" id="home-link" role="button" tabindex="0" aria-label="Stündenglass Brand Assets Portal – Back to home" data-i18n-aria>
         <span class="sq"><img src="assets/img/stundenglass-icon-black-64.png" alt="" width="17" height="17" /></span>
         <span class="lib">Stündenglass Brand Assets Portal</span>
       </div>
@@ -119,7 +123,7 @@
         <img class="hero-logo sg-word" src="assets/img/stundenglass-wordmark-black.png" alt="Stündenglass" />
       </div>
       <div class="hero-eyebrow" data-i18n>Official Brand &amp; Product Assets</div>
-      <h1 id="hero-tagline">Everything you need, in one place.</h1>
+      <p class="hero-tagline" id="hero-tagline">Everything you need, in one place.</p>
       <!-- Filled from PORTAL_CONFIG.intro by applyJsChrome(), translated like the
            tagline above it. Tells a first-time retail visitor what this portal is. -->
       <p id="hero-intro">The official asset portal for Stündenglass. Product photography, lifestyle imagery, logos, video and spec sheets — organized by product, ready to download.</p>
@@ -220,7 +224,7 @@
     <button class="lb-nav lb-next" id="lb-next" aria-label="Next" data-i18n-aria><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
     <div class="lb-stage"><img src="" alt="" /></div>
     <div class="lb-bar">
-      <div class="lb-meta"><span class="lb-name" id="lb-name"></span><span class="lb-count" id="lb-count"></span></div>
+      <div class="lb-meta" role="status" aria-live="polite" aria-atomic="true"><span class="lb-name" id="lb-name"></span><span class="lb-count" id="lb-count"></span></div>
       <div class="lb-acts">
         <button class="btn ghost sm" id="lb-copy"></button>
         <button class="btn sm" id="lb-dl"></button>

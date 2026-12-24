@@ -4,6 +4,19 @@
    the brand gold. Change --ink / --gold / fonts here to retheme.
    ========================================================================== */
 
+/* Fonts are served from this site (one variable file per family and script), so
+   the first paint doesn't wait on Google's servers. Both are under the SIL Open
+   Font License. latin-ext is only downloaded when a page uses it (Polish). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/inter-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/montserrat-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/montserrat-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+
 :root {
   --ink: #0A0A0A;
   --ink-2: #1C1C1A;
@@ -11,6 +24,7 @@
   --mist: #F4F4F2;
   --mist-2: #ECECE8;
   --hair: #E6E6E3;
+  --field: #8C8C86;       /* form-field borders: 3:1 against white (WCAG 1.4.11) */
   --stone: #777772;
   --stone-on-mist: #676762;   /* --stone fails AA (4.09:1) on --mist; this is ~5.1:1 */
   --stone-2: #767671;   /* darkened from #9A9A93 → 4.57:1 on white (WCAG AA); it labels
@@ -89,7 +103,7 @@ a { color: inherit; text-decoration: none; }
 /* Centered horizontal wordmark (PNG is trimmed tight, so height == what you see). */
 .hero-logo.sg-word { height: 58px; }
 .hero-eyebrow { font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 11px; }
-.hero h1 { font-family: var(--serif); font-size: clamp(26px, 4.2vw, 38px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; color: #fff; }
+.hero-tagline { font-family: var(--serif); font-size: clamp(26px, 4.2vw, 38px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; color: #fff; }
 
 /* ------------------------------ BROWSE BAR -------------------------------- */
 /* The primary navigator: brand, search and asset-type filters in one place.
@@ -103,7 +117,7 @@ a { color: inherit; text-decoration: none; }
 .browse-inner { display: flex; flex-direction: column; gap: 11px; padding-top: 13px; padding-bottom: 13px; }
 .browse-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .browse-search { position: relative; flex: 1 1 240px; min-width: 200px; }
-.browse-search input { width: 100%; padding: 10px 38px 10px 40px; border-radius: var(--radius-pill); border: 1px solid var(--hair); background: var(--paper); color: var(--ink); font-size: 14px; font-family: inherit; }
+.browse-search input { width: 100%; text-overflow: ellipsis; padding: 10px 38px 10px 40px; border-radius: var(--radius-pill); border: 1px solid var(--field); background: var(--paper); color: var(--ink); font-size: 14px; font-family: inherit; }
 .browse-search input::placeholder { color: var(--stone-2); }
 .browse-search input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.35); }
 .browse-search > svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; stroke: var(--stone); pointer-events: none; }
@@ -219,7 +233,7 @@ button.mat-thumb { padding: 0; }
 .mat-dim { font-size: 12px; color: var(--stone); margin-top: 3px; font-variant-numeric: tabular-nums; }
 .mat-sku { font-size: 11.5px; color: var(--stone); margin-top: 2px; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
 /* segmented quantity stepper */
-.mat-qty { flex: 0 0 auto; display: inline-flex; align-items: stretch; border: 1px solid var(--hair); border-radius: 9px; overflow: hidden; }
+.mat-qty { flex: 0 0 auto; display: inline-flex; align-items: stretch; border: 1px solid var(--field); border-radius: 9px; overflow: hidden; }
 .mat-step { width: 40px; min-height: 40px; border: none; background: var(--paper); font-size: 17px; font-weight: 600; color: var(--ink); cursor: pointer; line-height: 1; transition: background 0.12s; }
 .mat-step:hover { background: var(--mist); }
 .mat-qty input { width: 44px; height: 36px; border: none; border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); text-align: center; font-size: 14px; font-weight: 700; font-family: inherit; background: var(--paper); color: var(--ink); -moz-appearance: textfield; }
@@ -231,12 +245,12 @@ button.mat-thumb { padding: 0; }
 .mat-fields { display: flex; flex-direction: column; gap: 12px; }
 .mat-field { display: flex; flex-direction: column; gap: 5px; }
 .mat-field span { font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; color: var(--stone); }
-.mat-field input { height: 40px; border: 1px solid var(--hair); border-radius: 9px; padding: 0 13px; font-size: 14px; font-family: inherit; background: var(--paper); color: var(--ink); }
+.mat-field input { width: 100%; min-width: 0; height: 40px; border: 1px solid var(--field); border-radius: 9px; padding: 0 13px; font-size: 14px; font-family: inherit; background: var(--paper); color: var(--ink); }
 .mat-field input:focus { outline: none; border-color: var(--ink); }
 .mat-order-btn { width: 100%; justify-content: center; margin-top: 18px; }
 .mat-side-note { font-size: 11.5px; color: var(--stone-2); text-align: center; margin-top: 10px; }
 @media (max-width: 820px) {
-  .mat-layout { grid-template-columns: 1fr; gap: 18px; }
+  .mat-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .mat-side { position: static; }
 }
 /* Narrow phones: a fixed 116px thumb + the stepper crowd out the product name.
@@ -244,7 +258,7 @@ button.mat-thumb { padding: 0; }
 @media (max-width: 520px) {
   .mat-row { flex-wrap: wrap; gap: 12px; }
   .mat-thumb { width: 72px; height: 72px; }
-  .mat-info { flex: 1 1 auto; }
+  .mat-info { flex: 1 1 calc(100% - 84px); }   /* the rest of the thumb's row, however long the name */
   .mat-qty { margin-left: 84px; }   /* align under the name column, past the thumb */
 }
 /* store locator request — repeatable store cards */
@@ -424,7 +438,7 @@ button.pkg-media { width: 100%; border: 0; padding: 0; font: inherit; }
   color: color-mix(in srgb, var(--c) 45%, #171713);
   /* Translated colour names run much longer than the English ("Velvet Burgundy" ->
      "SAMTBORDEAUX"); wrap rather than be clipped by the card's overflow:hidden. */
-  min-width: 0; overflow-wrap: anywhere; }
+  min-width: 0; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .cway-name { margin: 9px 0 13px; font-size: 11px; line-height: 1.35; font-weight: 600; color: var(--stone); }
 .cway-codes { display: flex; flex-direction: column; gap: 8px; }
 .cway-code { display: flex; flex-direction: column; gap: 1px; }
@@ -567,12 +581,6 @@ h1, h2, h3, .logo-card-name, .section-head h2, .fgroup-h, .folder-title, .locato
 .osheet-r.on { background: var(--ink); color: #fff; }
 .osheet-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (max-width: 560px) { .osheets { grid-template-columns: minmax(0, 1fr); } .osheet-media { aspect-ratio: 1 / 1; } }
-/* Document names are what tell the US / CAD / EU / UK one-sheets apart — give
-   them their own two lines instead of truncating at ~10 characters. */
-.sales-groups .gbar { flex-wrap: wrap; row-gap: 0; }
-.sales-groups .gbar .gn { flex: 1 0 100%; padding-top: 2px; white-space: normal; overflow-wrap: anywhere;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.35; }
-.sales-groups .gbar .ga { margin-left: auto; }
 /* Active-folder row above the gallery */
 .folder-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
 .folder-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink); display: flex; align-items: baseline; gap: 10px; margin: 0; }
@@ -590,9 +598,12 @@ h1, h2, h3, .logo-card-name, .section-head h2, .fgroup-h, .folder-title, .locato
 .play-badge svg { width: 26px; height: 26px; fill: var(--ink); stroke: none; margin-left: 4px; }
 .gthumb svg { width: 30px; height: 30px; stroke: var(--stone-2); }
 .gfmt { position: absolute; bottom: 7px; left: 7px; z-index: 2; font-size: 9px; font-weight: 800; letter-spacing: 0.04em; color: #fff; background: rgba(10, 10, 10, 0.72); padding: 2px 6px; border-radius: 5px; pointer-events: none; }
-.gbar { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-top: 1px solid var(--hair); }
-.gbar .gn { font-size: 11px; color: var(--stone); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gbar .ga { display: flex; gap: 4px; }
+/* The name gets its own two lines: beside the icons only ~10 characters fit, and
+   the end of the name is what tells colors, angles and regions apart. */
+.gbar { display: flex; flex-wrap: wrap; align-items: center; padding: 9px 11px; border-top: 1px solid var(--hair); }
+.gbar .gn { flex: 1 0 100%; padding-top: 2px; font-size: 11px; line-height: 1.35; color: var(--stone); overflow: hidden; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.gbar .ga { display: flex; gap: 4px; margin-left: auto; }
 .gbar .ga .ga-btn { appearance: none; -webkit-appearance: none; background: none; border: 0; padding: 0; margin: 0; min-width: 26px; min-height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
 .gbar .ga svg { width: 15px; height: 15px; stroke: var(--ink); cursor: pointer; }
 .gbar .ga .ga-btn:hover svg { stroke: var(--stone); }
@@ -793,18 +804,14 @@ a.logo-tile { cursor: pointer; }
 @media (hover: none) {
   .card .quick { opacity: 1; transform: none; }
   .instore-tile-order { opacity: 1; }
-  .mat-thumb-zoom .mat-zoom-badge { opacity: 0.9; }
+  /* a small corner badge, not a dark wash over every photo */
+  .mat-thumb-zoom .mat-zoom-badge { opacity: 1; inset: auto 4px 4px auto; width: 24px; height: 24px; border-radius: 50%; background: rgba(0, 0, 0, 0.62); }
+  .mat-zoom-badge svg { width: 13px; height: 13px; }
   /* Bigger, easier tap targets for the gallery copy/download icons on touch. */
   .gbar { padding: 5px 7px 5px 11px; }
   .gbar .ga { gap: 4px; }
   .gbar .ga > .ga-btn { min-width: 40px; min-height: 40px; padding: 7px; }
   .gbar .ga svg { width: 18px; height: 18px; }
-  /* Two 40px icons leave the filename ~60px, so every "Burgundy SE A.mp4" reads
-     "Burgundy…". Give the name its own line, clamped to two. */
-  .gbar { flex-wrap: wrap; row-gap: 0; }
-  .gbar .gn { flex: 1 0 100%; padding-top: 4px; white-space: normal; overflow-wrap: anywhere;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.35; }
-  .gbar .ga { margin-left: auto; }
   /* iOS Safari zooms the whole page into any focused field under 16px. */
   .browse-search input, .mat-qty input, .mat-field input { font-size: 16px; }
   /* Other functional icon buttons that fall below the ~40px touch minimum. */
@@ -852,9 +859,12 @@ a.logo-tile { cursor: pointer; }
 .search-empty { border: 1px dashed var(--hair); border-radius: var(--radius); background: var(--mist); padding: 30px 26px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .search-empty > svg { width: 26px; height: 26px; stroke: var(--stone-2); flex: 0 0 auto; }
 .search-empty strong { display: block; font-family: var(--serif); font-size: 16px; margin-bottom: 4px; }
-.search-empty span { font-size: 13px; color: var(--stone); }
+.search-empty span { font-size: 13px; color: var(--stone-on-mist); }
 .search-empty .btn { margin-left: auto; }
-@media (max-width: 600px) { .sf-grid { grid-template-columns: 1fr; } .search-empty .btn { margin-left: 0; } }
+@media (max-width: 600px) {
+  .sf-grid { grid-template-columns: 1fr; } .search-empty .btn { margin-left: 0; }
+  .sf-sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
 
 /* ---- product training / certification ------------------------------------ */
 /* entry banner on the product page */
@@ -967,13 +977,15 @@ a.logo-tile { cursor: pointer; }
 .cert-fv.cert-sig { font-family: var(--serif); font-size: 18px; }
 .cert-fl { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
 .trn-certactions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+/* Only the certificate page prints as a lone landscape card. Every other page
+   used to come out blank, because this hid the whole document on all of them. */
+@page cert { size: landscape; margin: 0.35in; }
 @media print {
-  @page { size: landscape; margin: 0.35in; }
-  body * { visibility: hidden !important; }
+  body:has(#cert-card) * { visibility: hidden !important; }
   #cert-card, #cert-card * { visibility: visible !important; }
-  #cert-card { position: fixed; inset: 0; margin: auto; width: 100%; box-shadow: none !important; }
+  #cert-card { page: cert; position: fixed; inset: 0; margin: auto; width: 100%; box-shadow: none !important; }
   #cert-card .cert-inner { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .cert-print-hide, .to-top, .toast { display: none !important; }
+  .cert-print-hide, .to-top, .toast, .nav, #browse, .langbar { display: none !important; }
 }
 @media (max-width: 600px) { .trn-hero { flex-direction: column; gap: 14px; } .trn-result { gap: 14px; } }
 
@@ -1133,6 +1145,7 @@ a.logo-tile { cursor: pointer; }
   position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 178px;
   display: none; padding: 6px; border: 1px solid var(--hair); border-radius: 12px;
   background: var(--paper); box-shadow: 0 14px 38px rgba(15,15,15,0.16);
+  max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain;
 }
 .langsel.open .langsel-menu { display: block; animation: lm-in 0.13s ease both; }
 @keyframes lm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -1214,7 +1227,7 @@ a.logo-tile { cursor: pointer; }
 html.booting #home, html.booting .foot { visibility: hidden; }
 html.booting main { min-height: 100vh; }
 html.deeplink.booting #hero, html.deeplink.booting #browse { display: none; }
-html.i18n-boot.booting .hero-eyebrow, html.i18n-boot.booting #hero-tagline, html.i18n-boot.booting #hero-intro { visibility: hidden; }
+html.i18n-boot.booting #hero, html.i18n-boot.booting #browse, html.i18n-boot.booting main { visibility: hidden; }
 
 /* Touch: header links, the home mark and the sort toggle were 16–28px tall. */
 @media (hover: none) {
@@ -1226,6 +1239,10 @@ html.i18n-boot.booting .hero-eyebrow, html.i18n-boot.booting #hero-tagline, html
 /* Request forms: the "didn't open?" fallback and fields that need attention. */
 .mail-fallback { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--stone-on-mist, var(--stone)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .mail-fallback a { color: var(--ink); font-weight: 700; text-decoration: underline; }
+/* Headings take focus when a view opens, so screen readers announce it; they are
+   not controls, so no ring. */
+h2[tabindex="-1"]:focus, .vhub-note:focus { outline: none; }
+.mat-field .field-err { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; font-weight: 600; letter-spacing: 0; text-transform: none; color: #b3261e; }
 .mat-field input[aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.15); }
 
 /* Small grey text on light-grey surfaces: use the darker stone that holds
@@ -1265,3 +1282,26 @@ html.i18n-boot.booting .hero-eyebrow, html.i18n-boot.booting #hero-tagline, html
   .parts-head span:nth-child(2) { display: none; }
 }
 .parts-region { margin: -4px 0 12px; }
+
+/* Landscape phones: the photo gave its height to the bars around it. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lightbox { padding: 12px 40px; }
+  .lb-stage img { max-height: 100%; }
+  .lb-bar { padding-top: 6px; padding-bottom: 6px; flex-wrap: nowrap; }
+}
+/* The smallest phones: keep the header on one line and the address on one line. */
+@media (max-width: 340px) {
+  .nav-actions { gap: 3px; }
+  .nav-link { font-size: 11.5px; letter-spacing: -0.01em; }
+  .langsel-caret { display: none; }
+}
+@media (max-width: 360px) {
+  .support-btn { font-size: 13px; padding-left: 14px; padding-right: 14px; }
+  /* German and French counts are longer than the pill is wide */
+  .selbar { flex-wrap: wrap; border-radius: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto !important; }
+}
