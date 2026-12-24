@@ -6,6 +6,45 @@
   <title>Stündenglass Brand Assets Portal</title>
   <meta name="description" content="Official brand &amp; product asset portal for Stündenglass. Product photography, lifestyle imagery, logos, video and spec sheets." />
 
+  <link rel="canonical" href="https://assets.stundenglass.com/" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#ffffff" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://stundenglass.com/#organization",
+        "name": "Stündenglass",
+        "url": "https://stundenglass.com/",
+        "logo": "https://assets.stundenglass.com/apple-touch-icon.png",
+        "sameAs": [
+          "https://www.instagram.com/stundenglass/",
+          "https://x.com/stundenglass",
+          "https://www.facebook.com/stundenglass",
+          "https://www.youtube.com/@stundenglass"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+1-800-993-4503",
+          "email": "customerservice@stundenglass.com"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://assets.stundenglass.com/#website",
+        "url": "https://assets.stundenglass.com/",
+        "name": "Stündenglass Brand Assets Portal",
+        "description": "Official brand and product assets for Stündenglass retailers, distributors and press.",
+        "inLanguage": ["en", "es", "de", "it", "fr", "pt", "sv", "pl", "da"],
+        "publisher": { "@id": "https://stundenglass.com/#organization" }
+      }
+    ]
+  }
+  </script>
+
   <!-- Social link previews (shown when the portal URL is shared) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Official Stündenglass Brand Assets Portal" />
@@ -30,15 +69,11 @@
   <!-- Favicon: official Stündenglass S mark (adapts: black on light tabs, white on dark) -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
 
-  <!-- The version token below is rewritten to the commit SHA by
-       .github/workflows/deploy-pages.yml (in the published copy only — this file
-       keeps its placeholder). That still gives an
-       instant update on every deploy, because the URL changes whenever the code
-       does, but between deploys the browser can reuse its cache. The previous
-       Date.now() token made every URL unique, so a returning retailer re-downloaded
-       ~320 KB of CSS/JS on every single visit even though nothing had changed.
+  <!-- The "dev" version tag below is replaced, in the published copy only, with a hash of that
+       file's own contents (scripts/build-version.mjs). A changed file is picked up
+       right away; an unchanged one is reused from the visitor's cache.
        Plain <link>/<script defer> tags (not document.write) so the preload scanner
-       can start these downloads immediately; defer keeps synced → assets → app
+       can start these downloads immediately; defer keeps synced, assets, app in
        order and still runs before DOMContentLoaded. -->
   <link rel="stylesheet" href="assets/css/styles.css?v=dev" />
   <!-- Until app.js has rendered the real view, keep the static home skeleton
@@ -146,6 +181,18 @@
 
   <!-- BODY -->
   <main class="wrap body">
+  <!-- Links that work without JavaScript (static pages written at deploy). -->
+  <noscript>
+    <p>Browse Stündenglass assets by product:</p>
+    <ul>
+      <li><a href="/assets-for/gravity-infusers/">Gravity Infusers</a></li>
+      <li><a href="/assets-for/kompact-gravity-infusers/">Kompact Gravity Infusers</a></li>
+      <li><a href="/assets-for/classic-gravity-infusers/">Classic Gravity Infusers</a></li>
+      <li><a href="/assets-for/modul/">Modül</a></li>
+      <li><a href="/assets-for/accessories/">Accessories</a></li>
+      <li><a href="/assets-for/stundenglass-logos/">Stündenglass Logos</a></li>
+    </ul>
+  </noscript>
     <div id="home">
       <div class="filterbar" id="active-filters"></div>
 
