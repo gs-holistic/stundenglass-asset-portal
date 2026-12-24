@@ -115,6 +115,10 @@ window.PORTAL_PRODUCTS = [
     cover: "assets/img/covers/gravity-infusers.webp",
     added: "2026-07-09",
     oneSheet: "",
+    /* PRE-LAUNCH: the Dropbox folder also holds the unreleased Khalifa unit.
+       Keep it off this listed page (and out of search and counts) until launch,
+       then delete this line. See the unlisted Khalifa Gravity Infuser below. */
+    hiddenFolders: ["Khalifa V3"],
     folders: {},   // real folders + thumbnails come from synced.js (Dropbox sync)
   },
   {
@@ -154,8 +158,8 @@ window.PORTAL_PRODUCTS = [
   {
     /* PRE-LAUNCH: unlisted — no home card, nav, search or counts; the page opens
        only from its direct link (#stundenglass/khalifa-gravity-infuser), for
-       sending to accounts ahead of launch. At launch: delete `unlisted` and add
-       the name to PORTAL_CURRENT above. */
+       sending to accounts ahead of launch. At launch: delete `unlisted`, add the
+       name to PORTAL_CURRENT above, and delete `hiddenFolders` on Gravity Infusers. */
     name: "Khalifa Gravity Infuser", brand: "stundenglass", category: "Gravity", type: "Gravity Infuser",
     title: "Khalifa x Stündenglass Gravity Infuser",
     unlisted: true,
@@ -296,7 +300,7 @@ var PRODUCT_INFO = {
       "Works with most existing Stündenglass accessories",
     ],
     warranty: "1-year limited warranty (2 years with registration); 10-year warranty on precision-machined hardware",
-    productUrl: "https://stundenglass.com/collections/infusers/products/stundenglass-gravity-infuser-v3",
+    productUrl: "https://stundenglass.com/products/stundenglass-gravity-infuser-black",
   },
   "Classic Gravity Infusers": {
     description: "A sophisticated, elegantly designed 360° rotating glass infuser that generates kinetic motion via cascading water displacement, opposing airflow technology and the natural force of gravity — delivering smooth, consistent, vaporous draws.",
@@ -625,6 +629,12 @@ window.PORTAL_PRODUCTS.forEach(function (p) {
   window.PORTAL_PRODUCTS.forEach(function (p) {
     var s = SYNCED[p.name];
     if (s && s.folders && Object.keys(s.folders).length) {
+      // Top-level folders named in `hiddenFolders` never reach the page.
+      (p.hiddenFolders || []).forEach(function (h) {
+        [s.folders, s.folderLinks || {}].forEach(function (o) {
+          Object.keys(o).forEach(function (k) { if (k === h || k.indexOf(h + " / ") === 0) delete o[k]; });
+        });
+      });
       p.folders = s.folders;
       if (s.dropbox) p.dropbox = s.dropbox;
       if (s.folderLinks) p.folderLinks = s.folderLinks;

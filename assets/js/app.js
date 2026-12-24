@@ -610,14 +610,18 @@
   Object.keys(INSTORE_LABELS).forEach(function (k) { INSTORE_LABELS_N[normName(k)] = INSTORE_LABELS[k]; });
   function labelFor(name) { return INSTORE_LABELS_N[normName(name)] || null; }
   function instoreLabel(file) { return file ? labelFor(file.name) : null; }
+  // "V3" is an internal name for the current Gravity Infuser and must never reach
+  // a customer, but the design team's Dropbox filenames carry it. Drop it from
+  // everything shown, searched or saved; lookups keep using the raw file.name.
+  function publicName(s) { return String(s == null ? "" : s).replace(/[\s_-]+v3(?=$|[\s_.-])/gi, ""); }
   function fileLabel(file) {
     var lbl = labelFor(file.name);
     if (lbl) return lbl.name;   // curated in-store material name (no extension)
     var f = file.format || "";
     // file.format is raw sync data and always ENGLISH — comparing it against tr()
     // would stop matching in any language whose pack renders the word differently.
-    if (!f || f === "YouTube" || f === "Link") return file.name;  // links keep their title, no fake extension
-    return file.name + "." + f.toLowerCase();
+    if (!f || f === "YouTube" || f === "Link") return publicName(file.name);  // links keep their title, no fake extension
+    return publicName(file.name) + "." + f.toLowerCase();
   }
   function isExtVideo(file) { return file.type === "video" && /youtube\.com|youtu\.be|vimeo\.com/.test(file.url || ""); }
   // Toggle buttons expose their state to screen readers, not just via class "on".
@@ -3001,7 +3005,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           seen[r] = 1; variants.push({ region: r, file: it.file });
         });
         variants.sort(function (a, b) { return REGION_ORDER.indexOf(a.region) - REGION_ORDER.indexOf(b.region); });
-        sets.push({ base: g.base, variants: variants });
+        sets.push({ base: publicName(g.base), variants: variants });
       });
       return { sets: sets, rest: rest };
     }
