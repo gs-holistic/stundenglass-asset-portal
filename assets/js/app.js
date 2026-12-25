@@ -3236,8 +3236,12 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       return { sets: sets, rest: rest };
     }
     var docAll = regionSplit(docFiles);   // regional sheet cards + everything else
+    // The EU and UK Gravity Infuser sheets print €599.95; the price list and the
+    // catalogs say 449.95. Until those two files are corrected in Dropbox, Europe
+    // starts on the US sheet. Then this can be editionIndex(set.variants).
+    function firstSheet(set) { return state.region === "EU" ? 0 : editionIndex(set.variants); }
     function oneSheetHTML(set, key) {
-      var first = editionIndex(set.variants), f = set.variants[first].file;
+      var first = firstSheet(set), f = set.variants[first].file;
       return '<div class="osheet" data-osheet="' + key + '">' +
           '<button type="button" class="osheet-media" aria-label="' + escapeHTML(tr("Enlarge {name}").replace("{name}", set.base)) + '">' +
             (f.thumb ? '<img src="' + escapeHTML(f.thumb) + '" alt="" loading="lazy" decoding="async"/>' : window.__icon("file")) +
@@ -3260,7 +3264,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     function bindOneSheets(ctx) {
       $$(".osheet", ctx).forEach(function (card) {
         var set = docAll.sets[+card.getAttribute("data-osheet")];
-        var cur = editionIndex(set.variants);
+        var cur = firstSheet(set);
         function file() { return set.variants[cur].file; }
         function show(i) {
           cur = i;
