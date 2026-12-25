@@ -266,6 +266,7 @@ window.PORTAL_I18N.da = {
   "Downloadable file coming soon — Dropbox link on the way": "Fil til download kommer snart – Dropbox-linket er på vej",
   "Downloaded {n} files": "{n} filer downloadet",
   "Downloading {n} files from Dropbox…": "Downloader {n} filer fra Dropbox …",
+  "Keep this page open.": "Hold siden åben.",
   "Dropbox folder link copied": "Linket til Dropbox-mappen er kopieret",
   "Email Address": "E-mailadresse",
   "Enlarge {name}": "Forstør {name}",

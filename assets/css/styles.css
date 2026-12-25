@@ -759,7 +759,7 @@ a.logo-tile { cursor: pointer; }
 .lightbox .lb-next { right: 22px; }
 @media (max-width: 600px) { .lightbox .lb-prev { left: 10px; } .lightbox .lb-next { right: 10px; } }
 
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; font-size: 13px; padding: 11px 20px; border-radius: var(--radius-pill); z-index: 110; opacity: 0; pointer-events: none; transition: all 0.24s; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; font-size: 13px; padding: 11px 20px; border-radius: var(--radius-pill); z-index: 110; opacity: 0; pointer-events: none; transition: all 0.24s; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 @media (max-width: 740px) {
@@ -849,8 +849,8 @@ a.logo-tile { cursor: pointer; }
 .sf-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .sf-play svg { width: 22px; height: 22px; fill: #fff; stroke: none; }
 .sf-meta { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.sf-name { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sf-sub { font-size: 11.5px; color: var(--stone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sf-name { font-size: 13.5px; line-height: 1.3; font-weight: 600; color: var(--ink); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.sf-sub { font-size: 11.5px; line-height: 1.35; color: var(--stone); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .sf-fmt { font-weight: 700; color: var(--stone-2); }
 .sf-dl { flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid var(--hair); border-radius: 8px; background: var(--paper); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .sf-dl:hover { border-color: var(--ink); background: var(--mist); }
@@ -863,7 +863,6 @@ a.logo-tile { cursor: pointer; }
 .search-empty .btn { margin-left: auto; }
 @media (max-width: 600px) {
   .sf-grid { grid-template-columns: 1fr; } .search-empty .btn { margin-left: 0; }
-  .sf-sub { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
 
 /* ---- product training / certification ------------------------------------ */
@@ -1238,7 +1237,8 @@ html.i18n-boot.booting #hero, html.i18n-boot.booting #browse, html.i18n-boot.boo
 }
 
 /* Request forms: the "didn't open?" fallback and fields that need attention. */
-.mail-fallback { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--stone-on-mist, var(--stone)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mail-fallback { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--stone-on-mist, var(--stone)); }
+.mail-fallback .btn { margin-top: 8px; display: flex; width: fit-content; }
 .mail-fallback a { color: var(--ink); font-weight: 700; text-decoration: underline; }
 /* Headings take focus when a view opens, so screen readers announce it; they are
    not controls, so no ring. */
@@ -1306,3 +1306,9 @@ h2[tabindex="-1"]:focus, .vhub-note:focus { outline: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto !important; }
 }
+
+/* The one item a link or search result pointed at. */
+.spot { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
+.mat-row.spot { outline-offset: -3px; }
+@media (max-width: 600px) { .toast { border-radius: 18px; } }
+@media (max-width: 350px) { .support-btn { font-size: 12.5px; gap: 7px; padding-left: 10px; padding-right: 10px; } }

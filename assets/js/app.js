@@ -229,6 +229,16 @@
       }).join("") +
     "</div>";
   }
+  // Which edition of a catalog or one-sheet to offer first: the one priced for the
+  // visitor's region (London gets the UK edition where there is one).
+  function editionIndex(list) {
+    var uk = false;
+    try { uk = Intl.DateTimeFormat().resolvedOptions().timeZone === "Europe/London"; } catch (e) {}
+    var want = state.region === "CA" ? ["CAD"] : state.region === "EU" ? (uk ? ["UK", "EU"] : ["EU"]) : [];
+    want = want.concat(["US", "USD"]);
+    for (var w = 0; w < want.length; w++) for (var i = 0; i < list.length; i++) if (list[i].region === want[w]) return i;
+    return 0;
+  }
   function setRegion(r) {
     if (!isRegion(r)) return;
     try { localStorage.setItem("portal_region", r); } catch (e) {}
@@ -348,6 +358,17 @@
       if (s.vals[i] == null || s.vals[i] === inp.value) return;
       inp.value = s.vals[i];
       inp.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  // The same values also survive leaving the page (a look at a product, then
+  // Back). Memory only: a reload or closing the tab forgets them.
+  var _formMemo = {};
+  function keepForm(pg) {
+    restoreFormState(_formMemo[pg.id]);
+    if (pg.__kept) return;
+    pg.__kept = true;
+    ["input", "click"].forEach(function (ev) {
+      pg.addEventListener(ev, function () { _formMemo[pg.id] = captureFormState(); });
     });
   }
   // Snapshot / restore in-progress quiz answers around a language switch.
@@ -764,7 +785,7 @@
     if (document.getElementById("vlb")) closeVideoModal();
     if (lbOpen()) closeLightbox();
     if (parts[0] === "style" && own(BRANDS, parts[1])) { openStyleGuide(parts[1]); return; }
-    if (parts[0] === "additional" && own(BRANDS, parts[1])) { openAdditional(parts[1]); return; }
+    if (parts[0] === "additional" && own(BRANDS, parts[1]) && legacyProducts(parts[1]).length) { openAdditional(parts[1]); return; }
     if (parts[0] === "materials") { openMaterials(); return; }
     // Shareable deep link straight into a catalog: #catalog/<slug>
     if (parts[0] === "catalog" && parts[1]) { renderHome(); openCatalog(parts.slice(1).join("/")); return; }
@@ -940,6 +961,7 @@ var FOLDER_TAB_ORDER = ["Product Photos", "Lifestyle Photos", "Web Banners", "Lo
     stundenglass: ["stündenglass"], sg: ["stündenglass"],
     infuser: ["infuser", "gravity"], hookah: ["gravity", "infuser"],
     modul: ["modül"], kompact: ["kompact", "compact"], compact: ["kompact"],
+    spec: ["sheet"], specs: ["sheet"],
     tv: ["tv screen"], instore: ["in store", "in-store"], "in-store": ["in store"],
   };
   // Translated word → its English source, derived from the active pack. Much of the
@@ -1434,7 +1456,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     if (!items || !items.length) return;
     var top = items[0];
     if (top.openHash) { navCatalog(top.openHash.replace(/^catalog\//, "")); return; }
-    navToFile(pid(top.product), top.folder);
+    navToFile(pid(top.product), top.folder, fileKey(top.folder, top.file));
   }
 
   function renderHome(noAnim) {
@@ -1612,7 +1634,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       ? ' data-open="' + escapeHTML(r.openHash) + '"'
       : ' data-pid="' + pid(r.product) + '" data-folder="' + escapeHTML(r.folder) + '"';
     return '<div class="sf-cell">' +
-        '<button class="sf-open"' + openAttr + ' title="' + (r.openHash ? tr("Open") + " " + safe : tr("Open in") + " " + pName.replace(/"/g, "")) + '">' +
+        '<button class="sf-open"' + openAttr + ' data-key="' + escapeHTML(r.openHash ? "" : fileKey(r.folder, f)) + '"' +
+          ' title="' + (r.openHash ? tr("Open") + " " + safe : safe + " · " + tr("Open in") + " " + pName.replace(/"/g, "")) + '">' +
           '<span class="sf-thumb' + (isVid ? " is-video" : "") + '">' + media + (isVid ? '<span class="sf-play">' + icon("play") + "</span>" : "") + "</span>" +
           '<span class="sf-meta"><span class="sf-name">' + highlight(r.label, q || "") + "</span>" +
             '<span class="sf-sub">' + (r.openHash ? highlight(subOf(r) || r.folder, q || "") : escapeHTML(fullProductName(r.product)) + " · " + highlight(trFolderPath(r.folder), q || "")) +
@@ -1627,7 +1650,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       b.addEventListener("click", function () {
         var h = b.getAttribute("data-open");            // catalogs → #catalog/<slug>
         if (h) { navCatalog(h.replace(/^catalog\//, "")); return; }
-        navToFile(b.getAttribute("data-pid"), b.getAttribute("data-folder"));
+        navToFile(b.getAttribute("data-pid"), b.getAttribute("data-folder"), b.getAttribute("data-key"));
       });
     });
     $$(".sf-dl", ctx).forEach(function (b) {
@@ -1638,12 +1661,17 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       });
     });
   }
-  function navToFile(pidStr, folder) {
+  function navToFile(pidStr, folder, key) {
     var p = PRODUCTS.filter(function (x) { return pid(x) === pidStr; })[0];
     if (!p) return;
     setHash(productHash(p, folder));
     openDetail(p, folder);
     focusView();
+    // Then to the file itself, once openDetail has brought its folder into view.
+    if (key) setTimeout(function () {
+      var cell = $$("#detail .gcell").filter(function (c) { return c.getAttribute("data-key") === key; })[0];
+      if (cell) spotlight(cell, $(".gthumb", cell));
+    }, 90);
   }
 
   // In-store marketing materials for the current brand — aggregated from each
@@ -1767,7 +1795,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function catalogDownload(c) { if (c.file) directDownload(c.file, catalogFileName(c)); else downloadOne(c.url); }
 
   // One card per document family (e.g. "Stündenglass 2026 Catalog"); regional
-  // editions sit behind a region toggle on the card, defaulting to US.
+  // editions sit behind a region toggle on the card, defaulting to the visitor's region.
   var CAT_REGION_ORDER = ["US", "UK", "EU", "CAD"];
   function catalogFamilies() {
     var list = window.PORTAL_CATALOGS || [], byTitle = {}, order = [];
@@ -1781,7 +1809,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         var ia = CAT_REGION_ORDER.indexOf(a.region), ib = CAT_REGION_ORDER.indexOf(b.region);
         return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
       });
-      f.primary = f.variants.filter(function (v) { return v.region === "US"; })[0] || f.variants[0];
+      f.primary = f.variants[editionIndex(f.variants)];
       return f;
     });
   }
@@ -2150,7 +2178,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       if (seen[x.name]) return;
       seen[x.name] = true;
       var lbl = instoreLabel(x);   // friendly name + print dimensions + SKU when mapped
-      out.push({ name: lbl ? lbl.name : x.name, dim: lbl ? lbl.dim : (x.dim || null), sku: lbl ? lbl.sku || null : null, thumb: x.thumb, url: x.file || x.url || null });
+      out.push({ key: x.name, name: lbl ? lbl.name : x.name, dim: lbl ? lbl.dim : (x.dim || null), sku: lbl ? lbl.sku || null : null, thumb: x.thumb, url: x.file || x.url || null });
     });
     PRODUCTS.forEach(function (p) {
       if (p.isLogo) return;
@@ -2159,6 +2187,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         seen[x.name] = true;
         var lbl = instoreLabel(x);
         out.push({
+          key: x.name,
           name: lbl ? lbl.name : x.name + " — " + p.name,
           dim: lbl ? lbl.dim : (x.dim || null),
           sku: lbl ? lbl.sku || null : null,
@@ -2256,8 +2285,24 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       t.addEventListener("click", function () { openLightbox(lbItems, +t.getAttribute("data-lbi")); });
     });
     $("#mat-order").addEventListener("click", function () { submitMaterialOrder(mats); });
+    keepForm(pg);
+    // Arriving from one item's "Order" tile: put one in the order and go to it.
+    var want = _matWant; _matWant = null;
+    var row = want ? $$("[data-mat]", pg).filter(function (inp) { return mats[+inp.getAttribute("data-mat")].key === want; })[0] : null;
+    if (row) {
+      if (!matQty(row)) { row.value = 1; row.dispatchEvent(new Event("input", { bubbles: true })); }
+      setTimeout(function () { spotlight(row.closest(".mat-row"), row); }, 60);
+    }
   }
-  var MAT_MAX = 999;
+  var MAT_MAX = 999, _matWant = null;
+  // Bring one item of a long page into view, focused and outlined for a moment.
+  function spotlight(el, focus) {
+    if (!el || !el.isConnected) return;
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    if (focus) focus.focus({ preventScroll: true });
+    el.classList.add("spot");
+    setTimeout(function () { el.classList.remove("spot"); }, 2600);
+  }
   function matQty(inp) { var n = Math.floor(Number(inp.value)); return isFinite(n) ? Math.max(0, Math.min(MAT_MAX, n)) : 0; }
   // Point at the first field that needs attention.
   function flagField(el, msg) {
@@ -2674,8 +2719,11 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       });
       var multi = $$(".loc-store", stores).length > 1;
       stores.classList.toggle("has-multi", multi);
-      var c = $("#loc-count"); if (c) c.textContent = multi ? " · " + tr("{n} stores").replace("{n}", $$(".loc-store", stores).length) : "";
+      // Blank cards aren't sent, so they don't count.
+      var filled = $$(".loc-store", stores).filter(function (s) { return $$("input", s).some(function (i) { return i.value.trim(); }); }).length;
+      var c = $("#loc-count"); if (c) c.textContent = filled > 1 ? " · " + tr("{n} stores").replace("{n}", filled) : "";
     }
+    stores.addEventListener("input", renumber);
     function bindRemove(ctx) {
       $$("[data-remove]", ctx).forEach(function (b) {
         if (b.__bound) return; b.__bound = true;
@@ -2703,6 +2751,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     renumber();
     $("#loc-back").addEventListener("click", navHome);
     $("#loc-submit").addEventListener("click", submitLocatorRequest);
+    keepForm(pg);
   }
   function submitLocatorRequest() {
     var stores = $$("#loc-stores .loc-store");
@@ -2769,7 +2818,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   function openDetail(p, initialFolder) {
     // The open-folder memo only bridges a language switch's re-render; a normal
     // visit always starts collapsed.
-    if (!_rerender) _openMemo = _selMemo = null;
+    // Ticked files stay while you look elsewhere and come back to the same product.
+    if (!_rerender) { _openMemo = null; if (_selMemo && _selMemo.product !== p.name) _selMemo = null; }
     $("#home").style.display = "none";
     $("#styleguide").style.display = "none";
     var dBrowse = $("#browse"); if (dBrowse) dBrowse.style.display = "none";
@@ -3022,7 +3072,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       if (/photo|lifestyle|packag|render|banner|e-?comm/i.test(seg)) return "photos";
       return null;
     }
-    function groupOf(fp) { return catGroup(lastSeg(fp)) || (isFolderBranch(fp) ? "sets" : "other"); }
+    function groupOf(fp) { return catGroup(lastSeg(fp)) || (isFolderBranch(fp) || p.isCategory ? "sets" : "other"); }
     function isColorway(fp) { return colorMode && fp.indexOf(SEP) === -1 && groupOf(fp) === "sets"; }
     // The slice a folder below a colorway falls in: the first category name on
     // its path ("Black / Social Videos / Pasadena" → videos).
@@ -3187,7 +3237,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     }
     var docAll = regionSplit(docFiles);   // regional sheet cards + everything else
     function oneSheetHTML(set, key) {
-      var v = set.variants[0], f = v.file;
+      var first = editionIndex(set.variants), f = set.variants[first].file;
       return '<div class="osheet" data-osheet="' + key + '">' +
           '<button type="button" class="osheet-media" aria-label="' + escapeHTML(tr("Enlarge {name}").replace("{name}", set.base)) + '">' +
             (f.thumb ? '<img src="' + escapeHTML(f.thumb) + '" alt="" loading="lazy" decoding="async"/>' : window.__icon("file")) +
@@ -3197,7 +3247,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
             '<div class="osheet-name">' + escapeHTML(set.base) + "</div>" +
             '<div class="osheet-regions" role="radiogroup" aria-label="' + escapeHTML(tr("Region for {name}").replace("{name}", set.base)) + '">' +
               set.variants.map(function (x, i) {
-                return '<button type="button" role="radio" class="osheet-r' + (i ? "" : " on") + '" aria-checked="' + (i ? "false" : "true") + '" data-ri="' + i + '">' + x.region + "</button>";
+                return '<button type="button" role="radio" class="osheet-r' + (i === first ? " on" : "") + '" aria-checked="' + (i === first) + '" data-ri="' + i + '">' + x.region + "</button>";
               }).join("") +
             "</div>" +
             '<div class="osheet-acts">' +
@@ -3210,7 +3260,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     function bindOneSheets(ctx) {
       $$(".osheet", ctx).forEach(function (card) {
         var set = docAll.sets[+card.getAttribute("data-osheet")];
-        var cur = 0;
+        var cur = editionIndex(set.variants);
         function file() { return set.variants[cur].file; }
         function show(i) {
           cur = i;
@@ -3380,7 +3430,13 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         focusEl($(".fpanel .gcheck", d) || $(".fcard", d));   // the bar holding this button just closed
       });
       var selDlBtn = $("#sel-dl");
-      if (selDlBtn) selDlBtn.addEventListener("click", function () { downloadFiles(selectedList(), selectedList().length + " selected"); });
+      if (selDlBtn) selDlBtn.addEventListener("click", function () {
+        // One whole folder ticked: its own Dropbox link is a single .zip.
+        var keys = Object.keys(selected), f = keys.length > 1 ? keys[0].split("::")[0] : "";
+        if (f && !isFolderBranch(f) && (p.folderLinks || {})[f] && keys.length === (p.folders[f] || []).length &&
+            keys.every(function (k) { return k.indexOf(f + "::") === 0; })) return downloadFolder(p, f);
+        downloadFiles(selectedList(), selectedList().length + " selected");
+      });
       renderAssets();
     }
 
@@ -3536,7 +3592,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       var cap = lbl ? '<span class="instore-tile-cap"><span class="instore-tile-nm">' + escapeHTML(tr(lbl.name)) +
         "</span><span class=\"instore-tile-dim\">" + escapeHTML(lbl.dim) + "</span>" +
         (lbl.sku ? '<span class="instore-tile-sku">' + tr("SKU") + " " + escapeHTML(lbl.sku) + "</span>" : "") + "</span>" : "";
-      return '<a class="instore-tile' + (lbl ? " has-cap" : "") + '" href="#materials" title="' + escapeHTML(tr("Order {name}").replace("{name}", fileLabel(x))) + '">' +
+      return '<a class="instore-tile' + (lbl ? " has-cap" : "") + '" href="#materials" data-item="' + escapeHTML(x.name) + '" title="' + escapeHTML(tr("Order {name}").replace("{name}", fileLabel(x))) + '">' +
         '<span class="instore-tile-media">' + media + '<span class="instore-tile-order">' + icon("mail") + " " + tr("Order") + "</span></span>" +
         cap + "</a>";
     }).join("");
@@ -4028,6 +4084,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   // A folder / selection: fetch the real synced files and bundle them into a
   // .zip in the browser. Files too large to host (big videos) come via the
   // Dropbox "Download all" instead.
+  var _dlRun = 0;
   function downloadFiles(files, label) {
     if (!files || !files.length) { toast(tr("Select at least one asset first")); return; }
     var committed = files.filter(function (f) { return f && f.file; });
@@ -4058,9 +4115,11 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var links = files.map(function (f) { return f && f.url ? dropboxZipUrl(f.url) : null; }).filter(Boolean);
     if (!links.length) { toast(tr("Use “Download all” to get these from Dropbox")); return; }
     if (links.length === 1) { downloadOne(files[0].url); return; }
-    toast(tr("Downloading {n} files from Dropbox…").replace("{n}", links.length));
+    var run = ++_dlRun, note = tr("Downloading {n} files from Dropbox…").replace("{n}", links.length) + " " + tr("Keep this page open.");
+    toast(note);
     links.forEach(function (u, i) {
       setTimeout(function () {
+        if (run === _dlRun) toast(note + " " + (i + 1) + " / " + links.length, true);
         var f = document.createElement("iframe");
         f.style.display = "none"; f.src = u;
         document.body.appendChild(f);
@@ -4215,8 +4274,9 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
   // ---- toast ---------------------------------------------------------------
   var toastTimer;
-  function toast(msg) {
-    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  // quiet: a running count, shown but not read out at every step.
+  function toast(msg, quiet) {
+    var t = $("#toast"); t.setAttribute("aria-live", quiet ? "off" : "polite"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
   }
 
@@ -4271,6 +4331,11 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
   // ---- wire up the static shell -------------------------------------------
   function init() {
+    // Before the link itself changes the address: remember which item was tapped.
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest(".instore-tile[data-item]");
+      _matWant = t && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) ? t.getAttribute("data-item") : null;
+    }, true);
     // Pre-fill the request with where the retailer is, so it isn't a blank email.
     $$(".req-mail").forEach(function (a) {
       a.href = "mailto:" + CFG.requestEmail;

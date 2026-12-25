@@ -254,6 +254,7 @@ window.PORTAL_I18N.pt = {
   "Downloadable file coming soon — Dropbox link on the way": "Arquivo para download em breve — o link do Dropbox está a caminho",
   "Downloaded {n} files": "{n} arquivos baixados",
   "Downloading {n} files from Dropbox…": "Baixando {n} arquivos do Dropbox…",
+  "Keep this page open.": "Mantenha esta página aberta.",
   "Dropbox folder link copied": "Link da pasta do Dropbox copiado",
   "Email Address": "E-mail",
   "Enlarge {name}": "Ampliar {name}",
