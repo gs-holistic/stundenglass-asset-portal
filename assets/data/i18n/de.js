@@ -23,7 +23,7 @@ window.PORTAL_I18N.de = {
    "fullDescription": [
     "Stündenglass® freut sich, den Gravity Infuser vorzustellen — einen raffinierten und elegant gestalteten, 360° rotierenden Glas-Infuser, der kinetische Bewegungsaktivierung durch kaskadierende Wasserverdrängung, gegenläufige Luftstromtechnologie und die natürliche Kraft der Schwerkraft erzeugt.",
     "Gefertigt aus Borosilikatglas-Kugeln und eloxiertem Aluminium in Flugzeugqualität, liefert er weiche, gleichmäßige und dampfreiche Züge in einem immersiven Erlebnis.",
-    "Auf funktionale Vielseitigkeit ausgelegt, umfasst er ein Aluminium-Kopfkit und einen Glaseinsatz, lässt sich aber an jedes Rauch- oder Verdampfungsgerät mit 14mm-Steckverbindung anschließen. Ein 45°-verstellbares Mundstück ermöglicht durch Strömungsphysik einen vollständig kontaktlosen Konsum.",
+    "Auf funktionale Vielseitigkeit ausgelegt, umfasst er ein Aluminium-Kopfkit und einen Glaseinsatz, lässt sich aber an jedes Rauch- oder Verdampfungsgerät mit 14-mm-Steckverbindung anschließen. Ein 45°-verstellbares Mundstück ermöglicht durch Strömungsphysik einen vollständig kontaktlosen Konsum.",
     "Ein patentiertes Design, abgesichert durch eine erweiterte Garantie von 10 Jahren: Das Gerät wird in einer wiederverwendbaren Kraftkarton-Box mit Griff für Aufbewahrung und Transport geliefert. Langlebig, futuristisch im Design und hervorragend in der Funktion."
    ],
    "highlights": [
@@ -31,7 +31,7 @@ window.PORTAL_I18N.de = {
     "Perkolierte Wasserfiltration — gekühlter, wassergefilterter Rauch",
     "Kontaktloser Konsum über ein 45°-verstellbares Mundstück",
     "Borosilikatglas-Kugeln + eloxiertes Aluminium in Flugzeugqualität",
-    "Kompatibel mit 14mm-Steckverbindung (Aluminium-Kopfkit + Glaseinsatz enthalten)",
+    "Kompatibel mit 14-mm-Steckverbindung (Aluminium-Kopfkit + Glaseinsatz enthalten)",
     "Vielseitig — Mixologie, Kulinarik, Hookah & Aromatherapie",
     "Abnehmbare Glaskugeln, leicht zu reinigen & zu pflegen",
     "Patentiertes Design, abgesichert durch 10 Jahre Garantie"
@@ -43,7 +43,7 @@ window.PORTAL_I18N.de = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Glaskugel × 2",
-     "14mm-Glaskopf-Einheit",
+     "14-mm-Glaskopf-Einheit",
      "Drehbares Mundstück",
      "Montage-Werkzeugset"
     ]
@@ -52,14 +52,14 @@ window.PORTAL_I18N.de = {
    "fullDescription": [
     "Der Stündenglass Gravity Infuser ist eine 360°-Gravity-Hookah und ein Infusionssystem — eine verfeinerte Interpretation der ikonischen Gravity-Hookah, mit leichterem, schlankerem Design und einem geschmeidigeren, intuitiveren Erlebnis.",
     "Sein Gravity-System nutzt Wasserverdrängung mit integrierter Perkolation und liefert so gleichbleibend weiche, gekühlte Züge — vollständig kontaktlos und mühelos bei jeder Rotation.",
-    "Das ist neu: ein leichteres, schlankeres Design; einfachere Reinigung als bei früheren Generationen; ein universeller 14mm-Adapter, kompatibel mit trockenen Materialien und Konzentraten; integriertes NFC zur Authentifizierung und Produktregistrierung; sowie Kompatibilität mit den meisten vorhandenen Stündenglass-Zubehörteilen.",
+    "Das ist neu: ein leichteres, schlankeres Design; einfachere Reinigung als bei früheren Generationen; ein universeller 14-mm-Adapter, kompatibel mit trockenen Materialien und Konzentraten; integriertes NFC zur Authentifizierung und Produktregistrierung; sowie Kompatibilität mit den meisten vorhandenen Stündenglass-Zubehörteilen.",
     "Vielseitig konzipiert: Nutzen Sie ihn als Hookah, kombinieren Sie ihn mit Köpfen für trockenes Material, betreiben Sie Konzentrat-Tanks oder erschließen Sie kulinarische Anwendungen für rauchinfundierte Cocktails und Gerichte."
    ],
    "highlights": [
     "360°-Gravity-System — weiche, gleichmäßige Züge",
     "Perkolierte Filtration — wassergekühlte, saubere Züge",
     "Kontaktlose Nutzung — mühelos, ohne direkten Zug",
-    "14mm-Universaladapter — für trockenes Material & Konzentrate",
+    "14-mm-Universaladapter — für trockenes Material & Konzentrate",
     "Vielseitig — Hookah- & küchentauglich",
     "Integriertes NFC — Authentifizierung & Registrierung",
     "Kompatibel mit den meisten vorhandenen Stündenglass-Zubehörteilen"
@@ -71,7 +71,7 @@ window.PORTAL_I18N.de = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Glaskugel × 2",
-     "14mm-Glaskopf-Einheit",
+     "14-mm-Glaskopf-Einheit",
      "Drehbares Mundstück",
      "Montage-Werkzeugset"
     ]
@@ -80,7 +80,7 @@ window.PORTAL_I18N.de = {
    "fullDescription": [
     "Stündenglass und Wiz Khalifa kommen für den neuen Stündenglass Gravity Infuser erneut zusammen — im ikonischen Schwarz-Gelb, das Wiz zu seinem Markenzeichen gemacht hat.",
     "Die 360°-Gravity-Hookah der neuesten Generation mit Infusionssystem ist leichter und schlanker als je zuvor. Ihr Gravity-System nutzt Wasserverdrängung mit integrierter Perkolation und liefert so gleichbleibend weiche, gekühlte Züge — vollständig kontaktlos und mühelos bei jeder Rotation.",
-    "Das ist neu: ein leichteres, schlankeres Design; einfachere Reinigung als bei früheren Generationen; ein universeller 14mm-Adapter, kompatibel mit trockenen Materialien und Konzentraten; integriertes NFC zur Authentifizierung und Produktregistrierung; sowie Kompatibilität mit den meisten vorhandenen Stündenglass-Zubehörteilen.",
+    "Das ist neu: ein leichteres, schlankeres Design; einfachere Reinigung als bei früheren Generationen; ein universeller 14-mm-Adapter, kompatibel mit trockenen Materialien und Konzentraten; integriertes NFC zur Authentifizierung und Produktregistrierung; sowie Kompatibilität mit den meisten vorhandenen Stündenglass-Zubehörteilen.",
     "Vielseitig konzipiert: Nutzen Sie ihn als Hookah, kombinieren Sie ihn mit Köpfen für trockenes Material, betreiben Sie Konzentrat-Tanks oder erschließen Sie kulinarische Anwendungen für rauchinfundierte Cocktails und Gerichte."
    ],
    "highlights": [
@@ -89,7 +89,7 @@ window.PORTAL_I18N.de = {
     "360°-Gravity-System — weiche, gleichmäßige Züge",
     "Perkolierte Filtration — wassergekühlte, saubere Züge",
     "Kontaktlose Nutzung — mühelos, ohne direkten Zug",
-    "14mm-Universaladapter — für trockenes Material & Konzentrate",
+    "14-mm-Universaladapter — für trockenes Material & Konzentrate",
     "Integriertes NFC — Authentifizierung & Registrierung",
     "Kompatibel mit den meisten vorhandenen Stündenglass-Zubehörteilen"
    ],
@@ -112,7 +112,7 @@ window.PORTAL_I18N.de = {
     "Wir präsentieren die neueste Sensation von Stündenglass: den Kompact Gravity Infuser. Der Kompact bietet dasselbe patentierte 360°-Gravity-System, dasselbe dynamische Design und dasselbe immersive Erlebnis wie das Original — jetzt in einer verfeinerten, tragbaren Größe, die einen maßgefertigten Transportkoffer umfasst.",
     "Mit einer Höhe von knapp 30 cm fassen seine kleineren Kugeln rund zwei Drittel des Volumens (etwa 0,5 Liter) des Modells in voller Größe, was kühlere und schnellere Züge erzeugt.",
     "Der Transportkoffer ist aus hochwertigem Gewebe gefertigt und formgenau darauf ausgelegt, den Kompact Stündenglass aufzunehmen, der vollständig montiert geliefert wird. Ein Logoschild mit Metalleinlage ziert die Vorderseite, dazu kommen ein leichtgängiger Reißverschluss, ein Tragegriff und ein Riemen zum Tragen über der Schulter.",
-    "Als komplettes Set mit Aluminium-Kopfkit und Glaseinsatz lässt er sich zudem an jedes Rauch- oder Verdampfungsgerät mit 14mm-Steckverbindung anschließen. Ebenfalls enthalten ist ein 90-cm-Silikonschlauch, der an das 45°-verstellbare Mundstück angeschlossen wird — für direkte Züge oder einen stetigen Rauchstrom zum kontaktlosen Konsum.",
+    "Als komplettes Set mit Aluminium-Kopfkit und Glaseinsatz lässt er sich zudem an jedes Rauch- oder Verdampfungsgerät mit 14-mm-Steckverbindung anschließen. Ebenfalls enthalten ist ein 90-cm-Silikonschlauch, der an das 45°-verstellbare Mundstück angeschlossen wird — für direkte Züge oder einen stetigen Rauchstrom zum kontaktlosen Konsum.",
     "Das Gerät arbeitet mit kinetischer Bewegungsaktivierung durch kaskadierende Wasserverdrängung, gegenläufiger Luftstromtechnologie und der natürlichen Kraft der Schwerkraft — mit Kugeln aus Borosilikatglas und eloxiertem Aluminium in Flugzeugqualität."
    ],
    "highlights": [
@@ -122,7 +122,7 @@ window.PORTAL_I18N.de = {
     "90-cm-Silikonschlauch + 45°-verstellbares Mundstück (direkt oder kontaktlos)",
     "Perkolierte Wasserfiltration — gekühlter, wassergefilterter Rauch",
     "Spülmaschinenfeste Borosilikatglas-Kugeln + eloxiertes Aluminium",
-    "Kompatibel mit 14mm-Steckverbindung — trockenes Material, Konzentrate & Hookah",
+    "Kompatibel mit 14-mm-Steckverbindung — trockenes Material, Konzentrate & Hookah",
     "Magnetische Schlauchclips, austauschbare Mundstücke",
     "Patentiertes Design, abgesichert durch 10 Jahre Garantie"
    ],
@@ -137,7 +137,7 @@ window.PORTAL_I18N.de = {
      "Konzentrat-Tank (Quarz)",
      "Tank für trockenes Material",
      "Carb Cap",
-     "Ladewerkzeug",
+     "Befüllwerkzeug",
      "Ladekabel",
      "Eloxierter Aluminiumständer"
     ]
@@ -146,7 +146,7 @@ window.PORTAL_I18N.de = {
    "fullDescription": [
     "Dieses tragbare All-in-one-Set bietet alles, was Sie für den Einstieg in die Stündenglass-Technologie benötigen. Es kombiniert die Modül-Basiseinheit mit einem Dok-Aufsatz aus kristallklarem Borosilikatglas für den freien Blick auf die Perkolation.",
     "Zwei austauschbare Tanks ermöglichen den Wechsel zwischen Sitzungen mit trockenem Material und mit Konzentrat in Sekunden, und ein hochwertiger, sturzsicherer Transportkoffer aus Gewebe fasst alle Komponenten zusammen.",
-    "Der Modül heizt in nur 15 Sekunden auf und wird von einem 6.000-mAh-Akku angetrieben, der bis zu 50 Sitzungen pro Ladung unterstützt — mit USB-C-Ladung und Pass-Through-Funktion. Ein hochauflösendes 2,4\"-Vollfarbdisplay mit individuellem KK-UI und Einhand-Drehregler legt Temperatur und Sitzungszeit in Ihre Hand."
+    "Das Modül heizt in nur 15 Sekunden auf und wird von einem 6.000-mAh-Akku angetrieben, der bis zu 50 Sitzungen pro Ladung unterstützt — mit USB-C-Ladung und Pass-Through-Funktion. Ein hochauflösendes 2,4\"-Vollfarbdisplay mit individuellem KK-UI und Einhand-Drehregler legt Temperatur und Sitzungszeit in Ihre Hand."
    ],
    "highlights": [
     "Tragbares All-in-one-Raucherlebnis",

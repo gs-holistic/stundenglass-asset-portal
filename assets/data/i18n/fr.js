@@ -23,15 +23,15 @@ window.PORTAL_I18N.fr = {
    "fullDescription": [
     "Stündenglass® est fier de présenter le Gravity Infuser, un infuseur en verre rotatif à 360°, sophistiqué et élégamment conçu, qui génère une activation en mouvement cinétique via le déplacement d’eau en cascade, la technologie de flux d’air opposés et la force naturelle de la gravité.",
     "Fabriqué à partir de globes en verre borosilicate et d’aluminium anodisé de qualité aéronautique, il offre des inhalations douces, régulières et vaporeuses à travers une expérience immersive.",
-    "Conçu pour une polyvalence fonctionnelle, il comprend un kit de foyer en aluminium et un insert en verre, mais se connecte à tout dispositif de fumage ou de vaporisation doté d’un joint mâle 14mm. Un embout ajustable à 45° permet une consommation entièrement sans contact grâce à la physique des fluides.",
+    "Conçu pour une polyvalence fonctionnelle, il comprend un kit de foyer en aluminium et un insert en verre, mais se connecte à tout dispositif pour fumer ou vaporiser doté d’un joint mâle 14 mm. Un embout ajustable à 45° permet une consommation entièrement sans contact grâce à la physique des fluides.",
     "Design breveté assorti d’une garantie étendue de 10 ans, l’appareil est livré dans une boîte en carton réutilisable munie d’une poignée pour le rangement et le transport. Durable, au design futuriste et d’un fonctionnement remarquable."
    ],
    "highlights": [
     "Rotatif à 360°, activation en mouvement cinétique",
-    "Filtration de l’eau à percolation — fumée refroidie et filtrée par l’eau",
+    "Filtration par eau avec percolation — fumée refroidie et filtrée par l’eau",
     "Consommation sans contact grâce à un embout ajustable à 45°",
     "Globes en verre borosilicate + aluminium anodisé de qualité aéronautique",
-    "Compatible joint mâle 14mm (kit de foyer en aluminium + insert en verre inclus)",
+    "Compatible joint mâle 14 mm (kit de foyer en aluminium + insert en verre inclus)",
     "Polyvalent — mixologie, cuisine, narguilé et aromathérapie",
     "Globes en verre amovibles, faciles à nettoyer et à entretenir",
     "Design breveté, garanti 10 ans"
@@ -43,7 +43,7 @@ window.PORTAL_I18N.fr = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Globe en verre × 2",
-     "Ensemble foyer en verre 14mm",
+     "Ensemble foyer en verre 14 mm",
      "Embout rotatif",
      "Kit d’outils de montage"
     ]
@@ -52,14 +52,14 @@ window.PORTAL_I18N.fr = {
    "fullDescription": [
     "Le Stündenglass Gravity Infuser est un système de narguilé et d’infusion gravitationnel à 360° — une réinterprétation raffinée de l’emblématique narguilé gravitationnel, doté d’un design plus léger et plus épuré et d’une expérience plus douce et plus intuitive.",
     "Son système gravitationnel utilise le déplacement d’eau avec percolation intégrée afin d’offrir des inhalations toujours douces et rafraîchies — entièrement sans contact et sans effort à chaque rotation.",
-    "Les nouveautés : un design plus léger et plus épuré ; un nettoyage plus facile que sur les générations précédentes ; un adaptateur universel 14mm compatible avec les matières sèches et les concentrés ; un NFC intégré pour l’authentification et l’enregistrement du produit ; et la compatibilité avec la plupart des accessoires Stündenglass existants.",
+    "Les nouveautés : un design plus léger et plus épuré ; un nettoyage plus facile que sur les générations précédentes ; un adaptateur universel 14 mm compatible avec les matières sèches et les concentrés ; un NFC intégré pour l’authentification et l’enregistrement du produit ; et la compatibilité avec la plupart des accessoires Stündenglass existants.",
     "Polyvalent par conception : utilisez-le comme narguilé, associez-le à des foyers pour matière sèche, montez des réservoirs à concentrés ou explorez des applications culinaires pour des cocktails et des plats infusés à la fumée."
    ],
    "highlights": [
     "Système gravitationnel à 360° — des inhalations douces et régulières",
     "Filtration à percolation — des bouffées propres, refroidies à l’eau",
     "Utilisation sans contact — sans effort, sans inhalation directe",
-    "Adaptateur universel 14mm — pour matière sèche et concentrés",
+    "Adaptateur universel 14 mm — pour matière sèche et concentrés",
     "Polyvalent — compatible narguilé et usage culinaire",
     "NFC intégré — authentification et enregistrement",
     "Compatible avec la plupart des accessoires Stündenglass existants"
@@ -71,7 +71,7 @@ window.PORTAL_I18N.fr = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Globe en verre × 2",
-     "Ensemble foyer en verre 14mm",
+     "Ensemble foyer en verre 14 mm",
      "Embout rotatif",
      "Kit d’outils de montage"
     ]
@@ -80,7 +80,7 @@ window.PORTAL_I18N.fr = {
    "fullDescription": [
     "Stündenglass et Wiz Khalifa se retrouvent pour le nouveau Stündenglass Gravity Infuser, dans l’emblématique finition noir et jaune que Wiz a faite sienne.",
     "Le système de narguilé et d’infusion gravitationnel à 360° de dernière génération est plus léger et plus épuré que jamais. Son système gravitationnel utilise le déplacement d’eau avec percolation intégrée afin d’offrir des inhalations toujours douces et rafraîchies — entièrement sans contact et sans effort à chaque rotation.",
-    "Les nouveautés : un design plus léger et plus épuré ; un nettoyage plus facile que sur les générations précédentes ; un adaptateur universel 14mm compatible avec les matières sèches et les concentrés ; un NFC intégré pour l’authentification et l’enregistrement du produit ; et la compatibilité avec la plupart des accessoires Stündenglass existants.",
+    "Les nouveautés : un design plus léger et plus épuré ; un nettoyage plus facile que sur les générations précédentes ; un adaptateur universel 14 mm compatible avec les matières sèches et les concentrés ; un NFC intégré pour l’authentification et l’enregistrement du produit ; et la compatibilité avec la plupart des accessoires Stündenglass existants.",
     "Polyvalent par conception : utilisez-le comme narguilé, associez-le à des foyers pour matière sèche, montez des réservoirs à concentrés ou explorez des applications culinaires pour des cocktails et des plats infusés à la fumée."
    ],
    "highlights": [
@@ -89,7 +89,7 @@ window.PORTAL_I18N.fr = {
     "Système gravitationnel à 360° — des inhalations douces et régulières",
     "Filtration à percolation — des bouffées propres, refroidies à l’eau",
     "Utilisation sans contact — sans effort, sans inhalation directe",
-    "Adaptateur universel 14mm — pour matière sèche et concentrés",
+    "Adaptateur universel 14 mm — pour matière sèche et concentrés",
     "NFC intégré — authentification et enregistrement",
     "Compatible avec la plupart des accessoires Stündenglass existants"
    ],
@@ -112,17 +112,17 @@ window.PORTAL_I18N.fr = {
     "Découvrez la toute dernière sensation signée Stündenglass : le Kompact Gravity Infuser. Le Kompact offre le même système gravitationnel breveté à 360°, le même design dynamique et la même expérience immersive que le modèle d’origine, désormais disponible dans un format plus raffiné et portable qui comprend une mallette de transport sur mesure.",
     "Mesurant un peu moins de 30 cm de haut, ses globes plus petits contiennent environ les deux tiers du volume (environ 0,5 litre) du modèle grand format, ce qui procure des tirages plus frais et plus rapides.",
     "La mallette de transport est fabriquée dans un tissu haut de gamme et moulée sur mesure pour accueillir le Kompact Stündenglass, qui est livré entièrement assemblé. Une plaque logo incrustée de métal orne la face avant, avec une fermeture éclair facile à utiliser, une poignée de transport et une sangle pour le porter à l’épaule.",
-    "Ensemble complet comprenant un kit de foyer en aluminium et un insert en verre, il peut également se connecter à tout dispositif de fumage ou de vaporisation doté d’un joint mâle 14mm. Est également inclus un tuyau en silicone de 90 cm qui se raccorde à l’embout ajustable à 45° pour des inhalations directes ou un flux régulier de fumée pour une consommation sans contact.",
+    "Ensemble complet comprenant un kit de foyer en aluminium et un insert en verre, il peut également se connecter à tout dispositif pour fumer ou vaporiser doté d’un joint mâle 14 mm. Est également inclus un tuyau en silicone de 90 cm qui se raccorde à l’embout ajustable à 45° pour des inhalations directes ou un flux régulier de fumée pour une consommation sans contact.",
     "L’appareil fonctionne par activation en mouvement cinétique via le déplacement d’eau en cascade, la technologie de flux d’air opposés et la force naturelle de la gravité, en utilisant des globes en verre borosilicate et de l’aluminium anodisé de qualité aéronautique."
    ],
    "highlights": [
-    "Système gravitationnel breveté à 360° dans un format portable (~12\" de haut)",
+    "Système gravitationnel breveté à 360° dans un format portable (~30 cm de haut)",
     "Globes plus petits (environ 0,5 litre) pour des tirages plus frais et plus rapides",
     "Mallette de transport de luxe sur mesure incluse",
     "Tuyau en silicone de 90 cm + embout ajustable à 45° (tirage direct ou sans contact)",
-    "Filtration de l’eau à percolation — fumée refroidie et filtrée par l’eau",
+    "Filtration par eau avec percolation — fumée refroidie et filtrée par l’eau",
     "Globes en verre borosilicate lavables au lave-vaisselle + aluminium anodisé",
-    "Compatible joint mâle 14mm — matière sèche, concentrés et narguilé",
+    "Compatible joint mâle 14 mm — matière sèche, concentrés et narguilé",
     "Clips magnétiques pour tuyau, embouts interchangeables",
     "Design breveté, garanti 10 ans"
    ],
@@ -146,16 +146,16 @@ window.PORTAL_I18N.fr = {
    "fullDescription": [
     "Ce kit portable tout-en-un fournit tout ce dont vous avez besoin pour commencer à utiliser la technologie Stündenglass. L’ensemble associe l’unité de base Modül à un accessoire Dok fabriqué en verre borosilicate parfaitement transparent pour une vue dégagée sur la percolation.",
     "Deux réservoirs interchangeables vous permettent de passer d’une session de matière sèche à une session de concentrés en quelques secondes, et une mallette de transport premium en tissu résistante aux chutes transporte tous les composants ensemble.",
-    "Le Modül chauffe en seulement 15 secondes et est alimenté par une batterie de 6 000mAh permettant jusqu’à 50 sessions par charge, avec une charge USB-C et une fonction pass-through. Un écran couleur haute résolution de 2,4\" avec interface KK personnalisée et une molette utilisable d’une seule main mettent la température et la durée de session à portée de main."
+    "Le Modül chauffe en seulement 15 secondes et est alimenté par une batterie de 6 000 mAh permettant jusqu’à 50 sessions par charge, avec une charge USB-C et une fonction pass-through. Un écran couleur haute résolution de 2,4\" avec interface KK personnalisée et une molette utilisable d’une seule main mettent la température et la durée de session à portée de main."
    ],
    "highlights": [
-    "Une expérience de fumage portable et tout-en-un",
+    "Une expérience à fumer portable et tout-en-un",
     "Comprend à la fois un réservoir pour matière sèche et un réservoir pour concentrés",
     "Écran couleur de 2,4\" avec interface KK personnalisée",
     "Contrôle entièrement personnalisable de la température et de la durée de session",
     "Dok en verre borosilicate transparent — observez la percolation",
     "Chauffe en seulement 15 secondes",
-    "Batterie de 6 000mAh — jusqu’à 50 sessions par charge",
+    "Batterie de 6 000 mAh — jusqu’à 50 sessions par charge",
     "Charge USB-C avec fonction pass-through",
     "Compatible avec les modèles Stündenglass, Kompact et Dok",
     "Mallette de transport premium résistante aux chutes incluse"
@@ -189,7 +189,7 @@ window.PORTAL_I18N.fr = {
   "Black": "Noir",
   "Body": "Corps de texte",
   "Brand": "Marque",
-  "Brand &amp; Style Guide": "Charte de marque &amp; style",
+  "Brand &amp; Style Guide": "Charte de marque et style",
   "Browse all {n} logo files →": "Voir les {n} fichiers de logos →",
   "Bubble Glass": "Verre à bulles",
   "CERTIFICATE ID": "ID DU CERTIFICAT",
@@ -200,8 +200,8 @@ window.PORTAL_I18N.fr = {
   "Catalog link copied": "Lien du catalogue copié",
   "Catalog not found": "Catalogue introuvable",
   "Catalogs": "Catalogues",
-  "Catalogs & Brand Documents": "Catalogues & documents de marque",
-  "Catalogs &amp; Brand Documents": "Catalogues &amp; documents de marque",
+  "Catalogs & Brand Documents": "Catalogues et documents de marque",
+  "Catalogs &amp; Brand Documents": "Catalogues et documents de marque",
   "Certificate of Completion": "Certificat de réussite",
   "Certified! 🎓": "Certifié ! 🎓",
   "Classic Infuser": "Classic Infuser",
@@ -293,8 +293,8 @@ window.PORTAL_I18N.fr = {
   "List view": "Vue en liste",
   "Loading catalog…": "Chargement du catalogue…",
   "Logos": "Logos",
-  "Logos & assets": "Logos & ressources",
-  "Logos &amp; assets": "Logos &amp; ressources",
+  "Logos & assets": "Logos et ressources",
+  "Logos &amp; assets": "Logos et ressources",
   "Logos and Brand Assets": "Logos et ressources de marque",
   "MSRP": "PVC",
   "MSRP (USD)": "Prix conseillé (USD)",
@@ -360,7 +360,7 @@ window.PORTAL_I18N.fr = {
   "Mailing Address": "Adresse postale",
   "Marketing Materials": "Supports marketing",
   "Master carton": "Carton master",
-  "Matching files &amp; assets": "Fichiers &amp; ressources correspondants",
+  "Matching files &amp; assets": "Fichiers et ressources correspondants",
   "Modular": "Modulaire",
   "Modular System": "Système modulaire",
   "New": "Nouveau",
@@ -369,11 +369,11 @@ window.PORTAL_I18N.fr = {
   "No assets match your filters.": "Aucune ressource ne correspond à vos filtres.",
   "No link yet": "Pas encore de lien",
   "No matches for": "Aucun résultat pour",
-  "Official Brand & Product Assets": "Ressources officielles de marque & produit",
-  "Official Brand &amp; Product Assets": "Ressources officielles de marque &amp; produit",
+  "Official Brand & Product Assets": "Ressources officielles de marque et produit",
+  "Official Brand &amp; Product Assets": "Ressources officielles de marque et produit",
   "Official Product Description": "Description officielle du produit",
   "Official accounts": "Comptes officiels",
-  "Official {brand} logos — black, white &amp; various versions. For approved partner, press &amp; retail use; please don’t alter, recolor, or distort the marks.": "Logos officiels {brand} — noir, blanc &amp; différentes versions. Réservés à un usage approuvé par les partenaires, la presse &amp; les points de vente ; veuillez ne pas modifier, recolorer ni déformer les marques.",
+  "Official {brand} logos — black, white &amp; various versions. For approved partner, press &amp; retail use; please don’t alter, recolor, or distort the marks.": "Logos officiels {brand} — noir, blanc et différentes versions. Réservés à un usage approuvé par les partenaires, la presse et les points de vente ; veuillez ne pas modifier, recolorer ni déformer les marques.",
   "Olive Green": "Vert olive",
   "Open": "Ouvrir",
   "Open in": "Ouvrir dans",
@@ -439,8 +439,8 @@ window.PORTAL_I18N.fr = {
   "Share on YouTube": "Partager sur YouTube",
   "Share view": "Partager la vue",
   "Ships in POP display": "Livré en présentoir POP",
-  "Ships in a retail-ready POP display — one retail box shown per colorway. See SKU details for inner-pack &amp; master-carton quantities.": "Livré en présentoir POP prêt à vendre — une boîte de vente illustrée par coloris. Voir les détails SKU pour les quantités par pack interne &amp; par carton master.",
-  "Ships in a retail-ready POP display — see SKU details for inner-pack &amp; master-carton quantities.": "Livré en présentoir POP prêt à vendre — voir les détails SKU pour les quantités par pack interne &amp; par carton master.",
+  "Ships in a retail-ready POP display — one retail box shown per colorway. See SKU details for inner-pack &amp; master-carton quantities.": "Livré en présentoir POP prêt à vendre — une boîte de vente illustrée par coloris. Voir les détails SKU pour les quantités par pack interne et par carton master.",
+  "Ships in a retail-ready POP display — see SKU details for inner-pack &amp; master-carton quantities.": "Livré en présentoir POP prêt à vendre — voir les détails SKU pour les quantités par pack interne et par carton master.",
   "Ships in single retail boxes. See SKU details for case and pallet quantities and specs.": "Expédié en boîtes de vente unitaires. Consultez les détails SKU pour les quantités et spécifications de carton et de palette.",
   "Showing the top {n} of {total} {kind} files — add a word to narrow it down.": "Affichage des {n} premiers fichiers {kind} sur {total} — ajoutez un mot pour affiner.",
   "Single Retail Packaging": "Emballage de vente individuel",
@@ -490,8 +490,8 @@ window.PORTAL_I18N.fr = {
   "Website": "Site web",
   "What’s In the Box?": "Contenu de la boîte",
   "What’s in the box": "Contenu de la boîte",
-  "Wholesale & press asset requests welcome. Assets update as new products launch.": "Demandes de ressources pour le wholesale & la presse bienvenues. Les ressources sont mises à jour au fil des lancements.",
-  "Wholesale &amp; press asset requests welcome. Assets update as new products launch.": "Demandes de ressources pour le wholesale &amp; la presse bienvenues. Les ressources sont mises à jour au fil des lancements.",
+  "Wholesale & press asset requests welcome. Assets update as new products launch.": "Demandes de ressources pour les grossistes et la presse bienvenues. Les ressources sont mises à jour au fil des lancements.",
+  "Wholesale &amp; press asset requests welcome. Assets update as new products launch.": "Demandes de ressources pour les grossistes et la presse bienvenues. Les ressources sont mises à jour au fil des lancements.",
   "Wiz Khalifa Edition": "Wiz Khalifa Edition",
   "YouTube": "YouTube",
   "Your Name": "Votre nom",
@@ -591,7 +591,7 @@ window.PORTAL_I18N.fr = {
   "Increase quantity of {name}": "Augmenter la quantité de {name}",
   "Remove store {n}": "Supprimer la boutique {n}",
   "Store {n}": "Boutique {n}",
-  "Brand & Style Guide": "Charte de marque & style",
+  "Brand & Style Guide": "Charte de marque et style",
   "Required": "Obligatoire",
   "Modül Accessories": "Accessoires Modül",
   "Glass Globes Accessories": "Globes en verre",

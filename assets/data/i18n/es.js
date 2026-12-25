@@ -23,15 +23,15 @@ window.PORTAL_I18N.es = {
    "fullDescription": [
     "Stündenglass® se enorgullece de presentar el Gravity Infuser, un sofisticado infusor de vidrio giratorio de 360°, de diseño elegante, que genera activación por movimiento cinético mediante el desplazamiento de agua en cascada, la tecnología de flujo de aire opuesto y la fuerza natural de la gravedad.",
     "Fabricado con globos de vidrio borosilicato y aluminio anodizado de grado aeronáutico, ofrece caladas suaves, constantes y vaporosas a través de una experiencia envolvente.",
-    "Diseñado para una versatilidad funcional, incluye un kit de bowl de aluminio y un revestimiento de vidrio, pero se conecta a cualquier dispositivo de fumado o vaporización con junta macho de 14mm. Una boquilla ajustable de 45° permite un consumo totalmente sin contacto gracias a la física de fluidos.",
+    "Diseñado para una versatilidad funcional, incluye un kit de bowl de aluminio y un revestimiento de vidrio, pero se conecta a cualquier dispositivo para fumar o vaporizar con junta macho de 14 mm. Una boquilla ajustable de 45° permite un consumo totalmente sin contacto gracias a la física de fluidos.",
     "Con un diseño patentado respaldado por una garantía extendida de 10 años, la unidad se envía en una caja de cartón reutilizable con asa para su almacenamiento y transporte. Duradero, de diseño futurista y de excelente funcionamiento."
    ],
    "highlights": [
     "Giratorio 360°, activación por movimiento cinético",
-    "Filtración de agua percolada — humo enfriado y filtrado con agua",
+    "Filtración por agua con percolación — humo enfriado y filtrado con agua",
     "Consumo sin contacto mediante una boquilla ajustable de 45°",
     "Globos de vidrio borosilicato + aluminio anodizado de grado aeronáutico",
-    "Compatible con junta macho de 14mm (incluye kit de bowl de aluminio + revestimiento de vidrio)",
+    "Compatible con junta macho de 14 mm (incluye kit de bowl de aluminio + revestimiento de vidrio)",
     "Versátil — mixología, culinaria, hookah y aromaterapia",
     "Globos de vidrio desmontables, fáciles de limpiar y mantener",
     "Diseño patentado, respaldado por una garantía de 10 años"
@@ -43,7 +43,7 @@ window.PORTAL_I18N.es = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Globo de vidrio × 2",
-     "Conjunto de bowl de vidrio de 14mm",
+     "Conjunto de bowl de vidrio de 14 mm",
      "Boquilla giratoria",
      "Kit de herramientas de montaje"
     ]
@@ -52,14 +52,14 @@ window.PORTAL_I18N.es = {
    "fullDescription": [
     "El Stündenglass Gravity Infuser es un sistema de hookah e infusión de gravedad de 360° — una versión refinada del icónico hookah de gravedad, con un diseño más ligero y estilizado y una experiencia más suave e intuitiva.",
     "Su sistema de gravedad utiliza el desplazamiento de agua con percolación integrada para ofrecer caladas suaves y frías de manera constante — totalmente sin contacto y sin esfuerzo en cada rotación.",
-    "Novedades: un diseño más ligero y estilizado; una limpieza más fácil que en generaciones anteriores; un adaptador universal de 14mm compatible con materiales secos y concentrados; NFC integrado para la autenticación y el registro del producto; y compatibilidad con la mayoría de los accesorios Stündenglass existentes.",
+    "Novedades: un diseño más ligero y estilizado; una limpieza más fácil que en generaciones anteriores; un adaptador universal de 14 mm compatible con materiales secos y concentrados; NFC integrado para la autenticación y el registro del producto; y compatibilidad con la mayoría de los accesorios Stündenglass existentes.",
     "Multiusos por diseño: úselo como hookah, combínelo con bowls para material seco, utilice tanques de concentrado o explore aplicaciones culinarias para cócteles y platos infusionados con humo."
    ],
    "highlights": [
     "Sistema de gravedad de 360° — caladas suaves y constantes",
     "Filtración percolada — caladas limpias y enfriadas con agua",
     "Uso sin contacto — sin esfuerzo, sin calada directa",
-    "Adaptador universal de 14mm — para material seco y concentrados",
+    "Adaptador universal de 14 mm — para material seco y concentrados",
     "Multiusos — compatible con hookah y uso culinario",
     "NFC integrado — autenticación y registro",
     "Funciona con la mayoría de los accesorios Stündenglass existentes"
@@ -71,7 +71,7 @@ window.PORTAL_I18N.es = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Globo de vidrio × 2",
-     "Conjunto de bowl de vidrio de 14mm",
+     "Conjunto de bowl de vidrio de 14 mm",
      "Boquilla giratoria",
      "Kit de herramientas de montaje"
     ]
@@ -80,7 +80,7 @@ window.PORTAL_I18N.es = {
    "fullDescription": [
     "Stündenglass y Wiz Khalifa vuelven a unirse en el nuevo Stündenglass Gravity Infuser, acabado en el icónico negro y amarillo que Wiz ha hecho suyo.",
     "El sistema de hookah e infusión por gravedad de 360° de última generación es más ligero y estilizado que nunca. Su sistema de gravedad utiliza el desplazamiento de agua con percolación integrada para ofrecer caladas suaves y frías de manera constante — totalmente sin contacto y sin esfuerzo en cada rotación.",
-    "Novedades: un diseño más ligero y estilizado; una limpieza más fácil que en generaciones anteriores; un adaptador universal de 14mm compatible con materiales secos y concentrados; NFC integrado para la autenticación y el registro del producto; y compatibilidad con la mayoría de los accesorios Stündenglass existentes.",
+    "Novedades: un diseño más ligero y estilizado; una limpieza más fácil que en generaciones anteriores; un adaptador universal de 14 mm compatible con materiales secos y concentrados; NFC integrado para la autenticación y el registro del producto; y compatibilidad con la mayoría de los accesorios Stündenglass existentes.",
     "Multiusos por diseño: úselo como hookah, combínelo con bowls para material seco, utilice tanques de concentrado o explore aplicaciones culinarias para cócteles y platos infusionados con humo."
    ],
    "highlights": [
@@ -89,7 +89,7 @@ window.PORTAL_I18N.es = {
     "Sistema de gravedad de 360° — caladas suaves y constantes",
     "Filtración percolada — caladas limpias y enfriadas con agua",
     "Uso sin contacto — sin esfuerzo, sin calada directa",
-    "Adaptador universal de 14mm — para material seco y concentrados",
+    "Adaptador universal de 14 mm — para material seco y concentrados",
     "NFC integrado — autenticación y registro",
     "Funciona con la mayoría de los accesorios Stündenglass existentes"
    ],
@@ -107,22 +107,22 @@ window.PORTAL_I18N.es = {
      "Estuche de viaje premium"
     ]
    },
-   "description": "El mismo sistema patentado de gravedad de 360°, el mismo diseño dinámico y la misma experiencia envolvente que el original — ahora en un tamaño más refinado y portátil, con un estuche de viaje hecho a medida. Los globos más pequeños (~2 tazas) permiten caladas más frías y rápidas.",
+   "description": "El mismo sistema patentado de gravedad de 360°, el mismo diseño dinámico y la misma experiencia envolvente que el original — ahora en un tamaño más refinado y portátil, con un estuche de viaje hecho a medida. Los globos más pequeños (~0,5 litros) permiten caladas más frías y rápidas.",
    "fullDescription": [
     "Presentamos la más reciente sensación de Stündenglass: el Kompact Gravity Infuser. El Kompact incorpora el mismo sistema patentado de gravedad de 360°, el mismo diseño dinámico y la misma experiencia envolvente que el original, ahora disponible en un tamaño más refinado y portátil que incluye un estuche de viaje hecho a medida.",
-    "Con una altura de poco menos de un pie, sus globos más pequeños tienen aproximadamente dos tercios del volumen (unas 2 tazas) del modelo de tamaño completo, lo que produce caladas más frías y rápidas.",
+    "Con una altura de poco menos de 30 cm, sus globos más pequeños tienen aproximadamente dos tercios del volumen (unos 0,5 litros) del modelo de tamaño completo, lo que produce caladas más frías y rápidas.",
     "El estuche de viaje está fabricado con tejido de alta calidad y moldeado a medida para alojar el Kompact Stündenglass, que llega completamente ensamblado. Una placa de logo con incrustación metálica adorna el frente, con una cremallera fácil de usar, asa de transporte y correa para llevarlo al hombro.",
-    "Un conjunto completo que incluye un kit de bowl de aluminio y un revestimiento de vidrio, también puede conectarse a cualquier dispositivo de fumado o vaporización con junta macho de 14mm. También se incluye una manguera de silicona de 3 ft que se conecta a la boquilla ajustable de 45° para caladas directas o un flujo constante de humo para el consumo sin contacto.",
+    "Un conjunto completo que incluye un kit de bowl de aluminio y un revestimiento de vidrio, también puede conectarse a cualquier dispositivo para fumar o vaporizar con junta macho de 14 mm. También se incluye una manguera de silicona de 90 cm que se conecta a la boquilla ajustable de 45° para caladas directas o un flujo constante de humo para el consumo sin contacto.",
     "El dispositivo funciona mediante la activación por movimiento cinético a través del desplazamiento de agua en cascada, la tecnología de flujo de aire opuesto y la fuerza natural de la gravedad, utilizando globos de vidrio borosilicato y aluminio anodizado de grado aeronáutico."
    ],
    "highlights": [
-    "Sistema patentado de gravedad de 360° en un tamaño portátil (~12\" de altura)",
-    "Globos más pequeños (~2 tazas) para caladas más frías y rápidas",
+    "Sistema patentado de gravedad de 360° en un tamaño portátil (~30 cm de altura)",
+    "Globos más pequeños (~0,5 litros) para caladas más frías y rápidas",
     "Incluye un estuche de viaje de lujo hecho a medida",
-    "Manguera de silicona de 3 ft + boquilla ajustable de 45° (directa o sin contacto)",
-    "Filtración de agua percolada — humo enfriado y filtrado con agua",
+    "Manguera de silicona de 90 cm + boquilla ajustable de 45° (directa o sin contacto)",
+    "Filtración por agua con percolación — humo enfriado y filtrado con agua",
     "Globos de vidrio borosilicato aptos para lavavajillas + aluminio anodizado",
-    "Compatible con junta macho de 14mm — material seco, concentrados y hookah",
+    "Compatible con junta macho de 14 mm — material seco, concentrados y hookah",
     "Clips magnéticos para la manguera, boquillas intercambiables",
     "Diseño patentado, respaldado por una garantía de 10 años"
    ],
@@ -149,7 +149,7 @@ window.PORTAL_I18N.es = {
     "El Modül calienta en tan solo 15 segundos y funciona con una batería de 6.000 mAh que admite hasta 50 sesiones por carga, con carga USB-C y capacidad de paso (pass-through). Una pantalla a todo color de alta resolución de 2,4\" con interfaz KK personalizada y control por dial con una sola mano pone la temperatura y el tiempo de sesión a su alcance."
    ],
    "highlights": [
-    "Experiencia de fumado portátil y todo en uno",
+    "Experiencia para fumar portátil y todo en uno",
     "Incluye tanques tanto para material seco como para concentrados",
     "Pantalla a todo color de 2,4\" con interfaz KK personalizada",
     "Control de temperatura y tiempo de sesión totalmente personalizable",
@@ -373,7 +373,7 @@ window.PORTAL_I18N.es = {
   "Official Brand &amp; Product Assets": "Recursos Oficiales de Marca y Producto",
   "Official Product Description": "Descripción Oficial del Producto",
   "Official accounts": "Cuentas oficiales",
-  "Official {brand} logos — black, white &amp; various versions. For approved partner, press &amp; retail use; please don’t alter, recolor, or distort the marks.": "Logos oficiales de {brand} — en negro, blanco &amp; varias versiones. Para uso autorizado de socios, prensa &amp; minoristas; por favor, no altere, recoloree ni distorsione las marcas.",
+  "Official {brand} logos — black, white &amp; various versions. For approved partner, press &amp; retail use; please don’t alter, recolor, or distort the marks.": "Logos oficiales de {brand} — en negro, blanco y varias versiones. Para uso autorizado de socios, prensa y minoristas; por favor, no altere, recoloree ni distorsione las marcas.",
   "Olive Green": "Verde oliva",
   "Open": "Abrir",
   "Open in": "Abrir en",
@@ -439,9 +439,9 @@ window.PORTAL_I18N.es = {
   "Share on YouTube": "Compartir en YouTube",
   "Share view": "Compartir vista",
   "Ships in POP display": "Se envía en exhibidor POP",
-  "Ships in a retail-ready POP display — one retail box shown per colorway. See SKU details for inner-pack &amp; master-carton quantities.": "Se envía en un exhibidor POP listo para tienda — se muestra una caja de venta por color. Consulte los detalles de SKU para conocer las cantidades por paquete interior &amp; caja máster.",
-  "Ships in a retail-ready POP display — see SKU details for inner-pack &amp; master-carton quantities.": "Se envía en un exhibidor POP listo para tienda — consulte los detalles de SKU para conocer las cantidades por paquete interior &amp; caja máster.",
-  "Ships in single retail boxes. See SKU details for case and pallet quantities and specs.": "Se envía en cajas individuales de venta al público. Consulte los detalles de SKU para las cantidades y especificaciones de caja y palet.",
+  "Ships in a retail-ready POP display — one retail box shown per colorway. See SKU details for inner-pack &amp; master-carton quantities.": "Se envía en un exhibidor POP listo para tienda — se muestra una caja de venta por color. Consulte los detalles de SKU para conocer las cantidades por paquete interior y caja máster.",
+  "Ships in a retail-ready POP display — see SKU details for inner-pack &amp; master-carton quantities.": "Se envía en un exhibidor POP listo para tienda — consulte los detalles de SKU para conocer las cantidades por paquete interior y caja máster.",
+  "Ships in single retail boxes. See SKU details for case and pallet quantities and specs.": "Se envía en cajas individuales de venta al público. Consulte los detalles de SKU para las cantidades y especificaciones de caja y palé.",
   "Showing the top {n} of {total} {kind} files — add a word to narrow it down.": "Mostrando {n} de {total} {kind} — agregue una palabra para acotar la búsqueda.",
   "Single Retail Packaging": "Empaque individual de venta",
   "Social Videos": "Videos para redes",

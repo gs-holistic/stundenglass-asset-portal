@@ -23,7 +23,7 @@ window.PORTAL_I18N.pt = {
    "fullDescription": [
     "A Stündenglass® tem a honra de apresentar o Gravity Infuser, um infusor de vidro giratório 360°, sofisticado e de design elegante, que gera ativação por movimento cinético por meio do deslocamento de água em cascata, da tecnologia de fluxo de ar oposto e da força natural da gravidade.",
     "Construído com globos de vidro borossilicato e alumínio anodizado de grau aeronáutico, ele proporciona tragadas suaves, consistentes e vaporosas em uma experiência envolvente.",
-    "Projetado para versatilidade funcional, acompanha um kit de bowl (fornilho) de alumínio e um revestimento de vidro, mas se conecta a qualquer dispositivo de fumo ou vaporização com encaixe macho de 14mm. Uma piteira ajustável de 45° permite um consumo totalmente sem contato por meio da física dos fluidos.",
+    "Projetado para versatilidade funcional, acompanha um kit de bowl (fornilho) de alumínio e um revestimento de vidro, mas se conecta a qualquer dispositivo de fumo ou vaporização com encaixe macho de 14 mm. Uma piteira ajustável de 45° permite um consumo totalmente sem contato por meio da física dos fluidos.",
     "Com design patenteado e respaldado por uma garantia estendida de 10 anos, a unidade é enviada em uma caixa de papel kraft reutilizável com alça, para armazenamento e transporte. Durável, futurista no design e excepcional na função."
    ],
    "highlights": [
@@ -31,7 +31,7 @@ window.PORTAL_I18N.pt = {
     "Filtragem por percolação de água — fumaça resfriada e filtrada por água",
     "Consumo sem contato por piteira ajustável de 45°",
     "Globos de vidro borossilicato + alumínio anodizado de grau aeronáutico",
-    "Compatível com encaixe macho de 14mm (kit de bowl de alumínio + revestimento de vidro inclusos)",
+    "Compatível com encaixe macho de 14 mm (kit de bowl de alumínio + revestimento de vidro inclusos)",
     "Versátil — mixologia, gastronomia, narguilé e aromaterapia",
     "Globos de vidro removíveis, fáceis de limpar e manter",
     "Design patenteado, respaldado por garantia de 10 anos"
@@ -43,7 +43,7 @@ window.PORTAL_I18N.pt = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Globo de vidro × 2",
-     "Conjunto de bowl de vidro 14mm",
+     "Conjunto de bowl de vidro 14 mm",
      "Piteira giratória",
      "Kit de ferramentas de montagem"
     ]
@@ -52,14 +52,14 @@ window.PORTAL_I18N.pt = {
    "fullDescription": [
     "O Stündenglass Gravity Infuser é um narguilé e sistema de infusão por gravidade 360° — uma releitura refinada do icônico narguilé de gravidade, com design mais leve e enxuto e uma experiência mais suave e intuitiva.",
     "Seu sistema de gravidade usa o deslocamento da água com percolação integrada para entregar tragadas sempre suaves e resfriadas — totalmente sem contato e sem esforço a cada rotação.",
-    "O que há de novo: design mais leve e enxuto; limpeza mais fácil do que nas gerações anteriores; adaptador universal de 14mm compatível com materiais secos e concentrados; NFC integrado para autenticação e registro do produto; e compatibilidade com a maioria dos acessórios Stündenglass já existentes.",
+    "O que há de novo: design mais leve e enxuto; limpeza mais fácil do que nas gerações anteriores; adaptador universal de 14 mm compatível com materiais secos e concentrados; NFC integrado para autenticação e registro do produto; e compatibilidade com a maioria dos acessórios Stündenglass já existentes.",
     "Multiuso por design: use como narguilé, combine com bowls para materiais secos, utilize tanques de concentrado ou explore aplicações culinárias para coquetéis e pratos com infusão de fumaça."
    ],
    "highlights": [
     "Sistema de gravidade 360° — tragadas suaves e consistentes",
     "Filtragem por percolação — fumaça resfriada pela água, tragadas limpas",
     "Uso sem contato — sem esforço, sem tragada direta",
-    "Adaptador universal de 14mm — para materiais secos e concentrados",
+    "Adaptador universal de 14 mm — para materiais secos e concentrados",
     "Multiuso — compatível com narguilé e uso culinário",
     "NFC integrado — autenticação e registro",
     "Compatível com a maioria dos acessórios Stündenglass existentes"
@@ -71,7 +71,7 @@ window.PORTAL_I18N.pt = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Globo de vidro × 2",
-     "Conjunto de bowl de vidro 14mm",
+     "Conjunto de bowl de vidro 14 mm",
      "Piteira giratória",
      "Kit de ferramentas de montagem"
     ]
@@ -80,7 +80,7 @@ window.PORTAL_I18N.pt = {
    "fullDescription": [
     "A Stündenglass e Wiz Khalifa se reencontram no novo Stündenglass Gravity Infuser, com acabamento no icônico preto e amarelo que Wiz tornou sua marca.",
     "O narguilé e sistema de infusão por gravidade 360° de última geração está mais leve e enxuto do que nunca. Seu sistema de gravidade usa o deslocamento da água com percolação integrada para entregar tragadas sempre suaves e resfriadas — totalmente sem contato e sem esforço a cada rotação.",
-    "O que há de novo: design mais leve e enxuto; limpeza mais fácil do que nas gerações anteriores; adaptador universal de 14mm compatível com materiais secos e concentrados; NFC integrado para autenticação e registro do produto; e compatibilidade com a maioria dos acessórios Stündenglass já existentes.",
+    "O que há de novo: design mais leve e enxuto; limpeza mais fácil do que nas gerações anteriores; adaptador universal de 14 mm compatível com materiais secos e concentrados; NFC integrado para autenticação e registro do produto; e compatibilidade com a maioria dos acessórios Stündenglass já existentes.",
     "Multiuso por design: use como narguilé, combine com bowls para materiais secos, utilize tanques de concentrado ou explore aplicações culinárias para coquetéis e pratos com infusão de fumaça."
    ],
    "highlights": [
@@ -89,7 +89,7 @@ window.PORTAL_I18N.pt = {
     "Sistema de gravidade 360° — tragadas suaves e consistentes",
     "Filtragem por percolação — fumaça resfriada pela água, tragadas limpas",
     "Uso sem contato — sem esforço, sem tragada direta",
-    "Adaptador universal de 14mm — para materiais secos e concentrados",
+    "Adaptador universal de 14 mm — para materiais secos e concentrados",
     "NFC integrado — autenticação e registro",
     "Compatível com a maioria dos acessórios Stündenglass existentes"
    ],
@@ -112,17 +112,17 @@ window.PORTAL_I18N.pt = {
     "Apresentamos a mais nova sensação da Stündenglass: o Kompact Gravity Infuser. O Kompact traz o mesmo sistema de gravidade 360° patenteado, o design dinâmico e a experiência imersiva do original, agora em um tamanho mais refinado e portátil, que inclui um case de viagem sob medida.",
     "Medindo pouco menos de 30 cm de altura, seus globos menores comportam cerca de dois terços do volume (aproximadamente 0,5 litro) do modelo em tamanho original, o que gera tragadas mais frescas e rápidas.",
     "O case de viagem é feito em tecido de alta qualidade e moldado sob medida para acomodar o Kompact Stündenglass, que chega totalmente montado. Uma placa com logo incrustado em metal decora a frente, com zíper de fácil uso, alça de transporte e correia para uso a tiracolo.",
-    "Um conjunto completo, que inclui um kit de bowl de alumínio e um revestimento de vidro, e que também pode ser conectado a qualquer dispositivo de fumo ou vaporização com encaixe macho de 14mm. Acompanha ainda uma mangueira de silicone de 90 cm que se conecta à piteira ajustável de 45° para tragadas diretas ou para um fluxo contínuo de fumaça no consumo sem contato.",
+    "Um conjunto completo, que inclui um kit de bowl de alumínio e um revestimento de vidro, e que também pode ser conectado a qualquer dispositivo de fumo ou vaporização com encaixe macho de 14 mm. Acompanha ainda uma mangueira de silicone de 90 cm que se conecta à piteira ajustável de 45° para tragadas diretas ou para um fluxo contínuo de fumaça no consumo sem contato.",
     "O dispositivo funciona por ativação cinética a partir do deslocamento de água em cascata, pela tecnologia de fluxo de ar oposto e pela força natural da gravidade, com globos de vidro borossilicato e alumínio anodizado de grau aeronáutico."
    ],
    "highlights": [
-    "Sistema de gravidade 360° patenteado em tamanho portátil (~12\" de altura)",
+    "Sistema de gravidade 360° patenteado em tamanho portátil (~30 cm de altura)",
     "Globos menores (cerca de 0,5 litro) para tragadas mais frescas e rápidas",
     "Case de viagem de luxo sob medida incluso",
     "Mangueira de silicone de 90 cm + piteira ajustável de 45° (tragada direta ou sem contato)",
     "Filtragem por percolação de água — fumaça resfriada e filtrada por água",
     "Globos de vidro borossilicato laváveis na lava-louças + alumínio anodizado",
-    "Compatível com encaixe macho de 14mm — material seco, concentrados e narguilé",
+    "Compatível com encaixe macho de 14 mm — material seco, concentrados e narguilé",
     "Presilhas magnéticas para a mangueira, piteiras intercambiáveis",
     "Design patenteado, com garantia de 10 anos"
    ],
@@ -373,7 +373,7 @@ window.PORTAL_I18N.pt = {
   "Official Brand &amp; Product Assets": "Recursos Oficiais de Marca e Produto",
   "Official Product Description": "Descrição Oficial do Produto",
   "Official accounts": "Contas oficiais",
-  "Official {brand} logos — black, white &amp; various versions. For approved partner, press &amp; retail use; please don’t alter, recolor, or distort the marks.": "Logos oficiais da {brand} — preto, branco &amp; diversas versões. Para uso aprovado por parceiros, imprensa &amp; varejo; pedimos que não altere, recolora nem distorça as marcas.",
+  "Official {brand} logos — black, white &amp; various versions. For approved partner, press &amp; retail use; please don’t alter, recolor, or distort the marks.": "Logos oficiais da {brand} — preto, branco e diversas versões. Para uso aprovado por parceiros, imprensa e varejo; pedimos que não altere, recolora nem distorça as marcas.",
   "Olive Green": "Verde oliva",
   "Open": "Abrir",
   "Open in": "Abrir em",
@@ -439,8 +439,8 @@ window.PORTAL_I18N.pt = {
   "Share on YouTube": "Compartilhar no YouTube",
   "Share view": "Compartilhar visualização",
   "Ships in POP display": "Enviado em display POP",
-  "Ships in a retail-ready POP display — one retail box shown per colorway. See SKU details for inner-pack &amp; master-carton quantities.": "Enviado em display POP pronto para o varejo — uma caixa de varejo exibida por cor. Consulte os detalhes de SKU para as quantidades de pacote interno &amp; caixa máster.",
-  "Ships in a retail-ready POP display — see SKU details for inner-pack &amp; master-carton quantities.": "Enviado em display POP pronto para o varejo — consulte os detalhes de SKU para as quantidades de pacote interno &amp; caixa máster.",
+  "Ships in a retail-ready POP display — one retail box shown per colorway. See SKU details for inner-pack &amp; master-carton quantities.": "Enviado em display POP pronto para o varejo — uma caixa de varejo exibida por cor. Consulte os detalhes de SKU para as quantidades de pacote interno e caixa máster.",
+  "Ships in a retail-ready POP display — see SKU details for inner-pack &amp; master-carton quantities.": "Enviado em display POP pronto para o varejo — consulte os detalhes de SKU para as quantidades de pacote interno e caixa máster.",
   "Ships in single retail boxes. See SKU details for case and pallet quantities and specs.": "Enviado em caixas individuais de varejo. Consulte os detalhes de SKU para as quantidades e especificações de caixa e palete.",
   "Showing the top {n} of {total} {kind} files — add a word to narrow it down.": "Exibindo {n} de {total} {kind} — adicione uma palavra para refinar a busca.",
   "Single Retail Packaging": "Embalagem individual de varejo",

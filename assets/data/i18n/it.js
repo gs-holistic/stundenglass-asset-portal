@@ -23,7 +23,7 @@ window.PORTAL_I18N.it = {
    "fullDescription": [
     "Stündenglass® è onorata di presentare il Gravity Infuser, un infusore in vetro rotante a 360°, sofisticato e dal design elegante, che genera l’attivazione a movimento cinetico grazie allo spostamento dell’acqua a cascata, alla tecnologia a flussi d’aria contrapposti e alla forza naturale della gravità.",
     "Realizzato con globi in vetro borosilicato e alluminio anodizzato di grado aeronautico, offre tiri morbidi, costanti e vaporosi attraverso un’esperienza immersiva.",
-    "Progettato per una versatilità funzionale, include un kit bowl in alluminio e un liner in vetro, ma si collega a qualsiasi dispositivo per fumo o vaporizzazione con attacco maschio da 14mm. Un bocchino regolabile a 45° garantisce un consumo del tutto contactless attraverso la fisica dei fluidi.",
+    "Progettato per una versatilità funzionale, include un kit bowl in alluminio e un liner in vetro, ma si collega a qualsiasi dispositivo per fumo o vaporizzazione con attacco maschio da 14 mm. Un bocchino regolabile a 45° garantisce un consumo del tutto contactless attraverso la fisica dei fluidi.",
     "Design brevettato supportato da una garanzia estesa di 10 anni, l’unità viene spedita in una scatola in cartone riutilizzabile con maniglia per la conservazione e il trasporto. Resistente, dal design futuristico e superbo nella funzionalità."
    ],
    "highlights": [
@@ -31,7 +31,7 @@ window.PORTAL_I18N.it = {
     "Filtrazione ad acqua percolata — fumo raffreddato e filtrato ad acqua",
     "Consumo contactless tramite bocchino regolabile a 45°",
     "Globi in vetro borosilicato + alluminio anodizzato di grado aeronautico",
-    "Compatibile con attacco maschio da 14mm (kit bowl in alluminio + liner in vetro inclusi)",
+    "Compatibile con attacco maschio da 14 mm (kit bowl in alluminio + liner in vetro inclusi)",
     "Versatile — mixology, uso culinario, hookah e aromaterapia",
     "Globi in vetro removibili, facili da pulire e mantenere",
     "Design brevettato, supportato da una garanzia di 10 anni"
@@ -43,7 +43,7 @@ window.PORTAL_I18N.it = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Globo in vetro × 2",
-     "Gruppo bowl in vetro da 14mm",
+     "Gruppo bowl in vetro da 14 mm",
      "Bocchino ruotabile",
      "Kit di attrezzi per il montaggio"
     ]
@@ -52,14 +52,14 @@ window.PORTAL_I18N.it = {
    "fullDescription": [
     "Lo Stündenglass Gravity Infuser è un sistema di hookah e infusione a gravità a 360° — una rivisitazione raffinata dell’iconica hookah a gravità, con un design più leggero ed essenziale e un’esperienza più fluida e intuitiva.",
     "Il suo sistema a gravità sfrutta lo spostamento dell’acqua con percolazione integrata per offrire tiri costantemente morbidi e raffreddati — completamente contactless e senza sforzo a ogni rotazione.",
-    "Le novità: un design più leggero ed essenziale; pulizia più semplice rispetto alle generazioni precedenti; un adattatore universale da 14mm compatibile con materiali secchi e concentrati; NFC integrato per l’autenticazione e la registrazione del prodotto; e la compatibilità con la maggior parte degli accessori Stündenglass esistenti.",
+    "Le novità: un design più leggero ed essenziale; pulizia più semplice rispetto alle generazioni precedenti; un adattatore universale da 14 mm compatibile con materiali secchi e concentrati; NFC integrato per l’autenticazione e la registrazione del prodotto; e la compatibilità con la maggior parte degli accessori Stündenglass esistenti.",
     "Multiuso per progettazione: lo usi come hookah, lo abbini a bowl per materiale secco, monti tank per concentrati o esplori applicazioni culinarie per cocktail e piatti infusi con il fumo."
    ],
    "highlights": [
     "Sistema a gravità a 360° — tiri morbidi e costanti",
     "Filtrazione percolata — tiri raffreddati ad acqua e puliti",
     "Uso contactless — senza sforzo, nessun tiro diretto",
-    "Adattatore universale da 14mm — per materiale secco e concentrati",
+    "Adattatore universale da 14 mm — per materiale secco e concentrati",
     "Multiuso — compatibile con hookah e uso culinario",
     "NFC integrato — autenticazione e registrazione",
     "Funziona con la maggior parte degli accessori Stündenglass esistenti"
@@ -71,7 +71,7 @@ window.PORTAL_I18N.it = {
     "contents": [
      "Stündenglass Gravity Infuser",
      "Globo in vetro × 2",
-     "Gruppo bowl in vetro da 14mm",
+     "Gruppo bowl in vetro da 14 mm",
      "Bocchino ruotabile",
      "Kit di attrezzi per il montaggio"
     ]
@@ -80,7 +80,7 @@ window.PORTAL_I18N.it = {
    "fullDescription": [
     "Stündenglass e Wiz Khalifa tornano insieme per il nuovo Stündenglass Gravity Infuser, rifinito nell’iconico nero e giallo che Wiz ha fatto suo.",
     "Il sistema di hookah e infusione a gravità a 360° di ultima generazione è più leggero ed essenziale che mai. Il suo sistema a gravità sfrutta lo spostamento dell’acqua con percolazione integrata per offrire tiri costantemente morbidi e raffreddati — completamente contactless e senza sforzo a ogni rotazione.",
-    "Le novità: un design più leggero ed essenziale; pulizia più semplice rispetto alle generazioni precedenti; un adattatore universale da 14mm compatibile con materiali secchi e concentrati; NFC integrato per l’autenticazione e la registrazione del prodotto; e la compatibilità con la maggior parte degli accessori Stündenglass esistenti.",
+    "Le novità: un design più leggero ed essenziale; pulizia più semplice rispetto alle generazioni precedenti; un adattatore universale da 14 mm compatibile con materiali secchi e concentrati; NFC integrato per l’autenticazione e la registrazione del prodotto; e la compatibilità con la maggior parte degli accessori Stündenglass esistenti.",
     "Multiuso per progettazione: lo usi come hookah, lo abbini a bowl per materiale secco, monti tank per concentrati o esplori applicazioni culinarie per cocktail e piatti infusi con il fumo."
    ],
    "highlights": [
@@ -89,7 +89,7 @@ window.PORTAL_I18N.it = {
     "Sistema a gravità a 360° — tiri morbidi e costanti",
     "Filtrazione percolata — tiri raffreddati ad acqua e puliti",
     "Uso contactless — senza sforzo, nessun tiro diretto",
-    "Adattatore universale da 14mm — per materiale secco e concentrati",
+    "Adattatore universale da 14 mm — per materiale secco e concentrati",
     "NFC integrato — autenticazione e registrazione",
     "Funziona con la maggior parte degli accessori Stündenglass esistenti"
    ],
@@ -112,17 +112,17 @@ window.PORTAL_I18N.it = {
     "Vi presentiamo l’ultima novità firmata Stündenglass: il Kompact Gravity Infuser. Il Kompact offre lo stesso sistema brevettato a gravità a 360°, lo stesso design dinamico e la stessa esperienza immersiva dell’originale, ora disponibile in un formato più raffinato e portatile che include una custodia da viaggio su misura.",
     "Alto poco meno di 30 cm, i suoi globi più piccoli contengono circa due terzi del volume (circa 0,5 litri) del modello in dimensioni originali, il che si traduce in tiri più freschi e rapidi.",
     "La custodia da viaggio è realizzata con tessuto di alta qualità e sagomata per accogliere il Kompact Stündenglass, che arriva completamente assemblato. Una targhetta con logo intarsiato in metallo ne decora la parte anteriore, con una cerniera facile da usare, una maniglia per il trasporto e una tracolla per portarlo a spalla.",
-    "Set completo che include un kit bowl in alluminio e un liner in vetro, può inoltre essere collegato a qualsiasi dispositivo per fumo o vaporizzazione con attacco maschio da 14mm. È incluso anche un tubo in silicone da 90 cm che si collega al bocchino regolabile a 45° per tiri diretti o per un flusso costante di fumo per un consumo contactless.",
+    "Set completo che include un kit bowl in alluminio e un liner in vetro, può inoltre essere collegato a qualsiasi dispositivo per fumo o vaporizzazione con attacco maschio da 14 mm. È incluso anche un tubo in silicone da 90 cm che si collega al bocchino regolabile a 45° per tiri diretti o per un flusso costante di fumo per un consumo contactless.",
     "Il dispositivo funziona tramite attivazione a movimento cinetico grazie allo spostamento dell’acqua a cascata, alla tecnologia a flussi d’aria contrapposti e alla forza naturale della gravità, utilizzando globi in vetro borosilicato e alluminio anodizzato di grado aeronautico."
    ],
    "highlights": [
-    "Sistema brevettato a gravità a 360° in formato portatile (~12\" di altezza)",
+    "Sistema brevettato a gravità a 360° in formato portatile (~30 cm di altezza)",
     "Globi più piccoli (circa 0,5 litri) per tiri più freschi e rapidi",
     "Custodia da viaggio di lusso su misura inclusa",
     "Tubo in silicone da 90 cm + bocchino regolabile a 45° (tiro diretto o contactless)",
     "Filtrazione ad acqua percolata — fumo raffreddato e filtrato ad acqua",
     "Globi in vetro borosilicato lavabili in lavastoviglie + alluminio anodizzato",
-    "Compatibile con attacco maschio da 14mm — materiale secco, concentrati e hookah",
+    "Compatibile con attacco maschio da 14 mm — materiale secco, concentrati e hookah",
     "Clip magnetiche per il tubo, bocchini intercambiabili",
     "Design brevettato, supportato da una garanzia di 10 anni"
    ],
@@ -146,7 +146,7 @@ window.PORTAL_I18N.it = {
    "fullDescription": [
     "Questo kit portatile all-in-one offre tutto il necessario per iniziare a usare la tecnologia Stündenglass. Il set abbina l’unità base Modül a un accessorio Dok realizzato in vetro borosilicato cristallino per una vista senza ostacoli sulla percolazione.",
     "Due tank intercambiabili consentono di passare dalle sessioni con materiale secco a quelle con concentrati in pochi secondi, e una custodia da viaggio premium in tessuto resistente agli urti raccoglie insieme tutti i componenti.",
-    "Il Modül si riscalda in appena 15 secondi ed è alimentato da una batteria da 6.000mAh che supporta fino a 50 sessioni per carica, con ricarica USB-C e funzione pass-through. Un display a colori ad alta risoluzione da 2,4\" con interfaccia KK personalizzata e controllo a ghiera con una sola mano mette la temperatura e la durata della sessione a portata di dito."
+    "Il Modül si riscalda in appena 15 secondi ed è alimentato da una batteria da 6.000 mAh che supporta fino a 50 sessioni per carica, con ricarica USB-C e funzione pass-through. Un display a colori ad alta risoluzione da 2,4\" con interfaccia KK personalizzata e controllo a ghiera con una sola mano mette la temperatura e la durata della sessione a portata di dito."
    ],
    "highlights": [
     "Esperienza di fumo portatile all-in-one",
@@ -155,7 +155,7 @@ window.PORTAL_I18N.it = {
     "Controllo della temperatura e della durata della sessione completamente personalizzabile",
     "Dok in vetro borosilicato trasparente — osservi la percolazione",
     "Si riscalda in appena 15 secondi",
-    "Batteria da 6.000mAh — fino a 50 sessioni per carica",
+    "Batteria da 6.000 mAh — fino a 50 sessioni per carica",
     "Ricarica USB-C con funzione pass-through",
     "Compatibile con i modelli Stündenglass, Kompact e Dok",
     "Custodia da viaggio premium resistente agli urti inclusa"
@@ -219,7 +219,7 @@ window.PORTAL_I18N.it = {
   "Colors": "Colori",
   "Compact Infuser": "Compact Infuser",
   "Connect storage to enable downloads": "Colleghi lo storage per abilitare i download",
-  "Contact us": "Contattaci",
+  "Contact us": "Ci contatti",
   "Copied {hex}": "{hex} copiato",
   "Copy": "Copia",
   "Copy failed": "Copia non riuscita",
@@ -264,7 +264,7 @@ window.PORTAL_I18N.it = {
   "Featured {brand} products": "Prodotti {brand} in evidenza",
   "Fields shown as <strong>—</strong> are still to be confirmed.": "I campi indicati con <strong>—</strong> sono ancora da confermare.",
   "Filter results by type": "Filtra i risultati per tipo",
-  "Follow {brand} On Socials": "Segui {brand} sui social",
+  "Follow {brand} On Socials": "Segua {brand} sui social",
   "Formats": "Formati",
   "Full Line": "Linea completa",
   "Full name": "Nome e cognome",
@@ -490,8 +490,8 @@ window.PORTAL_I18N.it = {
   "Website": "Sito web",
   "What’s In the Box?": "Cosa c’è nella confezione?",
   "What’s in the box": "Contenuto della confezione",
-  "Wholesale & press asset requests welcome. Assets update as new products launch.": "Richieste di asset per wholesale & stampa sono benvenute. Gli asset si aggiornano a ogni lancio di nuovi prodotti.",
-  "Wholesale &amp; press asset requests welcome. Assets update as new products launch.": "Richieste di asset per wholesale &amp; stampa sono benvenute. Gli asset si aggiornano a ogni lancio di nuovi prodotti.",
+  "Wholesale & press asset requests welcome. Assets update as new products launch.": "Richieste di asset per grossisti e stampa sono benvenute. Gli asset si aggiornano a ogni lancio di nuovi prodotti.",
+  "Wholesale &amp; press asset requests welcome. Assets update as new products launch.": "Richieste di asset per grossisti e stampa sono benvenute. Gli asset si aggiornano a ogni lancio di nuovi prodotti.",
   "Wiz Khalifa Edition": "Wiz Khalifa Edition",
   "YouTube": "YouTube",
   "Your Name": "Il suo nome",
