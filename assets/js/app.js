@@ -441,7 +441,7 @@
   function syncLangToggle() {
     var lbl = $("#lang-btn-code"); if (lbl) lbl.textContent = state.lang.toUpperCase();
     var b = $("#lang-btn");
-    if (b) b.setAttribute("aria-label", tr("Language") + ": " + LANGS[state.lang]);
+    if (b) b.setAttribute("aria-label", state.lang.toUpperCase() + ", " + tr("Language") + ": " + LANGS[state.lang]);
     renderLangMenu();
   }
   // Static copy that lives in index.html (nav, hero, section headings, support
@@ -481,7 +481,8 @@
     // inside otherwise fully translated copy on every product page.
     var loc = state.lang === "en" ? "en-US" : state.lang === "pt" ? "pt-BR" : state.lang;
     try {
-      return new Date(iso + "T00:00:00").toLocaleDateString(loc, { month: "short", day: "numeric", year: "numeric" });
+      var out = new Date(iso + "T00:00:00").toLocaleDateString(loc, { month: "short", day: "numeric", year: "numeric" });
+      return state.lang === "fr" ? out.replace(/^1 /, "1er ") : out;
     } catch (e) {
       return new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     }
@@ -1303,7 +1304,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var tiles = preview.map(function (x) {
       var dark = /white|reverse/i.test(x.name);
       var media = x.thumb ? "<img " + tileSrc(x.thumb) + ' alt="' + x.name.replace(/"/g, "") + '" loading="lazy"/>' : window.__icon("photo");
-      return '<button class="logo-tile' + (dark ? " dark" : "") + '" data-logodl="' + escapeHTML(x.url || "#") + '" data-logoname="' + escapeHTML(fileLabel(x)) + '" title="' + escapeHTML(tr("Download") + " " + fileLabel(x)) + '">' +
+      return '<button class="logo-tile' + (dark ? " dark" : "") + '" data-logodl="' + escapeHTML(x.url || "#") + '" data-logoname="' + escapeHTML(fileLabel(x)) + '" title="' + escapeHTML(tr("Download") + " " + fileLabel(x)) + '" aria-label="' + escapeHTML(tr("Download") + " " + fileLabel(x)) + '">' +
         media + "</button>";
     }).join("");
 
@@ -1958,7 +1959,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     document.body.appendChild(ov);
 
     var doc = null, page = 1, busy = false, zoomed = false;
-    var shown = 1, shownZoom = false, broken = false, pdfLib = null;
+    var want = 0, shown = 1, shownZoom = false, broken = false, pdfLib = null;
     $("#catlb-x").addEventListener("click", closeCatalog);
     // Zoom: the 2026 catalogs are 17×11 spreads, which fit a phone at ~0.29× —
     // prices and SKUs come out 2px tall. Zoomed renders fit-to-height (or ≥2× fit)
@@ -1985,18 +1986,18 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       if (tx == null) return;
       var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
       tx = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? page + 1 : page - 1);
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
     }, { passive: true });
     ov.addEventListener("click", function (e) { if (e.target === ov) closeCatalog(); });
     $("#catlb-dl").addEventListener("click", function () { catalogDownload(c); });
     $("#catlb-share").addEventListener("click", function () { copyText(catalogShareUrl(c), tr("Catalog link copied")); });
-    $("#catlb-prev").addEventListener("click", function () { go(page - 1); });
-    $("#catlb-next").addEventListener("click", function () { go(page + 1); });
+    $("#catlb-prev").addEventListener("click", function () { step(-1); });
+    $("#catlb-next").addEventListener("click", function () { step(1); });
     ov.__key = function (e) {
       if (e.key === "Escape") closeCatalog();
       // Zoomed in, the arrows pan the page instead.
-      else if (!zoomed && e.key === "ArrowLeft") go(page - 1);
-      else if (!zoomed && e.key === "ArrowRight") go(page + 1);
+      else if (!zoomed && e.key === "ArrowLeft") step(-1);
+      else if (!zoomed && e.key === "ArrowRight") step(1);
     };
     document.addEventListener("keydown", ov.__key);
     modalOpen(ov, c.title, $("#catlb-x"));
@@ -2016,7 +2017,13 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         doc = d; ov.__doc = d; broken = false;
       });
     }
-    function go(n) { if (doc && !busy && n >= 1 && n <= doc.numPages) { page = n; render(); } }
+    // Quick presses while a page is still drawing add up instead of being dropped.
+    function step(d) {
+      if (!doc) return;
+      var n = Math.max(1, Math.min(doc.numPages, (busy && want ? want : page) + d));
+      if (busy) { want = n; return; }
+      if (n !== page) { page = n; render(); }
+    }
     function render() {
       if (!ov.isConnected) return;   // closed while a page was on its way
       busy = true;
@@ -2056,8 +2063,10 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         nx.disabled = page >= doc.numPages;
         if (was === pv && pv.disabled) nx.focus();
         if (was === nx && nx.disabled) pv.focus();
+        var next = want; want = 0;
+        if (next && next !== page) { page = next; render(); }
       }).catch(function () {
-        busy = false; broken = true;
+        busy = false; broken = true; want = 0;
         if (!ov.isConnected) return;
         page = shown;   // still the page on screen
         if (zoomed !== shownZoom) setZoom(shownZoom);
@@ -2325,6 +2334,23 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     el.focus();
   }
   var _errN = 0;
+  // Same idea for a problem that isn't about one field: the reason stays under
+  // the button until something on the page is typed or changed.
+  function flagButton(btn, msg) {
+    toast(msg);
+    var box = btn.parentNode, note = $(".field-err", box);
+    if (note) return;
+    note = document.createElement("p");
+    note.className = "field-err";
+    note.id = "err-" + (++_errN);
+    note.textContent = msg;
+    btn.parentNode.insertBefore(note, btn.nextSibling);
+    btn.setAttribute("aria-describedby", note.id);
+    var page = btn.closest("#materials-page") || document;
+    var clear = function () { note.remove(); btn.removeAttribute("aria-describedby"); page.removeEventListener("input", clear); page.removeEventListener("click", step); };
+    var step = function (e) { if (!btn.contains(e.target) && e.target.closest("button")) clear(); };
+    page.addEventListener("input", clear); page.addEventListener("click", step);
+  }
   function emailOk(el) { return !el || !el.value.trim() || el.checkValidity(); }
   // Hand the request to the mail app — and, since nothing visible happens when
   // there isn't one (webmail users), offer the address and a copy of the text.
@@ -2346,7 +2372,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         lines.push(m.name + (m.sku ? " (" + m.sku + ")" : "") + " — Qty: " + q);
       }
     });
-    if (!lines.length) { toast(tr("Set a quantity for at least one item first")); return; }
+    if (!lines.length) return flagButton($(".mat-order-btn", $("#materials-page")), tr("Set a quantity for at least one item first"));
     var v = function (id) { var el = $(id); return el ? el.value.trim() : ""; };
     // An order needs somewhere to ship to.
     if (!v("#mat-store-name")) return flagField($("#mat-store-name"), tr("Add your store name and mailing address"));
@@ -2773,7 +2799,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         "\n  Website: " + website
       );
     });
-    if (!valid) { toast(tr("Add at least one store's details first")); return; }
+    if (!valid) return flagField($('.loc-store [data-f="name"]'), tr("Add at least one store's details first"));
     if (bad) return flagField(bad, tr("Add each store’s name and address"));
     var v = function (id) { var el = $(id); return el ? el.value.trim() : ""; };
     if (!v("#loc-contact-name")) return flagField($("#loc-contact-name"), tr("Add your name and email so we can reply"));
@@ -3245,13 +3271,13 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       return '<div class="osheet" data-osheet="' + key + '">' +
           '<button type="button" class="osheet-media" aria-label="' + escapeHTML(tr("Enlarge {name}").replace("{name}", set.base)) + '">' +
             (f.thumb ? '<img src="' + escapeHTML(f.thumb) + '" alt="" loading="lazy" decoding="async"/>' : window.__icon("file")) +
-            '<span class="gfmt">' + escapeHTML(f.format || "PDF") + "</span>" +
+            '<span class="gfmt" aria-hidden="true">' + escapeHTML(f.format || "PDF") + "</span>" +
           "</button>" +
           '<div class="osheet-body">' +
             '<div class="osheet-name">' + escapeHTML(set.base) + "</div>" +
             '<div class="osheet-regions" role="radiogroup" aria-label="' + escapeHTML(tr("Region for {name}").replace("{name}", set.base)) + '">' +
               set.variants.map(function (x, i) {
-                return '<button type="button" role="radio" class="osheet-r' + (i === first ? " on" : "") + '" aria-checked="' + (i === first) + '" data-ri="' + i + '">' + x.region + "</button>";
+                return '<button type="button" role="radio" class="osheet-r' + (i === first ? " on" : "") + '" aria-checked="' + (i === first) + '" tabindex="' + (i === first ? 0 : -1) + '" data-ri="' + i + '">' + x.region + "</button>";
               }).join("") +
             "</div>" +
             '<div class="osheet-acts">' +
@@ -3270,7 +3296,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           cur = i;
           var img = $(".osheet-media img", card), f = file();
           if (img && f.thumb) img.src = f.thumb;   // the regional layouts differ (prices, currency)
-          $$(".osheet-r", card).forEach(function (b, j) { b.classList.toggle("on", j === i); b.setAttribute("aria-checked", j === i ? "true" : "false"); });
+          $$(".osheet-r", card).forEach(function (b, j) { b.classList.toggle("on", j === i); b.setAttribute("aria-checked", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
         }
         $$(".osheet-r", card).forEach(function (b, j) {
           b.addEventListener("click", function () { show(j); });
@@ -3745,6 +3771,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     // so the collection-level Product SKU/UPC rows are omitted here to avoid
     // duplicating the POP-display codes.
     var multiColor = !!(window.PORTAL_COLORWAYS && window.PORTAL_COLORWAYS[p.name]);
+    // Every language here but English writes a decimal comma, as the prices do.
+    function dec(v) { return v && state.lang !== "en" ? String(v).replace(/(\d)\.(\d)/g, "$1,$2") : v; }
     // "N/A" values are shown as-is (not counted as a to-be-confirmed blank).
     function orNA(label, val) { return val ? '<div class="sku-row"><span class="sku-l">' + tr(label) + '</span><span class="sku-v">' + (val === "N/A" ? tr(val) : val) + "</span></div>" : row(label, val); }
     var rows =
@@ -3752,16 +3780,16 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       // Multi-variant products list per-variant SKU/UPC in Collection Colorways.
       (multiColor ? "" : row("Product SKU", info.sku) + row("Product UPC", info.upc)) +
       row("Product Dimensions", info.dimensions) +
-      row("Unit Weight", info.unitWeight) +
+      row("Unit Weight", dec(info.unitWeight)) +
       orNA("Units Per Case", info.caseUnits) +
-      orNA("Case Weight", info.caseWeight) +
+      orNA("Case Weight", dec(info.caseWeight)) +
       orNA("Case Dimensions", info.caseDimensions) +
       orNA("Units Per Pallet", info.palletUnits) +
-      orNA("Pallet Weight", info.palletWeight) +
+      orNA("Pallet Weight", dec(info.palletWeight)) +
       row("HTS (Harmonized Tariff Schedule) Code", info.htsCode);
     return '<div class="section-head"><h2>' + tr("SKU details") + '</h2></div>' +
       '<div class="sku-table">' + rows + "</div>" +
-      (missing ? '<p class="pkg-note">' + icon("info") + " " + tr("Fields shown as <strong>—</strong> are still to be confirmed.") + "</p>" : "");
+      (missing ? '<p class="pkg-note">' + icon("info") + " <span>" + tr("Fields shown as <strong>—</strong> are still to be confirmed.") + "</span></p>" : "");
   }
 
   // Accessories & replacement parts sold on their own, MSRP in the current region.
@@ -3853,7 +3881,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
       var thumb = '<div class="vthumb' + (playSrc ? " vplay" : "") + '"' +
         (playSrc ? ' data-play="' + playSrc + '" data-title="' + safe + '"' + (dl ? ' data-dl="' + dl + '" data-dlname="' + dlname + '"' : "") + (v.mp4 ? ' data-share="' + escapeHTML(v.mp4) + '"' : "") + ' role="button" tabindex="0" aria-label="' + tr("Watch {name}").replace("{name}", safe) + '"' : "") + ">" +
-        poster + '<span class="play-badge">' + icon("play") + "</span>" + (playSrc ? '<span class="vthumb-hint">' + tr("Click to watch") + "</span>" : "") + "</div>";
+        poster + '<span class="play-badge">' + icon("play") + "</span>" + (playSrc ? '<span class="vthumb-hint" aria-hidden="true">' + tr("Click to watch") + "</span>" : "") + "</div>";
 
       // Only offer a download when there's a real downloadable file; watch-only
       // tutorials (YouTube/Vimeo) just show Watch + the YouTube link.
@@ -3990,7 +4018,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         '<div class="gcell' + (on ? " sel" : "") + '" data-key="' + escapeHTML(key) + '">' +
           '<label class="gselect"><input type="checkbox" class="gcheck"' + (on ? " checked" : "") + ' aria-label="' + tr("Select {name}").replace("{name}", nmAttr) + '"/></label>' +
           '<div class="gthumb' + (ext || isVid ? " is-video" : "") + '"' + lbAttr + ytAttr + playAttr + a11yAttr + ">" + thumb +
-            (file.format ? '<span class="gfmt">' + escapeHTML(file.format) + "</span>" : "") + "</div>" +
+            (file.format ? '<span class="gfmt" aria-hidden="true">' + escapeHTML(file.format) + "</span>" : "") + "</div>" +
           '<div class="gbar"><span class="gn" title="' + nmSafe + '">' + nmSafe + '</span>' +
           '<span class="ga">' +
             '<button type="button" class="ga-btn" data-copy="' + escapeHTML(copyUrl) + '" title="' + tr("Copy link") + '" aria-label="' + tr("Copy link to {name}").replace("{name}", nmAttr) + '">' + icon("link") + "</button>" +

@@ -49,6 +49,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 140px; scroll-padding-bottom
 /* Keyboard focus scrolled into view must clear the sticky nav (+ browse bar)
    and, with files selected, the fixed selection bar. */
 html:has(body.has-selection) { scroll-padding-bottom: 96px; }
+body.has-selection { padding-bottom: 96px; }   /* the bar must not cover the footer links */
 @media (max-width: 720px) { html { scroll-padding-top: 76px; } }
 body {
   font-family: var(--sans);
@@ -310,6 +311,10 @@ button.mat-thumb { padding: 0; }
 .card-open:focus-visible { outline: none; }
 .card-open:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
 .card .quick, .card .row-dl { z-index: 2; }
+/* On hover the frame gets a transform, which traps .quick under the stretched
+   link; lift the frame above it and let only its buttons take the click. */
+.card:not(.row) .card-frame { z-index: 2; pointer-events: none; }
+.card .quick { pointer-events: auto; }
 .row-dl { position: relative; }
 .card-frame { position: relative; aspect-ratio: 1/1; background: var(--mist); border: 1px solid var(--hair); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; padding: 26px; overflow: hidden; transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s; }
 .card:hover .card-frame, .card:focus-within .card-frame { border-color: var(--ink); box-shadow: var(--shadow); transform: translateY(-3px); }
@@ -439,10 +444,10 @@ button.pkg-media { width: 100%; border: 0; padding: 0; font: inherit; }
   /* Translated colour names run much longer than the English ("Velvet Burgundy" ->
      "SAMTBORDEAUX"); wrap rather than be clipped by the card's overflow:hidden. */
   min-width: 0; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
-.cway-name { margin: 9px 0 13px; font-size: 11px; line-height: 1.35; font-weight: 600; color: var(--stone); }
+.cway-name { margin: 9px 0 13px; font-size: 11px; line-height: 1.35; font-weight: 600; color: var(--stone-on-mist); }
 .cway-codes { display: flex; flex-direction: column; gap: 8px; }
 .cway-code { display: flex; flex-direction: column; gap: 1px; }
-.cway-cl { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--stone); }
+.cway-cl { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--stone-on-mist); }
 .cway-cv { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; color: var(--ink); }
 /* .cways now uses auto-fill (minmax 150px), which adapts smoothly across sizes —
    no fixed-column breakpoint needed; on the narrowest phones drop the min so 2 fit. */
@@ -466,7 +471,7 @@ button.pkg-media { width: 100%; border: 0; padding: 0; font: inherit; }
 /* Scrim so the play button reads clearly on any thumbnail */
 .vthumb.vplay::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.24); transition: background 0.16s; z-index: 1; }
 .vthumb.vplay:hover::after { background: rgba(0, 0, 0, 0.42); }
-.vthumb-hint { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); z-index: 2; pointer-events: none; }
+.vthumb-hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); padding: 3px 10px; border-radius: 99px; background: rgba(10, 10, 10, 0.72); white-space: nowrap; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); z-index: 2; pointer-events: none; }
 .vplay:hover .vthumb-hint { opacity: 1; }
 .vmeta { padding: 11px 13px 13px; }
 .vtitle { font-size: 13px; font-weight: 600; line-height: 1.35; }
@@ -535,9 +540,9 @@ h1, h2, h3, .logo-card-name, .section-head h2, .fgroup-h, .folder-title, .locato
 .fcard.no-img .fcard-media svg { width: 28px; height: 28px; margin-bottom: 34px; color: var(--stone); }
 /* Name + count over a soft dark fade at the bottom, so they read on any photo. */
 .fcard-tx { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px;
-  padding: 30px 10px 9px; line-height: 1.15; gap: 2px;
+  padding: 34px 10px 9px; line-height: 1.15; gap: 2px;
   /* Dense enough that white text holds 4.5:1 even over a white product shot. */
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.32) 78%, rgba(0, 0, 0, 0)); }
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.64) 40%, rgba(0, 0, 0, 0.56) 68%, rgba(0, 0, 0, 0)); }
 .fcard-name { font-family: var(--serif); font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto;
   /* Two lines at most — long translations ("Contenu généré par les
@@ -559,7 +564,7 @@ h1, h2, h3, .logo-card-name, .section-head h2, .fgroup-h, .folder-title, .locato
 @media (max-width: 820px) { .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .fcard-name { font-size: 14px; }
+  .fcard-name { font-size: 14px; -webkit-line-clamp: 3; }
 }
 .fpanel { grid-column: 1 / -1; padding: 16px; border: 1px solid var(--hair); border-radius: 14px; background: var(--paper); }
 .fpanel .fpanel { background: var(--mist); }
@@ -1243,7 +1248,7 @@ html.i18n-boot.booting #hero, html.i18n-boot.booting #browse, html.i18n-boot.boo
 /* Headings take focus when a view opens, so screen readers announce it; they are
    not controls, so no ring. */
 h2[tabindex="-1"]:focus, .vhub-note:focus { outline: none; }
-.mat-field .field-err { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; font-weight: 600; letter-spacing: 0; text-transform: none; color: #b3261e; }
+.mat-field .field-err, p.field-err { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; font-weight: 600; letter-spacing: 0; text-transform: none; color: #b3261e; }
 .mat-field input[aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.15); }
 
 /* Small grey text on light-grey surfaces: use the darker stone that holds
@@ -1312,3 +1317,15 @@ h2[tabindex="-1"]:focus, .vhub-note:focus { outline: none; }
 .mat-row.spot { outline-offset: -3px; }
 @media (max-width: 600px) { .toast { border-radius: 18px; } }
 @media (max-width: 350px) { .support-btn { font-size: 12.5px; gap: 7px; padding-left: 10px; padding-right: 10px; } }
+
+/* 400% zoom / very short windows: scroll the catalog viewer rather than
+   squeezing the page itself out between its two bars. */
+@media (max-height: 420px) {
+  .catlb { overflow-y: auto; }
+  .catlb-stage { flex: 0 0 auto; height: 80vh; }
+}
+/* Windows high contrast drops backgrounds, so "selected" needs an outline. */
+@media (forced-colors: active) {
+  .btn svg, .ga-btn svg, .vbtn svg { stroke: currentColor !important; }
+  [aria-pressed="true"], [aria-checked="true"], .on { outline: 2px solid Highlight; outline-offset: -2px; }
+}
