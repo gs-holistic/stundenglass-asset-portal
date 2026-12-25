@@ -3816,7 +3816,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   // MSRP / warranty facts + FAQ/site CTAs (sits in the hero info column).
   function overviewFactsHTML(p) {
     var info = infoOf(p);
-    var faq = info.faqUrl || BRANDS[p.brand].faqUrl;
+    var faq = p.isLogo ? "" : info.faqUrl || BRANDS[p.brand].faqUrl;
     var factItems =
       ((info.msrp || info.msrpRegion) ? (function () {
         var R = REGIONS[state.region], price = msrpFor(info);

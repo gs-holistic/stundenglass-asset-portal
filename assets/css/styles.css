@@ -363,6 +363,8 @@ button.mat-thumb { padding: 0; }
 .detail-hero { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 36px; align-items: start; margin-bottom: 40px; }
 .detail-cover-lg { aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--hair); background: var(--mist); display: flex; align-items: center; justify-content: center; padding: 32px; }
 .detail-cover-lg img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* A synced JPG has a white background; let it take the frame's color. */
+.detail-cover-lg img[src$=".jpg"] { mix-blend-mode: multiply; }
 .detail-cover-lg.clickable { cursor: zoom-in; transition: border-color 0.14s, box-shadow 0.14s; }
 .detail-cover-lg.clickable:hover { border-color: var(--ink); box-shadow: var(--shadow); }
 .detail-info { min-width: 0; }
