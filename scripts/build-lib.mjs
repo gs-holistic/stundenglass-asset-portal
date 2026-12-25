@@ -54,7 +54,12 @@ export function load(root) {
   const secretThumbs = new Set(unlisted.flatMap(allFiles).map(baseOf).filter(Boolean));
   const secretDirs = new Set(unlisted.flatMap(allFiles).map((f) => f.thumb && f.thumb.split("/")[2]).filter(Boolean));
   const released = (word, p) => (RELEASED[word] || []).includes(p.name);
-  const namesSecret = (s, p) => secretWords.some((x) => String(s).toLowerCase().includes(x) && !(p && released(x, p)));
+  // Long words match anywhere ("KhalifaCase"); short ones only whole, so a product
+  // called "Modül Pro" does not trip over "product".
+  const hasWord = (s, x) => new RegExp(x.length > 5 ? x : `(^|[^a-z0-9])${x}(?![a-z0-9])`).test(String(s).toLowerCase());
+  const fullNames = unlisted.map((p) => p.name.toLowerCase());
+  const namesSecret = (s, p) => fullNames.some((n) => String(s).toLowerCase().includes(n))
+    || secretWords.some((x) => hasWord(s, x) && !(p && released(x, p)));
   const isSecretFile = (f) => secretThumbs.has(baseOf(f));
 
   const hiddenThumbs = new Set();   // "gravity-infusers/<file>.jpg", for build-thumbs.mjs
@@ -88,7 +93,7 @@ export function load(root) {
     if (INTERNAL.test(text)) fail(`${file} contains the internal name "V3"`);
     if (TERMS.test(text)) fail(`${file} states a warranty term or price ("${text.match(TERMS)[0]}")`);
     if (product) for (const x of secretWords) {
-      if (!released(x, product) && low.includes(x)) fail(`${file} mentions "${x}", which belongs to an unlisted product. If that name is already released for ${product.name}, add it to RELEASED in scripts/build-lib.mjs`);
+      if (!released(x, product) && hasWord(text, x)) fail(`${file} mentions "${x}", which belongs to an unlisted product. If that name is already released for ${product.name}, add it to RELEASED in scripts/build-lib.mjs`);
     }
   }
 

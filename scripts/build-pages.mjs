@@ -105,7 +105,7 @@ for (const p of products) {
   const logos = p.isLogo ? Object.values(p.folders).flat().filter((f) => clean(f.name)).map((f) => esc(`${f.name} (${f.format})`)) : [];
   const ld = {
     "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: desc, url,
-    dateModified: date, inLanguage: "en-US", primaryImageOfPage: img.url,
+    dateModified: date || undefined, inLanguage: "en-US", primaryImageOfPage: img.url,
     isPartOf: { "@type": "WebSite", "@id": `${ORIGIN}/#website`, name: C.title, url: `${ORIGIN}/` },
   };
   const html = `<!DOCTYPE html>
@@ -137,8 +137,7 @@ ${CSS}
 <header><div><a href="/">${esc(C.title)}</a></div></header>
 <main>
 <h1>${esc(h1)}</h1>
-<p class="meta">Updated ${longDate(date)}</p>
-${/^assets\/img\/covers\//.test(p.cover || "") ? `<img src="/${esc(p.cover)}" alt="${esc(name)}" width="320" height="320" />\n` : ""}<p>${esc(i.description ? withoutTerms(i.description) : desc)}</p>
+${date ? `<p class="meta">Updated ${longDate(date)}</p>\n` : ""}${/^assets\/img\/covers\//.test(p.cover || "") ? `<img src="/${esc(p.cover)}" alt="${esc(name)}" width="320" height="320" />\n` : ""}<p>${esc(i.description ? withoutTerms(i.description) : desc)}</p>
 <p><a class="btn" href="${esc(appUrl(p))}">View and download assets</a></p>
 ${section("What you can download", li(logos.length ? logos : summary(p).map((x) => `${esc(x.label)}: ${x.count} ${x.count === 1 ? "file" : "files"}`)))}${
     section(p.isCategory ? "Accessories" : "Colors and collections", cols.length ? li(cols.map((c) => `<a href="${esc(appUrl(p, c))}">${esc(c)}</a>`)) : "")}${

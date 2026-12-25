@@ -23,7 +23,7 @@ const files = (n) => n + (n === 1 ? " file" : " files");
 emit("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[[`${ORIGIN}/`, newest], ...products.filter(hasPage).map((p) => [link(p), updatedOn(p)])]
-    .map(([loc, d]) => `  <url><loc>${loc}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
+    .map(([loc, d]) => `  <url><loc>${loc}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 
@@ -76,8 +76,7 @@ ${products.map((p) => {
     return `## ${fullName(p)}
 
 - Assets: ${link(p)}${store ? `\n- On stundenglass.com: ${store}` : ""}
-- Last updated: ${updatedOn(p)}
-${(i.fullDescription || [i.description]).filter(Boolean).map(text).filter(Boolean).map((x) => `\n${x}\n`).join("")}`
+${updatedOn(p) ? `- Last updated: ${updatedOn(p)}\n` : ""}${(i.fullDescription || [i.description]).filter(Boolean).map(text).filter(Boolean).map((x) => `\n${x}\n`).join("")}`
       + block("Highlights", list((i.highlights || []).filter((h) => clean(h) && text(h) === h)))
       + block("Downloads", list(summary(p).map((x) => `${x.label}: ${files(x.count)}`)))
       + block(p.isCategory ? "Asset folders" : "Colors and collections with their own folder", list(cols))

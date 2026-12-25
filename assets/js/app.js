@@ -1930,18 +1930,22 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     document.body.appendChild(ov);
 
     var doc = null, page = 1, busy = false, zoomed = false;
+    var shown = 1, shownZoom = false, broken = false, pdfLib = null;
     $("#catlb-x").addEventListener("click", closeCatalog);
     // Zoom: the 2026 catalogs are 17×11 spreads, which fit a phone at ~0.29× —
     // prices and SKUs come out 2px tall. Zoomed renders fit-to-height (or ≥2× fit)
     // at a higher pixel density inside a pannable stage, so pinch-zoom stays sharp.
     $("#catlb-zoom").addEventListener("click", function () {
       if (!doc || busy) return;
-      zoomed = !zoomed;
+      setZoom(!zoomed);
+      render();
+    });
+    function setZoom(on) {
+      zoomed = on;
       var zb = $("#catlb-zoom");
       $("span", zb).textContent = zoomed ? tr("Fit to screen") : tr("Zoom in");
       zb.setAttribute("aria-label", $("span", zb).textContent);
-      render();
-    });
+    }
     // Swipe to turn pages (tablets/phones) — off while zoomed, where a drag pans.
     var tx = null, ty = 0;
     var stageEl = $(".catlb-stage", ov);
@@ -1972,12 +1976,24 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     ov.__resize = function () { clearTimeout(rt); rt = setTimeout(function () { if (doc && !busy) render(); }, 180); };
     window.addEventListener("resize", ov.__resize);
 
+    // Fetch only the pieces the open page needs (these PDFs run to 11 MB).
+    // isEvalSupported: false is pdf.js's own advice for CVE-2024-4367.
+    function openPdf() { return pdfLib.getDocument({ url: c.file, disableStream: true, disableAutoFetch: true, isEvalSupported: false }); }
+    // Once a piece fails to arrive, that open document never recovers, so the next
+    // attempt after a dropped connection starts from a freshly opened one.
+    function reopen() {
+      return openPdf().promise.then(function (d) {
+        if (!ov.isConnected) { try { d.destroy(); } catch (e) {} throw new Error("closed"); }
+        try { doc.destroy(); } catch (e) {}
+        doc = d; ov.__doc = d; broken = false;
+      });
+    }
     function go(n) { if (doc && !busy && n >= 1 && n <= doc.numPages) { page = n; render(); } }
     function render() {
       if (!ov.isConnected) return;   // closed while a page was on its way
       busy = true;
       var canvas = $("#catlb-canvas");
-      doc.getPage(page).then(function (pg) {
+      (broken ? reopen() : Promise.resolve()).then(function () { return doc.getPage(page); }).then(function (pg) {
         var stage = canvas.parentNode;
         if (!ov.isConnected) return;
         var base = pg.getViewport({ scale: 1 });
@@ -1986,6 +2002,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         var scale = zoomed ? Math.max(fw, fh, fit * 2) : fit;
         stage.classList.toggle("zoomed", zoomed);
         if (zoomed) stage.setAttribute("tabindex", "0"); else stage.removeAttribute("tabindex");
+        // Zoomed in by keyboard: move into the page, so the arrows pan right away.
+        if (zoomed && !shownZoom && document.activeElement === $("#catlb-zoom") && $("#catlb-zoom").matches(":focus-visible")) stage.focus({ preventScroll: true });
         stage.scrollTop = 0; stage.scrollLeft = 0;
         var dpr = Math.min(window.devicePixelRatio || 1, zoomed ? 3 : 2);
         // iOS Safari refuses canvases over 16,777,216 px (a zoomed spread on a
@@ -1999,7 +2017,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         canvas.style.height = Math.round(vp.height / dpr) + "px";
         return pg.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
       }).then(function () {
-        busy = false;
+        busy = false; shown = page; shownZoom = zoomed;
         if (!ov.isConnected) return;
         var l = $("#catlb-load"); if (l) l.style.display = "none";
         $("#catlb-page").textContent = page + " / " + doc.numPages;
@@ -2010,7 +2028,13 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         nx.disabled = page >= doc.numPages;
         if (was === pv && pv.disabled) nx.focus();
         if (was === nx && nx.disabled) pv.focus();
-      }).catch(function () { busy = false; if (ov.isConnected) toast(tr("Couldn’t render that page")); });
+      }).catch(function () {
+        busy = false; broken = true;
+        if (!ov.isConnected) return;
+        page = shown;   // still the page on screen
+        if (zoomed !== shownZoom) setZoom(shownZoom);
+        toast(tr("Couldn’t render that page"));
+      });
     }
     // Never sit on "Loading catalog…" forever — hand over the PDF instead.
     // The clock restarts whenever data arrives, so it only fires on a real stall:
@@ -2043,9 +2067,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       if (settled) return;
       if (!lib) return bail(tr("Viewer unavailable — downloading instead"));
       armGiveUp();
-      // Fetch only the pieces the open page needs (these PDFs run to 11 MB).
-      // isEvalSupported: false is pdf.js's own advice for CVE-2024-4367.
-      task = lib.getDocument({ url: c.file, disableStream: true, disableAutoFetch: true, isEvalSupported: false });
+      pdfLib = lib;
+      task = openPdf();
       task.onProgress = function () { if (!settled) armGiveUp(); };
       task.promise.then(function (d) {
         if (settled) { try { d.destroy(); } catch (e) {} return; }

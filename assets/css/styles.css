@@ -981,9 +981,10 @@ a.logo-tile { cursor: pointer; }
    used to come out blank, because this hid the whole document on all of them. */
 @page cert { size: landscape; margin: 0.35in; }
 @media print {
-  body:has(#cert-card) * { visibility: hidden !important; }
+  body:has(#training-page[style*="block"] #cert-card) { page: cert; }
+  body:has(#training-page[style*="block"] #cert-card) *:not(#cert-card, #cert-card *) { visibility: hidden !important; }
   #cert-card, #cert-card * { visibility: visible !important; }
-  #cert-card { page: cert; position: fixed; inset: 0; margin: auto; width: 100%; box-shadow: none !important; }
+  #cert-card { position: fixed; inset: 0; margin: auto; width: 100%; box-shadow: none !important; }
   #cert-card .cert-inner { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cert-print-hide, .to-top, .toast, .nav, #browse, .langbar { display: none !important; }
 }
