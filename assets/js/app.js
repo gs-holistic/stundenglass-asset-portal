@@ -736,8 +736,8 @@
   function focusView() {
     var a = document.activeElement;
     if (openModalEl() || (a && a !== document.body && a.offsetParent !== null)) return;
-    var view = $$("main > .detail").filter(function (v) { return v.style.display !== "none"; })[0];
-    if (view) { focusEl($("h2", view)); return; }
+    var view = $$("main .detail").filter(function (v) { return v.style.display !== "none"; })[0];
+    if (view) { focusEl($("h1", view)); return; }
     var card = _lastCard && $$(".card-open", $("#home")).filter(function (x) { return x.getAttribute("href") === _lastCard; })[0];
     focusEl(card || (state.query ? $("#search-files h2") : null) || $("#all-title"));
   }
@@ -806,8 +806,8 @@
       try {
         var ta = document.createElement("textarea");
         ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy");
-        document.body.removeChild(ta); toast(okMsg);
+        (openModalEl() || document.body).appendChild(ta); ta.select(); document.execCommand("copy");
+        ta.remove(); toast(okMsg);
       } catch (e) { toast(tr("Copy failed")); }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1374,7 +1374,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       '<button class="back" id="sg-back">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
       '<div class="sg-hero">' +
         '<div class="sg-word">' + b.wordmark + "</div>" +
-        "<h2>" + tr("Brand &amp; Style Guide") + "</h2>" +
+        "<h1>" + tr("Brand &amp; Style Guide") + "</h1>" +
         '<p class="sg-note">' + icon("info") + "<span>" + tr("Placeholder guide — the official {brand} brand guide will replace this. Colors, type, and logos below reflect current brand usage.").replace("{brand}", b.name) + "</span></p>" +
         '<div class="sg-actions">' +
           '<button class="btn" data-view-brand="' + bk + '">' + icon("stack") + " " + tr("View {brand} assets").replace("{brand}", b.name) + "</button>" +
@@ -1760,12 +1760,6 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   // PDF viewer, a direct download, and a shareable deep link (#catalog/<slug>).
   // NOTE: the viewer needs a SAME-ORIGIN pdf — Dropbox blocks iframe embedding and
   // cross-origin fetch — which is why the Catalogs folder alone is `commitFiles`.
-  function clickKey(el, fn) {
-    el.addEventListener("click", fn);
-    el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); fn(e); }
-    });
-  }
   function loadPdfJs(cb) {
     if (window.pdfjsLib) return cb(window.pdfjsLib);
     var s = document.createElement("script");
@@ -1834,8 +1828,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           }).join("") + "</div>"
       : (c.region ? '<div class="cat-pills"><span class="cat-region">' + escapeHTML(c.region) + "</span></div>" : "");
     return '<div class="cat-card" data-cur="' + c.slug + '">' +
-      '<div class="cat-cover" role="button" tabindex="0" data-catopen aria-label="' + tr("View {name}").replace("{name}", alt) + '">' +
-        cover + '<span class="cat-view">' + icon("eye") + " " + tr("View") + "</span></div>" +
+      '<button type="button" class="cat-cover" data-catopen aria-label="' + tr("View {name}").replace("{name}", alt) + '">' +
+        cover + '<span class="cat-view">' + icon("eye") + " " + tr("View") + "</span></button>" +
       '<div class="cat-meta"><span class="cat-grp">' + escapeHTML(tr(f.group || "")) + "</span>" +
         '<span class="cat-title">' + escapeHTML(f.title) + "</span></div>" +
       regions +
@@ -1863,7 +1857,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       function cur() { return catalogBySlug(card.getAttribute("data-cur")); }
       // Route through the hash so the URL is the source of truth (survives a
       // language switch / refresh / share).
-      clickKey(cover, function () { _catOpened = card.getAttribute("data-cur"); navCatalog(_catOpened); });
+      cover.addEventListener("click", function () { _catOpened = card.getAttribute("data-cur"); navCatalog(_catOpened); });
       // Closing the viewer steps back in history, which re-renders this list —
       // put focus back on the card that opened it.
       if (_catRefocus && card.getAttribute("data-cur") === _catRefocus) {
@@ -1906,8 +1900,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     if (ov.__resize) window.removeEventListener("resize", ov.__resize);
     if (ov.__cancel) ov.__cancel();
     if (ov.__doc) { try { ov.__doc.destroy(); } catch (e) {} ov.__doc = null; }
-    ov.remove();
-    modalClose();   // restores scroll + returns focus to the catalog card
+    modalClose(ov);   // returns focus to the catalog card
   }
   // The user actually closing the viewer: tear down AND drop the catalog route.
   function closeCatalog() {
@@ -1937,7 +1930,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     setTitle(c.title + (c.region ? " (" + c.region + ")" : ""));
     if (!c.file) { catalogDownload(c); return; }   // not committed yet → Dropbox
     teardownCatalog();   // replace any open viewer, but keep the #catalog/ route
-    var ov = document.createElement("div");
+    var ov = document.createElement("dialog");
     ov.className = "catlb"; ov.id = "catlb";
     ov.innerHTML =
       '<div class="catlb-bar">' +
@@ -1994,13 +1987,12 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     $("#catlb-prev").addEventListener("click", function () { step(-1); });
     $("#catlb-next").addEventListener("click", function () { step(1); });
     ov.__key = function (e) {
-      if (e.key === "Escape") closeCatalog();
       // Zoomed in, the arrows pan the page instead.
-      else if (!zoomed && e.key === "ArrowLeft") step(-1);
+      if (!zoomed && e.key === "ArrowLeft") step(-1);
       else if (!zoomed && e.key === "ArrowRight") step(1);
     };
     document.addEventListener("keydown", ov.__key);
-    modalOpen(ov, c.title, $("#catlb-x"));
+    modalOpen(ov, c.title, $("#catlb-x"), closeCatalog);
     var rt = null;
     ov.__resize = function () { clearTimeout(rt); rt = setTimeout(function () { if (doc && !busy) render(); }, 180); };
     window.addEventListener("resize", ov.__resize);
@@ -2162,7 +2154,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var legacy = legacyProducts(bk).slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
     ad.innerHTML =
       '<button class="back" id="add-back">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
-      '<div class="section-head"><h2>' + tr("Additional {brand} Products").replace("{brand}", BRANDS[bk].name) + '</h2><span class="badge">' +
+      '<div class="section-head"><h1>' + tr("Additional {brand} Products").replace("{brand}", BRANDS[bk].name) + '</h1><span class="badge">' +
         plural(legacy.length, "{n} product", "{n} products") + "</span></div>" +
       '<p class="additional-note">' + tr("Products we no longer sell — assets kept here for partners who still need them.") + '</p>' +
       '<div class="grid">' + legacy.map(function (p) { return cardHTML(p, "grid"); }).join("") + "</div>";
@@ -2221,7 +2213,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
     var mats = availableMaterials();
     var head = '<button class="back" id="mat-back">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
-      '<div class="section-head"><h2>' + tr("Marketing Materials") + '</h2>' +
+      '<div class="section-head"><h1>' + tr("Marketing Materials") + '</h1>' +
         (mats.length ? '<span class="badge">' + tr("{n} available").replace("{n}", mats.length) + "</span>" : "") + "</div>";
 
     if (!mats.length) {
@@ -2444,7 +2436,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         '<div class="trn-badge">' + icon("graduation") + "</div>" +
         '<div class="trn-hero-txt">' +
           '<div class="trn-eyebrow">Product Specialist Training' + (cert ? " · <span class=\"trn-done\">" + icon("check") + " Certified</span>" : "") + "</div>" +
-          "<h2>" + name + "</h2>" +
+          "<h1>" + name + "</h1>" +
           "<p>" + t.tagline + "</p>" +
           '<div class="trn-meta">' + icon("eye") + " " + p.videos.length + " videos · " + t.modules.length + " lessons · " + t.quiz.length + "-question quiz · ~" + t.minutes + " min</div>" +
         "</div>" +
@@ -2474,9 +2466,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
   }
   function bindVideoHub(ctx, p) {
     $$(".vthumb[data-play]", ctx).forEach(function (el) {
-      // clickKey adds Enter/Space too — the poster is a role="button" div, so it
-      // needs an explicit keyboard handler to be operable, unlike a real <button>.
-      clickKey(el, function () {
+      el.addEventListener("click", function () {
         playFromEl(el);
       });
     });
@@ -2716,7 +2706,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
     pg.innerHTML =
       '<button class="back" id="loc-back">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
-      '<div class="section-head"><h2>' + tr("Store Locator Request") + "</h2></div>" +
+      '<div class="section-head"><h1>' + tr("Store Locator Request") + "</h1></div>" +
       '<p class="mat-lead">' + icon("info") + "<span>" + tr("Add each store you’d like listed on our official locator, then send your request. Have more than one location? Use <strong>Add another store</strong> to include them all.") + "</span>" +
       "</p>" +
       '<div class="mat-layout">' +
@@ -3359,10 +3349,10 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       d.innerHTML =
         '<button class="back" id="back-btn">' + icon("arrowLeft") + " " + tr("Back to library") + "</button>" +
         '<div class="detail-hero">' +
-          '<div class="detail-cover-lg' + (p.cover ? " clickable" : "") + '"' + (p.cover ? ' id="hero-cover" role="button" tabindex="0" aria-label="' + escapeHTML(tr("Enlarge {name}").replace("{name}", fullName)) + '"' : "") + ">" + coverHTML(p) + "</div>" +
+          '<' + (p.cover ? 'button type="button"' : "div") + ' class="detail-cover-lg' + (p.cover ? " clickable" : "") + '"' + (p.cover ? ' id="hero-cover" aria-label="' + escapeHTML(tr("Enlarge {name}").replace("{name}", fullName)) + '"' : "") + ">" + coverHTML(p) + (p.cover ? "</button>" : "</div>") +
           '<div class="detail-info">' +
             '<div class="detail-eyebrow">' + typeLine + "</div>" +
-            "<h2>" + fullName + "</h2>" +
+            "<h1>" + fullName + "</h1>" +
             '<div class="detail-stat">' + stat + "</div>" +
             (infoOf(p).description ? '<p class="detail-desc">' + infoOf(p).description + "</p>" : "") +
             '<div class="detail-actions">' +
@@ -3401,7 +3391,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
         videoHubHTML(p);
 
       $$(".vthumb[data-play]", d).forEach(function (el) {
-        clickKey(el, function () {   // keyboard-operable (role="button" div)
+        el.addEventListener("click", function () {
           playFromEl(el);
         });
       });
@@ -3433,7 +3423,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       var heroCover = $("#hero-cover");
       // Shown as WebP, but Download hands over the PNG master (same name), and
       // as a same-origin file so it saves instead of opening a tab.
-      if (heroCover) clickKey(heroCover, function () {
+      if (heroCover) heroCover.addEventListener("click", function () {
         var png = String(p.cover).replace(/\.webp$/i, ".png");
         openLightbox([{ src: p.cover, name: fullName, url: png, file: png, dlName: safeFileName(fullName) + ".png" }], 0);
       });
@@ -3879,9 +3869,9 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       var playSrc = v.mp4 ? dropboxRaw(v.mp4) : (v.embed || v.url || "");
       var dl = v.mp4 ? dropboxZipUrl(v.mp4) : "";
 
-      var thumb = '<div class="vthumb' + (playSrc ? " vplay" : "") + '"' +
-        (playSrc ? ' data-play="' + playSrc + '" data-title="' + safe + '"' + (dl ? ' data-dl="' + dl + '" data-dlname="' + dlname + '"' : "") + (v.mp4 ? ' data-share="' + escapeHTML(v.mp4) + '"' : "") + ' role="button" tabindex="0" aria-label="' + tr("Watch {name}").replace("{name}", safe) + '"' : "") + ">" +
-        poster + '<span class="play-badge">' + icon("play") + "</span>" + (playSrc ? '<span class="vthumb-hint" aria-hidden="true">' + tr("Click to watch") + "</span>" : "") + "</div>";
+      var thumb = '<' + (playSrc ? 'button type="button"' : "div") + ' class="vthumb' + (playSrc ? " vplay" : "") + '"' +
+        (playSrc ? ' data-play="' + playSrc + '" data-title="' + safe + '"' + (dl ? ' data-dl="' + dl + '" data-dlname="' + dlname + '"' : "") + (v.mp4 ? ' data-share="' + escapeHTML(v.mp4) + '"' : "") + ' aria-label="' + tr("Watch {name}").replace("{name}", safe) + '"' : "") + ">" +
+        poster + '<span class="play-badge">' + icon("play") + "</span>" + (playSrc ? '<span class="vthumb-hint" aria-hidden="true">' + tr("Click to watch") + "</span>" : "") + (playSrc ? "</button>" : "</div>");
 
       // Only offer a download when there's a real downloadable file; watch-only
       // tutorials (YouTube/Vimeo) just show Watch + the YouTube link.
@@ -3923,12 +3913,12 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var keep = _ovPushed; _ovPushed = false;
     closeVideoModal();
     _ovPushed = keep;
-    var ov = document.createElement("div");
+    var ov = document.createElement("dialog");
     ov.className = "vlb"; ov.id = "vlb";
     // Vimeo/YouTube embeds play in an iframe; real MP4s use a <video> element.
     var isEmbed = /player\.vimeo\.com|youtube\.com\/embed/.test(src);
     var media = isEmbed
-      ? '<iframe src="' + src + (src.indexOf("?") === -1 ? "?" : "&") + 'autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'
+      ? '<iframe title="' + escapeHTML(title || tr("Video")) + '" src="' + src + (src.indexOf("?") === -1 ? "?" : "&") + 'autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'
       : '<video src="' + src + '" controls autoplay playsinline></video>';
     ov.innerHTML =
       '<button class="vlb-close" aria-label="' + tr("Close") + '">' + icon("x") + "</button>" +
@@ -3953,7 +3943,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       // A codec the browser can't draw (ProRes) plays as sound over black, no error.
       vEl.addEventListener("loadeddata", function () { if (!vEl.videoWidth) cantPlay(); });
     }
-    modalOpen(ov, title || tr("Video"), $(".vlb-close", ov));
+    modalOpen(ov, title || tr("Video"), $(".vlb-close", ov), closeVideoModal);
     overlayPush();
   }
   function closeVideoModal() {
@@ -3961,8 +3951,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     if (!ov) return;
     overlaySpend();
     var v = $("video", ov); if (v) v.pause();
-    ov.remove();
-    modalClose();
+    modalClose(ov);
   }
 
   function renderGallery(p, folder, selected, onToggle, onChange, box, list) {
@@ -3989,7 +3978,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       if (ext && hasImg) {
         ytAttr = ' data-yt="' + file.url + '"';
         badge = '<span class="play-badge">' + icon("play") + "</span>";
-        a11yAttr = ' role="button" tabindex="0" aria-label="' + tr("Watch {name} on YouTube").replace("{name}", fileLabel(file).replace(/"/g, "")) + '"';
+        a11yAttr = ' aria-label="' + tr("Watch {name} on YouTube").replace("{name}", fileLabel(file).replace(/"/g, "")) + '"';
       } else if (isVid && file.url) {
         // Plays inline in the portal's own player. Deliberately NOT pushed into
         // `items` — the lightbox is for stills, and a video there would show a
@@ -4001,10 +3990,10 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
           ' data-dlname="' + escapeHTML(vnm) + '"' +
           ' data-share="' + escapeHTML(file.url) + '"';
         badge = '<span class="play-badge">' + icon("play") + "</span>";
-        a11yAttr = ' role="button" tabindex="0" aria-label="' + tr("Watch {name}").replace("{name}", vnm) + '"';
+        a11yAttr = ' aria-label="' + tr("Watch {name}").replace("{name}", vnm) + '"';
       } else if (hasImg) {
         lbAttr = ' data-lbidx="' + items.length + '"';
-        a11yAttr = ' role="button" tabindex="0" aria-label="' + tr("Enlarge {name}").replace("{name}", fileLabel(file).replace(/"/g, "")) + '"';
+        a11yAttr = ' aria-label="' + tr("Enlarge {name}").replace("{name}", fileLabel(file).replace(/"/g, "")) + '"';
         items.push({ src: file.thumb, name: fileLabel(file), url: file.url || "#", file: file.file || null });
       }
       // Dropbox-derived strings (name, url, thumb) are escaped on every path so a
@@ -4017,8 +4006,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       return (
         '<div class="gcell' + (on ? " sel" : "") + '" data-key="' + escapeHTML(key) + '">' +
           '<label class="gselect"><input type="checkbox" class="gcheck"' + (on ? " checked" : "") + ' aria-label="' + tr("Select {name}").replace("{name}", nmAttr) + '"/></label>' +
-          '<div class="gthumb' + (ext || isVid ? " is-video" : "") + '"' + lbAttr + ytAttr + playAttr + a11yAttr + ">" + thumb +
-            (file.format ? '<span class="gfmt" aria-hidden="true">' + escapeHTML(file.format) + "</span>" : "") + "</div>" +
+          '<' + (a11yAttr ? 'button type="button"' : "div") + ' class="gthumb' + (ext || isVid ? " is-video" : "") + '"' + lbAttr + ytAttr + playAttr + a11yAttr + ">" + thumb +
+            (file.format ? '<span class="gfmt" aria-hidden="true">' + escapeHTML(file.format) + "</span>" : "") + (a11yAttr ? "</button>" : "</div>") +
           '<div class="gbar"><span class="gn" title="' + nmSafe + '">' + nmSafe + '</span>' +
           '<span class="ga">' +
             '<button type="button" class="ga-btn" data-copy="' + escapeHTML(copyUrl) + '" title="' + tr("Copy link") + '" aria-label="' + tr("Copy link to {name}").replace("{name}", nmAttr) + '">' + icon("link") + "</button>" +
@@ -4031,13 +4020,13 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     $$(".gthumb", box).forEach(function (t) {
       var idx = t.getAttribute("data-lbidx");
       if (idx === null) return;
-      clickKey(t, function () { openLightbox(items, +idx); });   // Enter/Space too
+      t.addEventListener("click", function () { openLightbox(items, +idx); });
     });
     $$(".gthumb[data-yt]", box).forEach(function (t) {
-      clickKey(t, function () { downloadOne(t.getAttribute("data-yt")); });
+      t.addEventListener("click", function () { downloadOne(t.getAttribute("data-yt")); });
     });
     $$(".gthumb[data-play]", box).forEach(function (t) {
-      clickKey(t, function () {                     // Enter/Space too
+      t.addEventListener("click", function () {
         playFromEl(t);
       });
     });
@@ -4203,46 +4192,51 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
   // ---- shared modal behaviour ----------------------------------------------
   // Three overlays cover the whole screen: the image lightbox, the video player
-  // and the catalog viewer. Each must announce itself as a dialog, take focus,
-  // keep Tab inside, stop the page behind from scrolling, and hand focus back to
-  // whatever opened it. One implementation so they can't drift apart.
-  var _modalReturn = null;
-  function modalOpen(ov, label, focusEl) {
+  // and the catalog viewer. Each is a native <dialog> opened with showModal(), so
+  // the browser makes the page behind it inert, keeps Tab inside, and closes it on
+  // Escape or Android's Back. One implementation so they can't drift apart.
+  var _modalReturn = null, _modalY = 0;
+  // onClose: what to run when the browser (not our own code) closes the dialog.
+  function modalOpen(ov, label, focusEl, onClose) {
     if (!ov) return;
-    ov.setAttribute("role", "dialog");
-    ov.setAttribute("aria-modal", "true");
     if (label) ov.setAttribute("aria-label", label);
-    _modalReturn = document.activeElement;
-    document.body.style.overflow = "hidden";
+    if (!ov.open) { _modalReturn = document.activeElement; _modalY = window.scrollY; }
+    ov.__onClose = onClose || null;
+    if (!ov.__bound) {
+      ov.__bound = true;
+      ov.addEventListener("close", function () {
+        // "close" arrives late: ignore it if we closed it, or it is open again.
+        var f = ov.__onClose; if (!ov.open && f) f();
+      });
+    }
+    if (!ov.open) { if (ov.showModal) ov.showModal(); else ov.setAttribute("open", ""); }
+    // Everything outside the dialog is inert, so its messages have to be inside.
+    ov.appendChild($("#toast"));
     if (focusEl && focusEl.focus) focusEl.focus();
   }
-  function modalClose() {
-    document.body.style.overflow = "";
+  function modalClose(ov) {
+    if (ov) {
+      ov.__onClose = null;
+      document.body.appendChild($("#toast"));
+      if (ov.open) { if (ov.close) ov.close(); else ov.removeAttribute("open"); }
+      if (ov.id !== "lightbox") ov.remove();
+    }
+    // Safari can still scroll the page behind an open dialog.
+    if (Math.abs(window.scrollY - _modalY) > 1) jumpTo(_modalY);
     var back = _modalReturn; _modalReturn = null;
     // The opener may have been re-rendered away while the overlay was up (a deep
     // link re-renders the page, THEN opens the viewer), so focusing a detached
     // node would silently drop focus to <body>. Fall back to something real.
     // <body> is "focusable" and always in the document — treat it as missing.
-    if (back && back !== document.body && back.focus && document.contains(back)) { back.focus(); return; }
+    if (back && back !== document.body && back.focus && document.contains(back)) { back.focus({ preventScroll: true }); return; }
     var opened = _catOpened && $('.cat-card[data-cur="' + _catOpened + '"] .cat-cover');
     var fallback = opened || $(".cat-cover[data-catopen]") || $("#search") || $("#home-link");
-    if (fallback && fallback.focus) fallback.focus();
+    if (fallback && fallback.focus) fallback.focus({ preventScroll: true });
   }
   // The overlay currently on top, if any.
   function openModalEl() {
     return document.getElementById("vlb") || document.getElementById("catlb") ||
       (lbOpen() ? document.getElementById("lightbox") : null);
-  }
-  // Keep Tab inside whichever overlay is open.
-  function modalTrap(e) {
-    if (e.key !== "Tab") return;
-    var ov = openModalEl(); if (!ov) return;
-    var f = $$("button, a[href], input, select, textarea, [tabindex]", ov)
-      .filter(function (el) { return el.offsetParent !== null && !el.disabled && el.getAttribute("tabindex") !== "-1"; });
-    if (!f.length) return;
-    var first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
   // ---- lightbox / asset viewer ---------------------------------------------
@@ -4254,7 +4248,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     var ov = $("#lightbox");
     var was = lbOpen();
     ov.classList.add("open");
-    modalOpen(ov, tr("Asset preview"), $("#lb-close"));
+    modalOpen(ov, tr("Asset preview"), $("#lb-close"), closeLightbox);
     if (!was) overlayPush();
   }
   function lbCurrent() { return lbItems[lbIdx] || {}; }
@@ -4300,7 +4294,7 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     $("#lightbox").classList.remove("open");
     $("#lightbox img").src = "";
     lbItems = [];
-    modalClose();   // restores scroll + returns focus to the thumbnail that opened it
+    modalClose($("#lightbox"));   // returns focus to the thumbnail that opened it
   }
   function lbOpen() { return $("#lightbox").classList.contains("open"); }
 
@@ -4397,10 +4391,20 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       navLibrary();
       var r = $("#resources"); if (r) { r.scrollIntoView({ behavior: smooth(), block: "start" }); focusEl($("h2", r)); }
     });
+    // Moves focus only: "#main" in the address bar would be read as a route.
+    var skip = $("#skip-link");
+    if (skip) skip.addEventListener("click", function (e) {
+      e.preventDefault();
+      var h = $$("main h1").filter(function (x) { return x.offsetParent !== null; })[0];
+      focusEl(h);
+      if (h) h.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
     var homeLink = $("#home-link");
     if (homeLink) {
-      homeLink.addEventListener("click", navLibrary);
-      homeLink.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navLibrary(); } });
+      homeLink.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab / window
+        e.preventDefault(); navLibrary();
+      });
     }
 
     // NOTE: no brand toggle or type-filter chips — this is a single-brand portal
@@ -4495,6 +4499,9 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
       }, 120);
     });
     searchEl.addEventListener("keydown", function (e) {
+      // Enter / Escape that belong to a Japanese, Chinese or Korean input method
+      // confirm or cancel the word being typed; Safari reports them as 229.
+      if (e.isComposing || e.keyCode === 229) return;
       // Enter must act on the CURRENT query, so flush any pending render first —
       // openTopResult() reads _lastSearch, which only renderSearch() refreshes.
       if (e.key === "Enter") { hideSuggest(); if (state.query) { flushSearch(); searchEl.blur(); openTopResult(); } }
@@ -4557,12 +4564,6 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
 
     // keyboard shortcuts
     document.addEventListener("keydown", function (e) {
-      modalTrap(e);
-      if (e.key === "Escape") {
-        if ($("#vlb")) { closeVideoModal(); return; }
-        if (lbOpen()) { closeLightbox(); return; }
-        return;
-      }
       if (lbOpen()) {
         if (e.key === "ArrowLeft") lbStep(-1);
         else if (e.key === "ArrowRight") lbStep(1);
@@ -4632,10 +4633,8 @@ var FACET_ORDER = ["Photos", "Lifestyle", "Logos", "Packaging", "Videos", "Catal
     el.classList.add("page-anim");
   }
   var DEFAULT_TITLE = "Stündenglass Brand Assets Portal";
-  // The tab title, and the page's one (visually hidden) h1.
   function setTitle(t) {
     document.title = t ? t + " — " + DEFAULT_TITLE : DEFAULT_TITLE;
-    var h = $("#page-h1"); if (h) h.textContent = t || DEFAULT_TITLE;
   }
 
   document.addEventListener("DOMContentLoaded", init);

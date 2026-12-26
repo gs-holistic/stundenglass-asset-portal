@@ -88,7 +88,7 @@ const CSS = `*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,-apple-sy
 header{border-bottom:1px solid #e8e8e1}header a{display:inline-block;padding:16px 0;font-weight:600;text-decoration:none}
 header>div,main{max-width:760px;margin:0 auto;padding:0 20px}main{padding-bottom:64px}
 h1{font-size:30px;line-height:1.2;margin:32px 0 8px}h2{font-size:19px;margin:36px 0 8px}
-a{color:inherit}ul{padding-left:20px;margin:8px 0}li{padding:3px 0}.meta{color:#5c5c57;margin:0 0 20px}
+a{color:inherit}ul{padding-left:20px;margin:8px 0}li{padding:1px 0}li a{display:inline-block;min-height:24px;padding:2px 0}.meta{color:#5c5c57;margin:0 0 20px}
 img{display:block;width:100%;max-width:320px;height:auto;margin:0 0 20px}
 .btn{display:inline-block;background:#000;color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:600}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #e8e8e1;vertical-align:top}td+td{white-space:nowrap}`;

@@ -220,6 +220,7 @@ window.PORTAL_I18N.da = {
   "Clear": "Ryd",
   "Clear Glass": "Klart glas",
   "Clear all": "Ryd alt",
+  "Skip to content": "Gå til indhold",
   "Clear search": "Ryd søgning",
   "Click a preview to enlarge it.": "Klik på en forhåndsvisning for at forstørre den.",
   "Click a video to watch it, and download it or open it on YouTube where available.": "Klik på en video for at se den, og download den eller åbn den på YouTube, hvor det er muligt.",

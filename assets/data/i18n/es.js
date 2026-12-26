@@ -208,6 +208,7 @@ window.PORTAL_I18N.es = {
   "Clear": "Borrar",
   "Clear Glass": "Vidrio transparente",
   "Clear all": "Borrar todo",
+  "Skip to content": "Saltar al contenido",
   "Clear search": "Borrar la búsqueda",
   "Click a preview to enlarge it.": "Haga clic en una vista previa para ampliarla.",
   "Click a video to watch it, and download it or open it on YouTube where available.": "Haga clic en un video para verlo y descargarlo o abrirlo en YouTube cuando esté disponible.",

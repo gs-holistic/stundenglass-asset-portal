@@ -222,6 +222,7 @@ window.PORTAL_I18N.pl = {
   "Clear": "Wyczyść",
   "Clear Glass": "Szkło przezroczyste",
   "Clear all": "Wyczyść wszystko",
+  "Skip to content": "Przejdź do treści",
   "Clear search": "Wyczyść wyszukiwanie",
   "Click a preview to enlarge it.": "Kliknij podgląd, aby go powiększyć.",
   "Click a video to watch it, and download it or open it on YouTube where available.": "Kliknij film, aby go obejrzeć, a następnie pobierz go lub otwórz w serwisie YouTube, jeśli to możliwe.",

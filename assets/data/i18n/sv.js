@@ -220,6 +220,7 @@ window.PORTAL_I18N.sv = {
   "Clear": "Rensa",
   "Clear Glass": "Klart glas",
   "Clear all": "Rensa allt",
+  "Skip to content": "Hoppa till innehållet",
   "Clear search": "Rensa sökningen",
   "Click a preview to enlarge it.": "Klicka på en förhandsvisning för att förstora den.",
   "Click a video to watch it, and download it or open it on YouTube where available.": "Klicka på en video för att titta på den, och ladda ner den eller öppna den på YouTube där det går.",

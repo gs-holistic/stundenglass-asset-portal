@@ -208,6 +208,7 @@ window.PORTAL_I18N.fr = {
   "Clear": "Effacer",
   "Clear Glass": "Verre transparent",
   "Clear all": "Tout effacer",
+  "Skip to content": "Aller au contenu",
   "Clear search": "Effacer la recherche",
   "Click a preview to enlarge it.": "Cliquez sur un aperçu pour l’agrandir.",
   "Click a video to watch it, and download it or open it on YouTube where available.": "Cliquez sur une vidéo pour la regarder, puis téléchargez-la ou ouvrez-la sur YouTube lorsque c’est possible.",
