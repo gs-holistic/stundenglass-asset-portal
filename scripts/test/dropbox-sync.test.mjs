@@ -302,7 +302,7 @@ test("the real published data survives a no-change run byte for byte", (t) => {
   const exp = lines("window.PORTAL_SYNCED = " + JSON.stringify(want, null, 2) + ";\n"), diff = exp.flatMap((l, i) => l === got[i] ? [] : [`${i + 1}: ${l} -> ${got[i]}`]);
   assert.ok(!diff.length && got.length === exp.length, `synced.js differs on ${diff.length} line(s):\n` + diff.slice(0, 20).join("\n"));
   const kept = new Set(JSON.stringify(want).match(/assets\/synced\/[^"]+/g));
-  for (const line of s.git("diff", "--name-status", "origin/main~" + (s.git("rev-list", "--count", "HEAD") - 1), "HEAD").split("\n")) {
+  for (const line of s.git("diff", "--name-status", "origin/main~" + (s.git("rev-list", "--count", "HEAD") - 1), "HEAD").split("\n").filter(Boolean)) {   // no lines when the data was already in sync
     const [how, file] = line.split("\t");
     if (file === "assets/data/synced.js" || file.endsWith("_links.json")) assert.equal(how, "M", line);
     else assert.ok(how === "D" && !kept.has(file), "unexpected change: " + line);
