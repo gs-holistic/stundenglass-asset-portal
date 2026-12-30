@@ -78,15 +78,16 @@ window.PORTAL_I18N.pl = {
      "Zestaw narzędzi montażowych"
     ]
    },
-   "description": "Nowy Stündenglass Gravity Infuser w kultowych czarno-żółtych barwach Wiza Khalify. System grawitacyjny 360° najnowszej generacji jest lżejszy i smuklejszy, a dzięki wypieraniu wody z wbudowaną perkolacją zapewnia stale płynne, chłodne wdechy – całkowicie bezdotykowo i bez wysiłku przy każdym obrocie.",
+   "description": "Zupełnie nowy Stündenglass Gravity Infuser w kultowych barwach Wiza Khalify: czerni i żółci. System grawitacyjny 360° najnowszej generacji jest lżejszy i smuklejszy, a dzięki wypieraniu wody z wbudowaną perkolacją zapewnia stale płynne, chłodne wdechy – całkowicie bezdotykowo i bez wysiłku przy każdym obrocie.",
    "fullDescription": [
-    "Stündenglass i Wiz Khalifa znów łączą siły przy nowym Stündenglass Gravity Infuser, wykończonym w kultowych czarno-żółtych barwach, które stały się znakiem rozpoznawczym Wiza.",
+    "Oto zupełnie nowy Stündenglass w kultowych barwach Wiza Khalify: czerni i żółci. Stündenglass i Wiz Khalifa znów łączą siły przy Gravity Infuser najnowszej generacji.",
+    "Ten wygląd to cały Wiz: czarne wzorzyste wykończenie, jaskrawożółty ustnik, żółte rozbryzgi na podstawie, logo KK na samym środku i kule z przydymionego szkła.",
     "Grawitacyjna fajka wodna najnowszej generacji z systemem infuzyjnym, obracana o 360°, jest lżejsza i smuklejsza niż kiedykolwiek. System grawitacyjny wykorzystuje wypieranie wody z wbudowaną perkolacją, zapewniając stale płynne, chłodne wdechy – całkowicie bezdotykowo i bez wysiłku przy każdym obrocie.",
     "Co nowego: lżejsza i smuklejsza konstrukcja; łatwiejsze czyszczenie niż w poprzednich generacjach; uniwersalny adapter 14 mm do suszu i koncentratów; wbudowany NFC do weryfikacji autentyczności i rejestracji produktu; zgodność z większością dotychczasowych akcesoriów Stündenglass.",
     "Wielofunkcyjny z założenia: używaj go jako fajki wodnej, łącz z misami do suszu, korzystaj ze zbiorników na koncentraty lub odkrywaj zastosowania kulinarne – koktajle i dania aromatyzowane dymem."
    ],
    "highlights": [
-    "Współpraca Khalifa x Stündenglass w kultowych czarno-żółtych barwach Wiza",
+    "Zupełnie nowy Stündenglass w kultowych barwach Wiza Khalify, czerni i żółci",
     "Gravity Infuser najnowszej generacji – lżejsza, smuklejsza konstrukcja",
     "System grawitacyjny 360° – płynne, równomierne wdechy",
     "Filtracja z perkolacją – schłodzone wodą, czyste wdechy",

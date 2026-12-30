@@ -76,15 +76,16 @@ window.PORTAL_I18N.pt = {
      "Kit de ferramentas de montagem"
     ]
    },
-   "description": "O novo Stündenglass Gravity Infuser, com acabamento no icônico preto e amarelo de Wiz Khalifa. O sistema de gravidade 360° de última geração é mais leve e enxuto e usa o deslocamento da água com percolação integrada para tragadas sempre suaves e resfriadas — totalmente sem contato e sem esforço a cada rotação.",
+   "description": "O novíssimo Stündenglass Gravity Infuser nas cores icônicas de Wiz Khalifa: preto e amarelo. O sistema de gravidade 360° de última geração é mais leve e enxuto e usa o deslocamento da água com percolação integrada para tragadas sempre suaves e resfriadas — totalmente sem contato e sem esforço a cada rotação.",
    "fullDescription": [
-    "A Stündenglass e Wiz Khalifa se reencontram no novo Stündenglass Gravity Infuser, com acabamento no icônico preto e amarelo que Wiz tornou sua marca.",
+    "Conheça o novíssimo Stündenglass nas cores icônicas de Wiz Khalifa: preto e amarelo. A Stündenglass e Wiz Khalifa se reencontram no Gravity Infuser de última geração.",
+    "O visual é puro Wiz: acabamento preto estampado, piteira amarelo vivo, respingos amarelos na base, o logo KK bem no centro e globos de vidro fumê.",
     "O narguilé e sistema de infusão por gravidade 360° de última geração está mais leve e enxuto do que nunca. Seu sistema de gravidade usa o deslocamento da água com percolação integrada para entregar tragadas sempre suaves e resfriadas — totalmente sem contato e sem esforço a cada rotação.",
     "O que há de novo: design mais leve e enxuto; limpeza mais fácil do que nas gerações anteriores; adaptador universal de 14 mm compatível com materiais secos e concentrados; NFC integrado para autenticação e registro do produto; e compatibilidade com a maioria dos acessórios Stündenglass já existentes.",
     "Multiuso por design: use como narguilé, combine com bowls para materiais secos, utilize tanques de concentrado ou explore aplicações culinárias para coquetéis e pratos com infusão de fumaça."
    ],
    "highlights": [
-    "Colaboração Khalifa x Stündenglass no icônico preto e amarelo de Wiz",
+    "O novíssimo Stündenglass nas cores icônicas de Wiz Khalifa, preto e amarelo",
     "Gravity Infuser de última geração — design mais leve e enxuto",
     "Sistema de gravidade 360° — tragadas suaves e consistentes",
     "Filtragem por percolação — fumaça resfriada pela água, tragadas limpas",

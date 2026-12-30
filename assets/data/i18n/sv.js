@@ -76,15 +76,16 @@ window.PORTAL_I18N.sv = {
      "Monteringsverktyg"
     ]
    },
-   "description": "Nya Stündenglass Gravity Infuser i Wiz Khalifas ikoniska svarta och gula färger. Den senaste generationens 360°-gravitationssystem är lättare och mer strömlinjeformat och använder vattenförträngning med inbyggd perkolation för jämnt mjuka, svala bloss – helt kontaktfritt och utan ansträngning vid varje rotation.",
+   "description": "Helt nya Stündenglass Gravity Infuser i Wiz Khalifas ikoniska färger: svart och gult. Den senaste generationens 360°-gravitationssystem är lättare och mer strömlinjeformat och använder vattenförträngning med inbyggd perkolation för jämnt mjuka, svala bloss – helt kontaktfritt och utan ansträngning vid varje rotation.",
    "fullDescription": [
-    "Stündenglass och Wiz Khalifa återförenas kring nya Stündenglass Gravity Infuser, i de ikoniska svarta och gula färger som Wiz har gjort till sina egna.",
+    "Här är helt nya Stündenglass i Wiz Khalifas ikoniska färger: svart och gult. Stündenglass och Wiz Khalifa återförenas kring den senaste generationens Gravity Infuser.",
+    "Utseendet är helt och hållet Wiz: en mönstrad svart finish, ett klargult munstycke, gula färgstänk på basen, KK-logotypen mitt fram och glober av rökfärgat glas.",
     "Den senaste generationens 360°-gravitationsvattenpipa med infusionssystem är lättare och mer strömlinjeformad än någonsin. Gravitationssystemet använder vattenförträngning med inbyggd perkolation för att ge jämnt mjuka, svala bloss – helt kontaktfritt och utan ansträngning vid varje rotation.",
     "Nyheter: en lättare och mer strömlinjeformad design, enklare rengöring än tidigare generationer, en universell 14 mm-adapter för torrt material och koncentrat, inbyggd NFC för äkthetskontroll och produktregistrering samt kompatibilitet med de flesta befintliga Stündenglass-tillbehör.",
     "Mångsidig från början: använd den som vattenpipa, kombinera den med skålar för torrt material, kör koncentrattankar eller utforska matlagning med rökinfuserade cocktails och rätter."
    ],
    "highlights": [
-    "Samarbetet Khalifa x Stündenglass i Wiz ikoniska svarta och gula färger",
+    "Helt nya Stündenglass i Wiz Khalifas ikoniska färger, svart och gult",
     "Senaste generationens Gravity Infuser – lättare, mer strömlinjeformad design",
     "360°-gravitationssystem – mjuka, jämna bloss",
     "Perkolerad filtrering – vattenkylda, rena bloss",

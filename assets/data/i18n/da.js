@@ -76,15 +76,16 @@ window.PORTAL_I18N.da = {
      "Monteringsværktøj"
     ]
    },
-   "description": "Den nye Stündenglass Gravity Infuser i Wiz Khalifas ikoniske sorte og gule farver. Den nyeste generation af 360°-gravitationssystemet er lettere og mere strømlinet og bruger vandfortrængning med indbygget perkolation til konstant bløde, kølige hiv – helt berøringsfrit og ubesværet ved hver rotation.",
+   "description": "Den helt nye Stündenglass Gravity Infuser i Wiz Khalifas ikoniske farver: sort og gul. Den nyeste generation af 360°-gravitationssystemet er lettere og mere strømlinet og bruger vandfortrængning med indbygget perkolation til konstant bløde, kølige hiv – helt berøringsfrit og ubesværet ved hver rotation.",
    "fullDescription": [
-    "Stündenglass og Wiz Khalifa er sammen igen om den nye Stündenglass Gravity Infuser i de ikoniske sorte og gule farver, som Wiz har gjort til sine egne.",
+    "Mød den helt nye Stündenglass i Wiz Khalifas ikoniske farver: sort og gul. Stündenglass og Wiz Khalifa er sammen igen om den nyeste generation af Gravity Infuser.",
+    "Looket er helt igennem Wiz: en mønstret sort finish, et knaldgult mundstykke, gule stænk på basen, KK-logoet midt på fronten og kugler af røgfarvet glas.",
     "Den nyeste generation af 360°-gravitationsvandpiben med infusionssystem er lettere og mere strømlinet end nogensinde. Gravitationssystemet bruger vandfortrængning med indbygget perkolation til at give konstant bløde, kølige hiv – helt berøringsfrit og ubesværet ved hver rotation.",
     "Nyheder: et lettere og mere strømlinet design, nemmere rengøring end tidligere generationer, en universel 14 mm-adapter til tørt materiale og koncentrater, indbygget NFC til ægthedsbekræftelse og produktregistrering samt kompatibilitet med det meste eksisterende Stündenglass-tilbehør.",
     "Alsidig fra starten: brug den som vandpibe, kombinér den med skåle til tørt materiale, kør koncentrattanke, eller udforsk madlavning med røginfunderede cocktails og retter."
    ],
    "highlights": [
-    "Samarbejdet Khalifa x Stündenglass i Wiz’ ikoniske sorte og gule farver",
+    "Den helt nye Stündenglass i Wiz Khalifas ikoniske farver, sort og gul",
     "Nyeste generation af Gravity Infuser – lettere, mere strømlinet design",
     "360°-gravitationssystem – bløde, jævne hiv",
     "Perkoleret filtrering – vandkølede, rene hiv",

@@ -76,15 +76,16 @@ window.PORTAL_I18N.fr = {
      "Kit d’outils de montage"
     ]
    },
-   "description": "Le nouveau Stündenglass Gravity Infuser, dans l’emblématique finition noir et jaune de Wiz Khalifa. Le système gravitationnel à 360° de dernière génération est plus léger et plus épuré ; il utilise le déplacement d’eau avec percolation intégrée pour des inhalations toujours douces et rafraîchies — entièrement sans contact et sans effort à chaque rotation.",
+   "description": "Le tout nouveau Stündenglass Gravity Infuser aux couleurs emblématiques de Wiz Khalifa : noir et jaune. Le système gravitationnel à 360° de dernière génération est plus léger et plus épuré ; il utilise le déplacement d’eau avec percolation intégrée pour des inhalations toujours douces et rafraîchies — entièrement sans contact et sans effort à chaque rotation.",
    "fullDescription": [
-    "Stündenglass et Wiz Khalifa se retrouvent pour le nouveau Stündenglass Gravity Infuser, dans l’emblématique finition noir et jaune que Wiz a faite sienne.",
+    "Voici le tout nouveau Stündenglass aux couleurs emblématiques de Wiz Khalifa : noir et jaune. Stündenglass et Wiz Khalifa se retrouvent autour du Gravity Infuser de dernière génération.",
+    "Un look 100 % Wiz : une finition noire à motifs, un embout jaune vif, des éclaboussures jaunes sur la base, le logo KK bien au centre et des globes en verre fumé.",
     "Le système de narguilé et d’infusion gravitationnel à 360° de dernière génération est plus léger et plus épuré que jamais. Son système gravitationnel utilise le déplacement d’eau avec percolation intégrée afin d’offrir des inhalations toujours douces et rafraîchies — entièrement sans contact et sans effort à chaque rotation.",
     "Les nouveautés : un design plus léger et plus épuré ; un nettoyage plus facile que sur les générations précédentes ; un adaptateur universel 14 mm compatible avec les matières sèches et les concentrés ; un NFC intégré pour l’authentification et l’enregistrement du produit ; et la compatibilité avec la plupart des accessoires Stündenglass existants.",
     "Polyvalent par conception : utilisez-le comme narguilé, associez-le à des foyers pour matière sèche, montez des réservoirs à concentrés ou explorez des applications culinaires pour des cocktails et des plats infusés à la fumée."
    ],
    "highlights": [
-    "Collaboration Khalifa x Stündenglass dans l’emblématique noir et jaune de Wiz",
+    "Le tout nouveau Stündenglass aux couleurs emblématiques de Wiz Khalifa, noir et jaune",
     "Gravity Infuser de dernière génération — un design plus léger et plus épuré",
     "Système gravitationnel à 360° — des inhalations douces et régulières",
     "Filtration à percolation — des bouffées propres, refroidies à l’eau",

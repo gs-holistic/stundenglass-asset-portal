@@ -76,15 +76,16 @@ window.PORTAL_I18N.de = {
      "Montage-Werkzeugset"
     ]
    },
-   "description": "Der neue Stündenglass Gravity Infuser im ikonischen Schwarz-Gelb von Wiz Khalifa. Das 360°-Gravity-System der neuesten Generation ist leichter und schlanker und nutzt Wasserverdrängung mit integrierter Perkolation für gleichbleibend weiche, gekühlte Züge — vollständig kontaktlos und mühelos bei jeder Rotation.",
+   "description": "Der brandneue Stündenglass Gravity Infuser in den ikonischen Farben von Wiz Khalifa: Schwarz und Gelb. Das 360°-Gravity-System der neuesten Generation ist leichter und schlanker und nutzt Wasserverdrängung mit integrierter Perkolation für gleichbleibend weiche, gekühlte Züge — vollständig kontaktlos und mühelos bei jeder Rotation.",
    "fullDescription": [
-    "Stündenglass und Wiz Khalifa kommen für den neuen Stündenglass Gravity Infuser erneut zusammen — im ikonischen Schwarz-Gelb, das Wiz zu seinem Markenzeichen gemacht hat.",
+    "Das ist der brandneue Stündenglass in den ikonischen Farben von Wiz Khalifa: Schwarz und Gelb. Stündenglass und Wiz Khalifa kommen für den Gravity Infuser der neuesten Generation erneut zusammen.",
+    "Der Look ist ganz Wiz: ein gemustertes schwarzes Finish, ein leuchtend gelbes Mundstück, gelbe Farbspritzer auf dem Standfuß, das KK-Logo vorn in der Mitte und Kugeln aus Rauchglas.",
     "Die 360°-Gravity-Hookah der neuesten Generation mit Infusionssystem ist leichter und schlanker als je zuvor. Ihr Gravity-System nutzt Wasserverdrängung mit integrierter Perkolation und liefert so gleichbleibend weiche, gekühlte Züge — vollständig kontaktlos und mühelos bei jeder Rotation.",
     "Das ist neu: ein leichteres, schlankeres Design; einfachere Reinigung als bei früheren Generationen; ein universeller 14-mm-Adapter, kompatibel mit trockenen Materialien und Konzentraten; integriertes NFC zur Authentifizierung und Produktregistrierung; sowie Kompatibilität mit den meisten vorhandenen Stündenglass-Zubehörteilen.",
     "Vielseitig konzipiert: Nutzen Sie ihn als Hookah, kombinieren Sie ihn mit Köpfen für trockenes Material, betreiben Sie Konzentrat-Tanks oder erschließen Sie kulinarische Anwendungen für rauchinfundierte Cocktails und Gerichte."
    ],
    "highlights": [
-    "Kollaboration Khalifa x Stündenglass im ikonischen Schwarz-Gelb von Wiz",
+    "Brandneuer Stündenglass in den ikonischen Farben von Wiz Khalifa, Schwarz und Gelb",
     "Gravity Infuser der neuesten Generation — leichteres, schlankeres Design",
     "360°-Gravity-System — weiche, gleichmäßige Züge",
     "Perkolierte Filtration — wassergekühlte, saubere Züge",

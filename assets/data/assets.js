@@ -349,9 +349,9 @@ var PRODUCT_INFO = {
 };
 
 PRODUCT_INFO["Khalifa Gravity Infuser"] = {
-  description: "The new Stündenglass Gravity Infuser, finished in Wiz Khalifa’s iconic black and yellow. The latest-generation 360° gravity system is lighter and more streamlined, using water displacement with built-in percolation for consistently smooth, cooled draws — completely contactless and effortless with every rotation.",
+  description: "The all-new Stündenglass Gravity Infuser in the iconic Wiz Khalifa colors: black and yellow. The latest-generation 360° gravity system is lighter and more streamlined, using water displacement with built-in percolation for consistently smooth, cooled draws — completely contactless and effortless with every rotation.",
   highlights: [
-    "Khalifa x Stündenglass collaboration in Wiz’s iconic black and yellow",
+    "All-new Stündenglass in the iconic Wiz Khalifa colors, black and yellow",
     "Latest-generation Gravity Infuser — lighter, more streamlined design",
     "360° gravity system — smooth, consistent draws",
     "Percolated filtration — water-cooled, clean hits",
@@ -493,7 +493,8 @@ var PRODUCT_DESCRIPTION = {
     "The device operates through kinetic motion activation via cascading water displacement, opposing airflow technology, and the natural force of gravity, using borosilicate glass globes and aircraft-grade anodized aluminum.",
   ],
   "Khalifa Gravity Infuser": [
-    "Stündenglass and Wiz Khalifa reunite on the new Stündenglass Gravity Infuser, finished in the iconic black and yellow that Wiz has made his own.",
+    "Meet the all-new Stündenglass in the iconic Wiz Khalifa colors: black and yellow. Stündenglass and Wiz Khalifa reunite on the latest-generation Gravity Infuser.",
+    "The look is all Wiz: a patterned black finish, a bright yellow mouthpiece, yellow splatter across the base, the KK logo front and center, and smoked glass globes.",
     "The latest-generation 360° gravity hookah & infusion system is lighter and more streamlined than ever. Its gravity system uses water displacement with built-in percolation to provide consistently smooth, cooled draws — completely contactless and effortless with every rotation.",
     "What’s new: a lighter, more streamlined design; easier cleaning than previous generations; a universal 14mm adapter compatible with dry materials and concentrates; built-in NFC for authentication and product registration; and compatibility with most existing Stündenglass accessories.",
     "Multi-purpose by design: use it as a hookah, pair it with dry-material bowls, run concentrate tanks, or explore culinary applications for smoke-infused cocktails and dishes.",

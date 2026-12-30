@@ -76,15 +76,16 @@ window.PORTAL_I18N.es = {
      "Kit de herramientas de montaje"
     ]
    },
-   "description": "El nuevo Stündenglass Gravity Infuser, acabado en el icónico negro y amarillo de Wiz Khalifa. El sistema de gravedad de 360° de última generación es más ligero y estilizado, y utiliza el desplazamiento de agua con percolación integrada para ofrecer caladas suaves y frías de manera constante — totalmente sin contacto y sin esfuerzo en cada rotación.",
+   "description": "El nuevo Stündenglass Gravity Infuser en los icónicos colores de Wiz Khalifa: negro y amarillo. El sistema de gravedad de 360° de última generación es más ligero y estilizado, y utiliza el desplazamiento de agua con percolación integrada para ofrecer caladas suaves y frías de manera constante — totalmente sin contacto y sin esfuerzo en cada rotación.",
    "fullDescription": [
-    "Stündenglass y Wiz Khalifa vuelven a unirse en el nuevo Stündenglass Gravity Infuser, acabado en el icónico negro y amarillo que Wiz ha hecho suyo.",
+    "Este es el nuevo Stündenglass en los icónicos colores de Wiz Khalifa: negro y amarillo. Stündenglass y Wiz Khalifa vuelven a unirse en el Gravity Infuser de última generación.",
+    "El estilo es puro Wiz: un acabado negro con estampado, una boquilla amarillo brillante, salpicaduras amarillas en la base, el logotipo KK en el centro y globos de vidrio ahumado.",
     "El sistema de hookah e infusión por gravedad de 360° de última generación es más ligero y estilizado que nunca. Su sistema de gravedad utiliza el desplazamiento de agua con percolación integrada para ofrecer caladas suaves y frías de manera constante — totalmente sin contacto y sin esfuerzo en cada rotación.",
     "Novedades: un diseño más ligero y estilizado; una limpieza más fácil que en generaciones anteriores; un adaptador universal de 14 mm compatible con materiales secos y concentrados; NFC integrado para la autenticación y el registro del producto; y compatibilidad con la mayoría de los accesorios Stündenglass existentes.",
     "Multiusos por diseño: úselo como hookah, combínelo con bowls para material seco, utilice tanques de concentrado o explore aplicaciones culinarias para cócteles y platos infusionados con humo."
    ],
    "highlights": [
-    "Colaboración Khalifa x Stündenglass en el icónico negro y amarillo de Wiz",
+    "El nuevo Stündenglass en los icónicos colores de Wiz Khalifa, negro y amarillo",
     "Gravity Infuser de última generación — diseño más ligero y estilizado",
     "Sistema de gravedad de 360° — caladas suaves y constantes",
     "Filtración percolada — caladas limpias y enfriadas con agua",
