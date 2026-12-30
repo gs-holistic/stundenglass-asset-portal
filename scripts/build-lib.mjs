@@ -31,7 +31,7 @@ export function slugify(s) {
     .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-export const fullName = (p) => (/^Stündenglass/.test(p.name) ? p.name : "Stündenglass " + p.name);
+export const fullName = (p) => p.title || (/^Stündenglass/.test(p.name) ? p.name : "Stündenglass " + p.name);
 export const clean = (s) => !!s && !INTERNAL.test(s) && !TERMS.test(s);
 // Drop whole sentences that state warranty terms or prices.
 export const withoutTerms = (s) => String(s).split(/(?<=[.!?])\s+/).filter((x) => !TERMS.test(x)).join(" ");

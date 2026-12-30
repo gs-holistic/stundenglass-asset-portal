@@ -99,6 +99,7 @@ window.PORTAL_BRANDS = {
 window.PORTAL_CURRENT = {
   stundenglass: [
     "Gravity Infusers",
+    "Khalifa Gravity Infuser",
     "Kompact Gravity Infusers",
     "Classic Gravity Infusers",
     "Modül",
@@ -115,9 +116,8 @@ window.PORTAL_PRODUCTS = [
     cover: "assets/img/covers/gravity-infusers.webp",
     added: "2026-07-09",
     oneSheet: "",
-    /* PRE-LAUNCH: the Dropbox folder also holds the unreleased Khalifa unit.
-       Keep it off this listed page (and out of search and counts) until launch,
-       then delete this line. See the unlisted Khalifa Gravity Infuser below. */
+    /* The Khalifa folder inside this Dropbox folder has its own product page
+       below, so keep it off this one: no duplicate files in search or counts. */
     hiddenFolders: ["Khalifa V3"],
     folders: {},   // real folders + thumbnails come from synced.js (Dropbox sync)
   },
@@ -156,13 +156,9 @@ window.PORTAL_PRODUCTS = [
     folders: {},
   },
   {
-    /* PRE-LAUNCH: unlisted — no home card, nav, search or counts; the page opens
-       only from its direct link (#stundenglass/khalifa-gravity-infuser), for
-       sending to accounts ahead of launch. At launch: delete `unlisted`, add the
-       name to PORTAL_CURRENT above, and delete `hiddenFolders` on Gravity Infusers. */
+    /* Listed since 2026-12-30; before that it was `unlisted: true` (direct link only). */
     name: "Khalifa Gravity Infuser", brand: "stundenglass", category: "Gravity", type: "Gravity Infuser",
     title: "Khalifa x Stündenglass Gravity Infuser",
-    unlisted: true,
     added: "2026-12-04",
     oneSheet: "",
     folders: {},
@@ -386,7 +382,7 @@ var REGION_MSRP = {
   "Kompact Gravity Infusers": { US: 599.95, CA: 701.95, EU: 599.95 },
   "Classic Gravity Infusers": { US: 599.95, CA: 701.95, EU: 599.95 },
   "Modül":                    { US: 449.95, CA: 599.95, EU: 449.95 },
-  // Pre-launch: US MSRP from the master SKU list; CA/EU show "Pricing announced
+  // US MSRP from the master SKU list; CA/EU show "Pricing announced
   // at launch" (msrpPending) until they're on those price lists.
   "Khalifa Gravity Infuser":  { US: 499.95 },
 };
@@ -841,6 +837,7 @@ window.PORTAL_INSTORE_GENERAL = (function () {
 (function () {
   var LABELS = {
     "Gravity Infusers": "Gravity Infuser",
+    "Khalifa Gravity Infuser": "Gravity Infuser",
     "Kompact Gravity Infusers": "Compact Infuser",
     "Classic Gravity Infusers": "Classic Infuser",
     "Modül": "Modular System",

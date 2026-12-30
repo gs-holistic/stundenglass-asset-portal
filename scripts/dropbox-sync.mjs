@@ -82,15 +82,13 @@ const PRODUCTS = [
   // color/edition → category → files. Full recursive `deep` mode is avoided here
   // because its extra list calls got throttled by Dropbox on big first passes.
   //
-  // PRE-LAUNCH: "Khalifa V3" also has its own unlisted product below, so keep it
-  // off this listed page. At launch, delete `hiddenFolders` from this line; the
-  // next sync publishes the folder with the same share links as before.
+  // "Khalifa V3" has its own product below, so keep it off this page (no
+  // duplicate files). `hiddenFolders` in assets.js does the same on the page.
   { name: "Gravity Infusers",         slug: "gravity-infusers",         hiddenFolders: ["Khalifa V3"], link: "https://www.dropbox.com/scl/fo/3j4un063pxgcbtl7yqq5z/ACmVjEjB25HyZTAucWfMCLk?rlkey=b620zqgmr0hxb5lbtazvd4qfk&dl=0" },
   { name: "Kompact Gravity Infusers", slug: "kompact-gravity-infusers", link: "https://www.dropbox.com/scl/fo/ao5gxkfe1rsfeupwxuosk/h?rlkey=ji0x0ttk1kth2s9yqyatd16sv&dl=0" },
   { name: "Classic Gravity Infusers", slug: "classic-gravity-infusers", link: "https://www.dropbox.com/scl/fo/zg2lt1b24hyg51akxtqyr/h?rlkey=umf2vggz3vro82dduczc419q1&dl=0" },
   { name: "Modül",                    slug: "modul",                    link: "https://www.dropbox.com/scl/fo/so2i8hzeo5p3ikqx1e1ej/h?rlkey=rb1vhopjo5qyoft8eqr7bgz0v&dl=0" },
-  // Pre-launch, UNLISTED (assets.js `unlisted: true`): page reachable by direct
-  // link only — no home card, nav or search until launch.
+  // The "Khalifa V3" folder inside Gravity Infusers, listed as its own product.
   { name: "Khalifa Gravity Infuser",  slug: "khalifa-gravity-infuser",  link: "https://www.dropbox.com/scl/fo/bsr0wh4x64sviar4zwtun/ANrIGkcyyJSi28JVjFVsORo?rlkey=luf0lbyp7q6ego5d8yi9snvkv&dl=0" },
   { name: "Accessories",              slug: "accessories",              link: "https://www.dropbox.com/scl/fo/97kd80esi1s6yo5e7u90y/AMxpq46IhGjSUzcOx3QuKIo?rlkey=s8y3isccrpry4980bw40ertir&dl=0" },
   {
