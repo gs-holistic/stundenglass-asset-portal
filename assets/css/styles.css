@@ -527,6 +527,8 @@ button.pkg-media { width: 100%; border: 0; padding: 0; font: inherit; }
 body { overflow-wrap: break-word; }
 h1, h2, h3, .logo-card-name, .fgroup-h, .folder-title, .locator-copy h2, .instore-count {
   hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+/* Product titles wrap between words, never inside one (Safari split "In-fuser"). */
+.detail-info h1 { hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; }
 /* Photo / Video Assets — large square folder cards that open inline, in labeled
    groups (Photos / Videos / Other / Colorways). An open card's panel spans the
    full row right under it; `dense` lets the cards that follow it in the markup
