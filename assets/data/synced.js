@@ -19450,6 +19450,190 @@ window.PORTAL_SYNCED = {
       ],
       "Lifestyle Photos": [
         {
+          "name": "_GSH9914",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/3ydq82iazdzo3znd5fg8s/_GSH9914.jpg?rlkey=09k5bzk9r6olsqaf01is4c96k&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/383ebdb2b03108682b582a4a5f4e8b0f72df0174040440e258aba85ed0c05f67.jpg",
+          "file": null
+        },
+        {
+          "name": "_GSH9917",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/vawyirbxt707m6cbcpfc6/_GSH9917.jpg?rlkey=ggrjpcs75gzko4tw8i4jxrtmo&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/f691e8a62f8585ca7e8c659eb17978fa1ebd500afb5fcb7c6a9bbd252c08645d.jpg",
+          "file": null
+        },
+        {
+          "name": "_GSH9934",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/z1jyya0964wkzmgdpfgbq/_GSH9934.jpg?rlkey=r08ladnbxrawr0vhtbljn0p8h&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/2d2b10449bcf252d61d48883d44e100e1434b2b7c69dee36510b278ec129ac22.jpg",
+          "file": null
+        },
+        {
+          "name": "_GSH9937",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/2hkq9qaisvvrwgkwezhh2/_GSH9937.jpg?rlkey=o50eqrs068oaguwa08v3wyoff&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/7510e08a23a353bbaa15fb4c5dad5cc92101cf14749bb287816d27c48e984185.jpg",
+          "file": null
+        },
+        {
+          "name": "_GSH9941",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/39b9vhtow17xly7kzo82g/_GSH9941.jpg?rlkey=fliuwe7lv8clooyonyfl4ww0y&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/1e397c7ddfd0047849bd11673ff5440393e947e60f34bde3676335f3a2d2b551.jpg",
+          "file": null
+        },
+        {
+          "name": "_GSH9947",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/swqkcme52nm5s385fl8jb/_GSH9947.jpg?rlkey=mv1ps0ion8k6tifq65clo1qmd&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/f05bbda87a1067917052b2c43e0e8722ee7e45edab5f41cd78466b0f5ab46990.jpg",
+          "file": null
+        },
+        {
+          "name": "_GSH9952-2",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/xq901dei2awqn36gm10xa/_GSH9952-2.jpg?rlkey=3btk7bjdso7wzqiec4pyzm61z&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/6518dd3f6afea461f424598bf71322ad07bf5b9ea0f8147e87d8a6f8a9ba089e.jpg",
+          "file": null
+        },
+        {
+          "name": "_GSH9969",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/t9wopvcpxb8tcxd66xwm5/_GSH9969.jpg?rlkey=wbdexehbzaymu48nibfx8u0n5&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/a2bae41c1b63141fcbae12b55c16857726b9a6dc735b7c80d40d65cc867f0446.jpg",
+          "file": null
+        },
+        {
+          "name": "_GSH9979",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/mxi0d78nsvt0a2gwp80cx/_GSH9979.jpg?rlkey=0hqg1avw7ivjm4qprtojpksy2&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/0606fad95c77508d60563c319ef414b5dade72644ac2c64984148670d3a56989.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7291",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/9mp2zzpz291rhqqegfhqu/_STZ7291.jpg?rlkey=l9s0usnd7bfv2hkdjfl7cx1tc&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/ec2ffcd5cb9a133166edbf951820c666afd57640a15d6310902fa5ea3112ff74.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7305",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/nmjip2ry3637jgedsm24a/_STZ7305.jpg?rlkey=gqign1kih3hpp8qjwdvqjixvu&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/61974457368b8a9fb5caa9b60c4c4d8758c95aa831808a460c42b8e941229177.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7330",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/fp07ajbe4mo6q0bazb4d1/_STZ7330.jpg?rlkey=aavt0xvbxlvnahjer5gzmcepo&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/d0cfa93b15e41d7ec4c497290602763c2b1e07b48995f047a154f7e193136d22.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7349",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/t7n55dpkkq9m7l68syotm/_STZ7349.jpg?rlkey=28so3wkxayldgryvrapifvwm4&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/e2169202248ac2c5961d09a0be483688b8f97f18749b06e62f4de8527cb10f3d.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7358",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/l4zosimzfelmmi8nx1opr/_STZ7358.jpg?rlkey=2p7dzh0cvw0g6amjic1kw0gyg&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/8baca9c28dc6d141306271d9765d789f37a174d38f3dd65bce2f56514c762b15.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7360",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/9dl4f44x0f93yeoxhjodp/_STZ7360.jpg?rlkey=t7e8j6lmlksimu7g030lw8rbg&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/0f529edfbe47ddbddf021714099b2574243da4702a02ff7a530551dd4c5fa8f1.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7373",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/zh674evqskitby52ridnw/_STZ7373.jpg?rlkey=ncxz7mju2il7vc59qsl20438a&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/b8929d65bfd90d82e6097ed2542c4cdd20bf7b047863b5e9b6c3aa77c792a0d8.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7376",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/tys6zw8rckvfop63o46vx/_STZ7376.jpg?rlkey=afogytj72oluy1r5mi5vkln6d&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/e75311e14055b1092c323a276160b0c1c6ccc62644cc0227851d510bd4ae52f6.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7394",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/4f9toj5itx541mp7x4xod/_STZ7394.jpg?rlkey=euqo8o3s4dh81dkr8ttk0he1w&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/157e0ee33914c488f41ebdf36733817ebecc0bad66984c3a4b8d63e2866c5b03.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7407",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/4rxt132olz7vke27y8zpa/_STZ7407.jpg?rlkey=lmazkw21aq0y5plnbzts7dg5j&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/870c312f541675ff059990c4c345971f600761d265107c85bb58bfa85db4fbb6.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7419",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/jvtbgpynif90xt63amp9q/_STZ7419.jpg?rlkey=cbg6nyrb09y6gd5zkcp5tmd77&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/0928fa3a5c6ec326913ce0a4762293b45629dff7e1cbf76e138da5e86cf16efa.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7432",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/2f8fn396fd0sipkqvqnqm/_STZ7432.jpg?rlkey=m6lt308u6gkue8ltdd1aks4kz&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/df46297ee02c7c4da4096a23710199a8ccbe7b4ca0510ad79e93abaf65e4e3c2.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7442",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/k9jg32eiq1diq7bjqvaf0/_STZ7442.jpg?rlkey=56f0dpoa58s2r0rz6cudwshm1&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/f1b1e4eff347cc5b3016d2e8d66f1fe711d77c3b5d5a620ef952f2dcc0a66a8a.jpg",
+          "file": null
+        },
+        {
+          "name": "_STZ7444",
+          "type": "image",
+          "format": "JPG",
+          "url": "https://www.dropbox.com/scl/fi/gpo0au5g0idi23uavla3n/_STZ7444.jpg?rlkey=3kstuvn08m2inv6h6j6z9wzbl&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/15a7035f6633badf96f61754ff9e4fab0c098efd9b8895dc3dbbbb68ce016856.jpg",
+          "file": null
+        },
+        {
           "name": "STDN_Khalifa_V3_1",
           "type": "image",
           "format": "PNG",
@@ -19567,6 +19751,6 @@ window.PORTAL_SYNCED = {
       "In-Store Marketing": "https://www.dropbox.com/scl/fo/07dqp1yyeg1n23qt643vt/AEIQ2xEt9qTu_IX5QpqBHNE?rlkey=seirnyy1wt27naiaziuw7toqg&dl=1",
       "Documents": "https://www.dropbox.com/scl/fo/p00dqq2xzsrcpj9qu4q1i/AFw9baPG8GPK2JxZ06uY7jM?rlkey=4ms9w9xwtn44wy5lya68amlrw&dl=1"
     },
-    "updated": "2026-12-22"
+    "updated": "2026-12-30"
   }
 };
