@@ -19739,6 +19739,16 @@ window.PORTAL_SYNCED = {
           "thumb": "assets/synced/khalifa-gravity-infuser/1c93dd6d1a79bda802207a002f4f71da6aa59d9d889e380f04c02d78466f9735.jpg",
           "file": null
         }
+      ],
+      "In-Store Marketing": [
+        {
+          "name": "4.25x6_KKHydout_table-tent2_2026",
+          "type": "pdf",
+          "format": "PDF",
+          "url": "https://www.dropbox.com/scl/fi/n421psd6wymaob6y66p4b/4.25x6_KKHydout_table-tent2_2026.pdf?rlkey=yq5dmmvcefpxfg8lk5t1jlnz7&dl=0",
+          "thumb": "assets/synced/khalifa-gravity-infuser/3d6fc55f8575e5bc5dc023229b83fb39043fa8774c4f360c187ce342603c1e54.jpg",
+          "file": null
+        }
       ]
     },
     "dropbox": "https://www.dropbox.com/scl/fo/bsr0wh4x64sviar4zwtun/ANrIGkcyyJSi28JVjFVsORo?rlkey=luf0lbyp7q6ego5d8yi9snvkv&dl=1",
